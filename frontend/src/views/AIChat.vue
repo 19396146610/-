@@ -125,7 +125,7 @@ export default {
           ];
         }
       } catch (error) {
-        // console.error('加载聊天记录失败:', error);
+        console.error('加载聊天记录失败:', error);
         // 加载失败时，初始化默认消息
         this.messages = [
           {
@@ -140,7 +140,7 @@ export default {
       try {
         localStorage.setItem('aiChatMessages', JSON.stringify(this.messages));
       } catch (error) {
-        // console.error('保存聊天记录失败:', error);
+        console.error('保存聊天记录失败:', error);
       }
     },
     // 清空聊天记录
@@ -163,7 +163,7 @@ export default {
         };
         localStorage.setItem('aiChatGenerationState', JSON.stringify(generationState));
       } catch (error) {
-        // console.error('保存生成状态失败:', error);
+        console.error('保存生成状态失败:', error);
       }
     },
     // 检查是否有正在进行的AI回复任务
@@ -180,7 +180,7 @@ export default {
             this.isGenerating = generationState.isGenerating;
             this.generationTaskId = generationState.generationTaskId;
             
-            // console.log('[DEBUG] 恢复AI聊天生成状态:', generationState);
+            console.log('[DEBUG] 恢复AI聊天生成状态:', generationState);
             
             // 如果正在生成，显示加载状态并开始轮询
             if (this.isGenerating) {
@@ -212,7 +212,7 @@ export default {
           }
         }
       } catch (error) {
-        // console.error('检查生成状态失败:', error);
+        console.error('检查生成状态失败:', error);
       }
     },
     sendMessage() {
@@ -459,23 +459,23 @@ export default {
       // 确保thinkingMessageId有效
       if (thinkingMessageId < 0 || thinkingMessageId >= this.messages.length) {
         // 如果没有有效的thinkingMessageId，添加一个
-        // console.log('[DEBUG] 思考消息索引无效，添加新的思考消息');
+        console.log('[DEBUG] 思考消息索引无效，添加新的思考消息');
         thinkingMessageId = this.messages.length;
         this.messages.push({
           type: 'ai',
           text: 'AI正在思考...',
           isThinking: true
         });
-        // console.log('[DEBUG] 添加新的思考消息，索引:', thinkingMessageId);
+        console.log('[DEBUG] 添加新的思考消息，索引:', thinkingMessageId);
         this.scrollToBottom();
       }
       
       const poll = () => {
         attempts++;
-        // console.log('[DEBUG] 轮询尝试次数:', attempts, '/', maxAttempts);
+        console.log('[DEBUG] 轮询尝试次数:', attempts, '/', maxAttempts);
         
         if (attempts > maxAttempts) {
-          // console.log('[DEBUG] 轮询超时，使用错误信息');
+          console.log('[DEBUG] 轮询超时，使用错误信息');
           // 超时后使用错误信息
           this.messages[thinkingMessageId] = {
             type: 'ai',
@@ -486,33 +486,33 @@ export default {
           this.isGenerating = false;
           this.generationTaskId = null;
           this.saveGenerationState();
-          // console.log('[DEBUG] 轮询超时，更新状态并保存');
+          console.log('[DEBUG] 轮询超时，更新状态并保存');
           this.scrollToBottom();
           return;
         }
         
         // 发送请求查询任务状态
-        // console.log('[DEBUG] 发送请求查询任务状态:', `/api/ai/status/${taskId}`);
+        console.log('[DEBUG] 发送请求查询任务状态:', `/api/ai/status/${taskId}`);
         fetch(`/api/ai/status/${taskId}`)
           .then(response => {
-            // console.log('[DEBUG] 收到状态查询响应，状态码:', response.status);
-            // console.log('[DEBUG] 响应头:', Object.fromEntries(response.headers.entries()));
+            console.log('[DEBUG] 收到状态查询响应，状态码:', response.status);
+            console.log('[DEBUG] 响应头:', Object.fromEntries(response.headers.entries()));
             
             if (!response.ok) {
-              // console.error('[DEBUG] 状态查询响应失败:', response.status, response.statusText);
+              console.error('[DEBUG] 状态查询响应失败:', response.status, response.statusText);
               throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
             }
             return response.json();
           })
           .then(data => {
-            // console.log('[DEBUG] 解析状态查询数据:', data);
+            console.log('[DEBUG] 解析状态查询数据:', data);
             
             if (data.status === 'completed') {
               // 任务完成，处理响应
-              // console.log('[DEBUG] 任务状态: completed');
+              console.log('[DEBUG] 任务状态: completed');
               let responseText = data.response || '';
-              // console.log('[DEBUG] 响应内容长度:', responseText.length);
-              // console.log('[DEBUG] 响应内容:', responseText);
+              console.log('[DEBUG] 响应内容长度:', responseText.length);
+              console.log('[DEBUG] 响应内容:', responseText);
               
               if (responseText.trim() !== '') {
                 // 尝试解析响应内容，处理可能的JSON格式
@@ -572,12 +572,12 @@ export default {
               this.scrollToBottom();
             } else if (data.status === 'error') {
               // 任务失败，使用错误信息
-              // console.error('[DEBUG] 任务状态: error');
-              // console.error('[DEBUG] 任务错误:', data.error);
+              console.error('[DEBUG] 任务状态: error');
+              console.error('[DEBUG] 任务错误:', data.error);
               
               // 处理Task not found错误
               if (data.error === 'Task not found') {
-                // console.log('[DEBUG] 任务不存在，清除生成状态');
+                console.log('[DEBUG] 任务不存在，清除生成状态');
                 // 清除本地存储的生成状态
                 this.isLoading = false;
                 this.isGenerating = false;
@@ -586,18 +586,18 @@ export default {
                 // 彻底清除本地存储
                 try {
                   localStorage.removeItem('aiChatGenerationState');
-                  // console.log('[DEBUG] 已从localStorage清除生成状态');
+                  console.log('[DEBUG] 已从localStorage清除生成状态');
                 } catch (error) {
-                  // console.error('清除localStorage失败:', error);
+                  console.error('清除localStorage失败:', error);
                 }
                 
                 // 移除思考消息
                 if (thinkingMessageId >= 0 && thinkingMessageId < this.messages.length) {
                   this.messages.splice(thinkingMessageId, 1);
-                  // console.log('[DEBUG] 移除思考消息，索引:', thinkingMessageId);
+                  console.log('[DEBUG] 移除思考消息，索引:', thinkingMessageId);
                 }
                 
-                // console.log('[DEBUG] 任务不存在，已清除生成状态');
+                console.log('[DEBUG] 任务不存在，已清除生成状态');
               } else {
                 this.messages[thinkingMessageId] = {
                   type: 'ai',
@@ -609,17 +609,17 @@ export default {
                 this.isGenerating = false;
                 this.generationTaskId = null;
                 this.saveGenerationState();
-                // console.log('[DEBUG] 任务失败，更新状态并保存');
+                console.log('[DEBUG] 任务失败，更新状态并保存');
                 this.scrollToBottom();
               }
             } else if (data.status === 'pending') {
               // 任务仍在处理中，继续轮询
-              // console.log('[DEBUG] 任务状态: pending，继续轮询');
+              console.log('[DEBUG] 任务状态: pending，继续轮询');
               setTimeout(poll, interval);
             } else {
               // 未知状态，使用错误信息
-              // console.error('[DEBUG] 任务状态: unknown');
-              // console.error('[DEBUG] 未知状态:', data.status);
+              console.error('[DEBUG] 任务状态: unknown');
+              console.error('[DEBUG] 未知状态:', data.status);
               this.messages[thinkingMessageId] = {
                 type: 'ai',
                 text: '抱歉，AI处理状态未知，请重新提问。',
@@ -629,12 +629,12 @@ export default {
               this.isGenerating = false;
               this.generationTaskId = null;
               this.saveGenerationState();
-              // console.log('[DEBUG] 处理未知状态，更新状态并保存');
+              console.log('[DEBUG] 处理未知状态，更新状态并保存');
               this.scrollToBottom();
             }
           })
           .catch(error => {
-            // console.error('[DEBUG] 轮询错误:', error);
+            console.error('[DEBUG] 轮询错误:', error);
             // 轮询失败，使用错误信息
             this.messages[thinkingMessageId] = {
               type: 'ai',
@@ -645,13 +645,13 @@ export default {
             this.isGenerating = false;
             this.generationTaskId = null;
             this.saveGenerationState();
-            // console.log('[DEBUG] 轮询失败，使用错误信息并更新状态');
+            console.log('[DEBUG] 轮询失败，使用错误信息并更新状态');
             this.scrollToBottom();
           });
       };
       
       // 开始轮询
-      // console.log('[DEBUG] 开始轮询，延迟', interval, 'ms');
+      console.log('[DEBUG] 开始轮询，延迟', interval, 'ms');
       setTimeout(poll, interval);
     },
 
@@ -664,17 +664,17 @@ export default {
     },
     // 建立WebSocket连接
     connectWebSocket() {
-      // console.log('[DEBUG] 建立WebSocket连接');
+      console.log('[DEBUG] 建立WebSocket连接');
       // 使用相对路径，通过Vite代理连接WebSocket
       const wsUrl = 'ws://localhost:8081/ws/chat';
       this.ws = new WebSocket(wsUrl);
       
       this.ws.onopen = () => {
-        // console.log('[DEBUG] WebSocket连接已建立');
+        console.log('[DEBUG] WebSocket连接已建立');
       };
       
       this.ws.onmessage = (event) => {
-        // console.log('[DEBUG] 收到WebSocket消息:', event.data);
+        console.log('[DEBUG] 收到WebSocket消息:', event.data);
         try {
           const data = JSON.parse(event.data);
           if (data.taskId && data.status === 'completed') {
@@ -683,13 +683,13 @@ export default {
             if (thinkingMessageIndex !== -1) {
               // 处理响应内容
               let responseText = data.response || '抱歉，未能获取到AI回复，请重新提问。';
-              // console.log('[DEBUG] WebSocket响应内容:', responseText);
+              console.log('[DEBUG] WebSocket响应内容:', responseText);
               
               // 尝试解析响应内容，处理可能的JSON格式
               try {
                 // 检查是否是JSON格式
                 if (responseText.startsWith('{') && responseText.includes('"response"')) {
-                  // console.log('[DEBUG] WebSocket响应是JSON格式，提取response字段');
+                  console.log('[DEBUG] WebSocket响应是JSON格式，提取response字段');
                   const parsedResponse = JSON.parse(responseText);
                   // 提取response字段
                   if (parsedResponse.response) {
@@ -704,7 +704,7 @@ export default {
                 
                 // 过滤掉thinking部分
                 if (responseText.includes('"thinking"')) {
-                  // console.log('[DEBUG] WebSocket响应包含thinking部分，过滤掉');
+                  console.log('[DEBUG] WebSocket响应包含thinking部分，过滤掉');
                   const thinkingIndex = responseText.indexOf('"thinking"');
                   responseText = responseText.substring(0, thinkingIndex).trim();
                   // console.log('[DEBUG] 过滤后的响应:', responseText);
@@ -714,7 +714,7 @@ export default {
                 responseText = responseText.replace(/,"done":true.*$/s, '').trim();
                 // console.log('[DEBUG] 移除JSON结束符后的响应:', responseText);
               } catch (error) {
-                // console.error('[DEBUG] 解析WebSocket响应内容失败:', error);
+                console.error('[DEBUG] 解析WebSocket响应内容失败:', error);
                 // 解析失败时，直接使用原始响应
                 responseText = data.response || '抱歉，未能获取到AI回复，请重新提问。';
               }
@@ -733,7 +733,7 @@ export default {
             }
           }
         } catch (error) {
-          // console.error('[DEBUG] 解析WebSocket消息失败:', error);
+          console.error('[DEBUG] 解析WebSocket消息失败:', error);
           // 解析失败时，直接显示错误信息
           const thinkingMessageIndex = this.messages.findIndex(msg => msg.isThinking);
           if (thinkingMessageIndex !== -1) {
@@ -752,11 +752,11 @@ export default {
       };
       
       this.ws.onclose = () => {
-        // console.log('[DEBUG] WebSocket连接已关闭');
+        console.log('[DEBUG] WebSocket连接已关闭');
       };
       
       this.ws.onerror = (error) => {
-        // console.error('[DEBUG] WebSocket错误:', error);
+        console.error('[DEBUG] WebSocket错误:', error);
       };
     }
   }
