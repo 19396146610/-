@@ -1,0 +1,336 @@
+:root {
+  --bg: #1a1a24;
+  --fg: #ffffff;
+  --muted: #b0b0b8;
+  --card-bg: rgba(30, 30, 40, 0.8);
+  --card-bg-hover: rgba(40, 40, 50, 0.9);
+  --border: rgba(191, 149, 63, 0.2);
+  --border-hover: rgba(191, 149, 63, 0.5);
+  --gold-primary: #bf953f;
+  --gold-light: #fcf6ba;
+  --gold-dark: #b38728;
+  --gold-accent: #aa771c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Serif SC', serif;
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+  background: 
+    /* 顶部金色光晕 */
+    radial-gradient(ellipse at 50% 0%, rgba(191, 149, 63, 0.25) 0%, transparent 60%),
+    /* 右上角琥珀色 */
+    radial-gradient(ellipse at 100% 0%, rgba(179, 135, 40, 0.2) 0%, transparent 50%),
+    /* 左下角淡金色 */
+    radial-gradient(ellipse at 0% 100%, rgba(252, 246, 186, 0.15) 0%, transparent 50%),
+    /* 右下角深金色 */
+    radial-gradient(ellipse at 100% 100%, rgba(191, 149, 63, 0.15) 0%, transparent 50%),
+    /* 中心区域 */
+    radial-gradient(ellipse at 50% 50%, rgba(40, 40, 50, 0.9) 0%, rgba(30, 30, 40, 0.95) 70%),
+    /* 基础渐变 - 从灰色开始 */
+    linear-gradient(135deg, 
+      #3a3a4a 0%, 
+      #2a2a3a 20%, 
+      #1a1a24 40%, 
+      #222232 60%, 
+      #2a2a3a 80%, 
+      #3a3a4a 100%
+    );
+  position: relative;
+}
+
+#app::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* 竖线纹理 */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 80px,
+      rgba(191, 149, 63, 0.03) 80px,
+      rgba(191, 149, 63, 0.03) 81px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+#app::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* 点状装饰 */
+    radial-gradient(circle at 20% 30%, rgba(191, 149, 63, 0.08) 0px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(191, 149, 63, 0.06) 0px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(252, 246, 186, 0.05) 0px, transparent 2px),
+    radial-gradient(circle at 60% 20%, rgba(179, 135, 40, 0.06) 0px, transparent 2px);
+  background-size: 200px 200px, 150px 150px, 100px 100px, 180px 180px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+a {
+  text-decoration: none;
+  color: var(--fg);
+  transition: all 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+/* 字体类 */
+.font-art { 
+  font-family: 'Ma Shan Zheng', cursive;
+  letter-spacing: 0.15em;
+}
+.font-display { 
+  font-family: 'ZCOOL XiaoWei', serif;
+  letter-spacing: 0.1em;
+}
+
+/* 通用容器样式 */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* 通用卡片样式 */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(191, 149, 63, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--border-hover);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(191, 149, 63, 0.15);
+  background: var(--card-bg-hover);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+/* 金色渐变文字效果 */
+.gold-gradient-text {
+  background: linear-gradient(
+    135deg,
+    #fcf6ba 0%,
+    #bf953f 25%,
+    #fbf5b7 50%,
+    #b38728 75%,
+    #fcf6ba 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 40px rgba(191, 149, 63, 0.4);
+  filter: drop-shadow(0 0 20px rgba(191, 149, 63, 0.3));
+}
+
+/* 发光效果 */
+.glow-effect {
+  box-shadow: 0 0 20px rgba(191, 149, 63, 0.3);
+}
+
+/* 边框发光 */
+.border-glow {
+  border: 1px solid rgba(191, 149, 63, 0.4);
+  box-shadow: 
+    inset 0 0 20px rgba(191, 149, 63, 0.08),
+    0 0 20px rgba(191, 149, 63, 0.15);
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(40px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(191, 149, 63, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(191, 149, 63, 0.5);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.fade-in { 
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(191, 149, 63, 0.15) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+.pulse-glow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a24;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #bf953f, #b38728);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #fcf6ba, #bf953f);
+}
+
+/* 分隔线 */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(191, 149, 63, 0.4), transparent);
+  margin: 3rem 0;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #bf953f, #b38728);
+  color: #000;
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+  font-weight: bold;
+  font-family: 'ZCOOL XiaoWei', serif;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #fcf6ba, #bf953f);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(191, 149, 63, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #bf953f;
+  padding: 0.8rem 2rem;
+  border-radius: 2rem;
+  font-weight: bold;
+  font-family: 'ZCOOL XiaoWei', serif;
+  border: 1px solid #bf953f;
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(191, 149, 63, 0.15);
+  box-shadow: 0 0 20px rgba(191, 149, 63, 0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+  
+  .card {
+    padding: 1.5rem;
+  }
+}

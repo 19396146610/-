@@ -1,0 +1,698 @@
+<!-- 导航栏组件，实现高端沉浸式的首页导航，包含logo、导航菜单和搜索功能 -->
+<template>
+  <nav class="navbar" :class="{ 'scrolled': isScrolled }">
+    <div class="navbar-bg"></div>
+    <div class="navbar-glow"></div>
+    <div class="navbar-container">
+      <div class="navbar-logo">
+        <router-link to="/" class="logo-link">
+          <div class="logo-wrapper">
+            <span class="logo-icon">◆</span>
+            <h1 class="font-art gold-gradient-text">华裳千年</h1>
+          </div>
+        </router-link>
+      </div>
+      <div class="navbar-nav">
+        <router-link 
+          v-for="(item, index) in navItems" 
+          :key="index"
+          :to="item.path" 
+          class="nav-item" 
+          :class="{ 'active': $route.path === item.path }"
+        >
+          <span class="nav-number">0{{ index + 1 }}</span>
+          <span class="nav-text">{{ item.name }}</span>
+          <span class="nav-line"></span>
+        </router-link>
+        <template v-if="isLoggedIn">
+          <div class="user-menu">
+            <router-link to="/profile" class="user-avatar-link">
+              <div class="user-avatar">
+                <img v-if="userAvatar" :src="userAvatar" alt="用户头像" class="avatar-img" />
+                <span v-else class="avatar-default">👤</span>
+              </div>
+            </router-link>
+            <span class="user-name">{{ username }}</span>
+            <button class="logout-btn" @click="handleLogout">
+              <span>退出</span>
+            </button>
+          </div>
+        </template>
+        <router-link v-else to="/login" class="nav-item login-item" :class="{ 'active': $route.path === '/login' }">
+          <span class="nav-text">登录</span>
+          <span class="nav-line"></span>
+        </router-link>
+      </div>
+    </div>
+
+  </nav>
+
+  <!-- 退出登录确认对话框 -->
+  <transition name="modal">
+    <div v-if="showLogoutConfirm" class="logout-confirm-overlay" @click.self="cancelLogout">
+      <div class="logout-confirm-modal">
+        <div class="modal-icon">
+          <span class="icon-wrapper">🚪</span>
+        </div>
+        <h3 class="modal-title">确认退出</h3>
+        <p class="modal-message">您确定要退出登录吗？</p>
+        <p class="modal-hint">退出后需要重新登录才能访问受保护的内容</p>
+        <div class="modal-actions">
+          <button class="btn-cancel" @click="cancelLogout">
+            <span class="btn-icon">✕</span>
+            <span>取消</span>
+          </button>
+          <button class="btn-confirm" @click="confirmLogout">
+            <span class="btn-icon">✓</span>
+            <span>确认退出</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </transition>
+</template>
+
+<script>
+export default {
+  name: 'NavBar',
+  data() {
+    return {
+      isLoggedIn: false,
+      username: '',
+      userAvatar: '',
+      userId: null,
+      isScrolled: false,
+      showLogoutConfirm: false,
+      navItems: [
+        { name: '首页', path: '/' },
+        { name: '时间轴', path: '/timeline' },
+        { name: '服饰时期', path: '/periods' },
+        { name: '服饰文化', path: '/culture' },
+        { name: 'AI助手', path: '/ai-chat' },
+        { name: '华裳影像', path: '/douyin-videos' },
+        { name: '现代服饰', path: '/shopping' },
+        { name: '我的收藏', path: '/favorites' },
+        { name: '关于我们', path: '/about' }
+      ]
+    };
+  },
+  mounted() {
+    // 检查用户是否已登录
+    this.checkLoginStatus();
+    // 监听滚动事件
+    window.addEventListener('scroll', this.handleScroll);
+    // 监听用户登录事件
+    window.addEventListener('user-login', this.handleUserLogin);
+    // 监听用户信息更新事件
+    window.addEventListener('user-updated', this.handleUserUpdated);
+  },
+  beforeUnmount() {
+    window.removeEventListener('scroll', this.handleScroll);
+    window.removeEventListener('user-login', this.handleUserLogin);
+    window.removeEventListener('user-updated', this.handleUserUpdated);
+  },
+
+  methods: {
+    checkLoginStatus() {
+      const user = localStorage.getItem('user');
+      if (user) {
+        const userData = JSON.parse(user);
+        this.isLoggedIn = true;
+        this.username = userData.username;
+        this.userAvatar = userData.avatar || '';
+        this.userId = userData.userId || null;
+      }
+    },
+    handleLogout() {
+      // 显示自定义确认对话框
+      this.showLogoutConfirm = true;
+    },
+    confirmLogout() {
+      // 清除 localStorage 中的用户信息
+      localStorage.removeItem('user');
+      this.isLoggedIn = false;
+      this.username = '';
+      this.userAvatar = '';
+      this.userId = null;
+      this.showLogoutConfirm = false;
+      
+      // 触发全局事件，通知其他组件用户已退出
+      window.dispatchEvent(new CustomEvent('user-logout'));
+      
+      // 重定向到登录页面
+      this.$router.push('/login');
+    },
+    cancelLogout() {
+      this.showLogoutConfirm = false;
+    },
+    handleScroll() {
+      this.isScrolled = window.scrollY > 50;
+    },
+    handleUserLogin(event) {
+      // 当用户登录时，更新导航栏状态
+      const userData = event.detail;
+      if (userData) {
+        this.isLoggedIn = true;
+        this.username = userData.username;
+        this.userAvatar = userData.avatar || '';
+        this.userId = userData.userId || null;
+      }
+    },
+    handleUserUpdated(event) {
+      // 当用户信息更新时，更新导航栏显示
+      const data = event.detail;
+      if (data && data.username) {
+        this.username = data.username;
+        
+        // 同时更新 localStorage
+        const user = JSON.parse(localStorage.getItem('user'));
+        if (user) {
+          user.username = data.username;
+          localStorage.setItem('user', JSON.stringify(user));
+        }
+      }
+    }
+  }
+}
+</script>
+
+<style scoped>
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0 2rem;
+  transition: all 0.4s ease;
+}
+
+.navbar-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(191, 149, 63, 0.2);
+  transition: all 0.4s ease;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-glow {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(191, 149, 63, 0.3) 20%, 
+    rgba(191, 149, 63, 0.5) 50%, 
+    rgba(191, 149, 63, 0.3) 80%, 
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.navbar.scrolled .navbar-glow {
+  opacity: 1;
+}
+
+.navbar.scrolled .navbar-bg {
+  background: rgba(10, 10, 12, 0.95);
+  border-bottom-color: rgba(191, 149, 63, 0.2);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo Styles */
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+  color: #bf953f;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.navbar-logo h1 {
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: 0.15em;
+}
+
+/* Navigation Styles */
+.navbar-nav {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.7rem 1.5rem;
+  text-decoration: none;
+  color: #888;
+  font-family: 'ZCOOL XiaoWei', serif;
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.nav-number {
+  font-size: 0.75rem;
+  color: rgba(191, 149, 63, 0.5);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.nav-text {
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-line {
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #bf953f, transparent);
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+  color: #bf953f;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+}
+
+.nav-item:hover .nav-number {
+  color: #bf953f;
+  transform: scale(1.1);
+}
+
+.nav-item:hover .nav-line {
+  width: 60%;
+  box-shadow: 0 0 10px rgba(191, 149, 63, 0.5);
+}
+
+.nav-item.active {
+  color: #bf953f;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 10px rgba(191, 149, 63, 0.3);
+}
+
+.nav-item.active .nav-number {
+  color: #bf953f;
+  transform: scale(1.1);
+}
+
+.nav-item.active .nav-line {
+  width: 80%;
+  background: linear-gradient(90deg, transparent, #fcf6ba, transparent);
+  box-shadow: 0 0 15px rgba(191, 149, 63, 0.6);
+}
+
+/* 点击特效 */
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: radial-gradient(circle, rgba(191, 149, 63, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+  z-index: 1;
+}
+
+.nav-item:active::before {
+  width: 200px;
+  height: 200px;
+}
+
+/* 龙纹背景效果 */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(191, 149, 63, 0.1), transparent);
+  transition: all 0.6s ease;
+  z-index: 0;
+}
+
+.nav-item:hover::after {
+  left: 100%;
+}
+
+/* Login Item Special Style */
+.login-item {
+  background: rgba(191, 149, 63, 0.1);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-radius: 30px;
+  padding: 0.6rem 1.5rem;
+}
+
+.login-item:hover {
+  background: rgba(191, 149, 63, 0.2);
+  border-color: rgba(191, 149, 63, 0.4);
+}
+
+/* User Menu */
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.5rem 1rem;
+  background: rgba(191, 149, 63, 0.1);
+  border: 1px solid rgba(191, 149, 63, 0.2);
+  border-radius: 30px;
+  margin-left: 0.5rem;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgba(191, 149, 63, 0.5);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.5);
+}
+
+.user-avatar-link {
+  text-decoration: none;
+  display: block;
+}
+
+.user-avatar-link:hover .user-avatar {
+  border-color: #bf953f;
+  box-shadow: 0 0 15px rgba(191, 149, 63, 0.4);
+  transform: scale(1.1);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-default {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+.user-name {
+  color: #fcf6ba;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 0.9rem;
+}
+
+.logout-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.logout-btn:hover {
+  color: #f44336;
+  background: rgba(244, 67, 54, 0.1);
+}
+
+
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(191, 149, 63, 0.5);
+  }
+  50% { 
+    opacity: 0.7;
+    text-shadow: 0 0 20px rgba(191, 149, 63, 0.8);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 1rem;
+  }
+
+  .navbar-container {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem 0;
+    gap: 1rem;
+  }
+
+  .navbar-logo h1 {
+    font-size: 1.6rem;
+  }
+
+  .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .nav-item {
+    padding: 0.4rem 0.8rem;
+  }
+
+  .nav-number {
+    display: none;
+  }
+
+  .user-menu {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .search-wrapper {
+    margin: 0 1rem;
+  }
+
+  .search-btn {
+    padding: 0.9rem 1.2rem;
+  }
+  
+  .search-suggestions {
+    border-radius: 0 0 15px 15px;
+  }
+}
+
+/* 退出登录确认对话框 */
+.logout-confirm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+}
+
+.logout-confirm-modal {
+  background: linear-gradient(135deg, rgba(20, 20, 22, 0.98) 0%, rgba(10, 10, 12, 0.98) 100%);
+  border: 1px solid rgba(191, 149, 63, 0.3);
+  border-radius: 1.5rem;
+  padding: 2.5rem;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(191, 149, 63, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.logout-confirm-modal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #bf953f, transparent);
+}
+
+.modal-icon {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.15) 0%, rgba(191, 149, 63, 0.05) 100%);
+  border: 2px solid rgba(191, 149, 63, 0.3);
+  border-radius: 50%;
+  font-size: 2.5rem;
+  animation: pulse 2s ease-in-out infinite;
+  box-shadow: 0 0 30px rgba(191, 149, 63, 0.2);
+}
+
+.modal-title {
+  font-size: 1.6rem;
+  color: #bf953f;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-family: 'ZCOOL XiaoWei', serif;
+  letter-spacing: 0.15em;
+  font-weight: bold;
+}
+
+.modal-message {
+  color: #f5f5f5;
+  text-align: center;
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+  font-family: 'ZCOOL XiaoWei', serif;
+  line-height: 1.6;
+}
+
+.modal-hint {
+  color: #888;
+  text-align: center;
+  font-size: 0.85rem;
+  margin-bottom: 2rem;
+  font-family: 'ZCOOL XiaoWei', serif;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn-cancel,
+.btn-confirm {
+  flex: 1;
+  padding: 0.9rem 1.5rem;
+  border-radius: 0.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'ZCOOL XiaoWei', serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  letter-spacing: 0.1em;
+}
+
+.btn-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: #aaa;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-cancel:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #f5f5f5;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #f44336, #d32f2f);
+  color: #fff;
+  box-shadow: 0 5px 20px rgba(244, 67, 54, 0.3);
+}
+
+.btn-confirm:hover {
+  background: linear-gradient(135deg, #ff5722, #f44336);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(244, 67, 54, 0.5);
+}
+
+.btn-icon {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.btn-cancel:hover .btn-icon {
+  transform: rotate(90deg);
+}
+
+.btn-confirm:hover .btn-icon {
+  transform: scale(1.2);
+}
+
+/* 模态框动画 */
+.modal-enter-active,
+.modal-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+</style>

@@ -1,0 +1,1923 @@
+C:\Users\lenovo\.jdks\temurin-24\bin\java.exe -XX:TieredStopAtLevel=1 -Dspring.output.ansi.enabled=always -Dcom.sun.management.jmxremote -Dspring.jmx.enabled=true -Dspring.liveBeansView.mbeanDomain -Dspring.application.admin.enabled=true "-Dmanagement.endpoints.jmx.exposure.include=*" "-javaagent:D:\IntelliJ IDEA 2023.3.8\lib\idea_rt.jar=54148:D:\IntelliJ IDEA 2023.3.8\bin" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath D:\Idea_code\ChineseCostumeEvolution\target\classes;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.0.5\spring-boot-starter-webmvc-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter\4.0.5\spring-boot-starter-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.0.5\spring-boot-starter-logging-4.0.5.jar;C:\Users\lenovo\.m2\repository\ch\qos\logback\logback-classic\1.5.32\logback-classic-1.5.32.jar;C:\Users\lenovo\.m2\repository\ch\qos\logback\logback-core\1.5.32\logback-core-1.5.32.jar;C:\Users\lenovo\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.25.3\log4j-to-slf4j-2.25.3.jar;C:\Users\lenovo\.m2\repository\org\apache\logging\log4j\log4j-api\2.25.3\log4j-api-2.25.3.jar;C:\Users\lenovo\.m2\repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.0.5\spring-boot-autoconfigure-4.0.5.jar;C:\Users\lenovo\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\lenovo\.m2\repository\org\yaml\snakeyaml\2.5\snakeyaml-2.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.0.5\spring-boot-starter-jackson-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-jackson\4.0.5\spring-boot-jackson-4.0.5.jar;C:\Users\lenovo\.m2\repository\tools\jackson\core\jackson-databind\3.1.0\jackson-databind-3.1.0.jar;C:\Users\lenovo\.m2\repository\tools\jackson\core\jackson-core\3.1.0\jackson-core-3.1.0.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.0.5\spring-boot-starter-tomcat-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.0.5\spring-boot-starter-tomcat-runtime-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.20\tomcat-embed-core-11.0.20.jar;C:\Users\lenovo\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.20\tomcat-embed-el-11.0.20.jar;C:\Users\lenovo\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.20\tomcat-embed-websocket-11.0.20.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.0.5\spring-boot-tomcat-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.0.5\spring-boot-http-converter-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot\4.0.5\spring-boot-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-context\7.0.6\spring-context-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-web\7.0.6\spring-web-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-beans\7.0.6\spring-beans-7.0.6.jar;C:\Users\lenovo\.m2\repository\io\micrometer\micrometer-observation\1.16.4\micrometer-observation-1.16.4.jar;C:\Users\lenovo\.m2\repository\io\micrometer\micrometer-commons\1.16.4\micrometer-commons-1.16.4.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.0.5\spring-boot-webmvc-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-servlet\4.0.5\spring-boot-servlet-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-webmvc\7.0.6\spring-webmvc-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-aop\7.0.6\spring-aop-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-expression\7.0.6\spring-expression-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\4.0.5\spring-boot-starter-data-jpa-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\4.0.5\spring-boot-starter-jdbc-4.0.5.jar;C:\Users\lenovo\.m2\repository\com\zaxxer\HikariCP\7.0.2\HikariCP-7.0.2.jar;C:\Users\lenovo\.m2\repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-data-jpa\4.0.5\spring-boot-data-jpa-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-data-commons\4.0.5\spring-boot-data-commons-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-persistence\4.0.5\spring-boot-persistence-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\data\spring-data-commons\4.0.4\spring-data-commons-4.0.4.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-hibernate\4.0.5\spring-boot-hibernate-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-jpa\4.0.5\spring-boot-jpa-4.0.5.jar;C:\Users\lenovo\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.2.0\jakarta.persistence-api-3.2.0.jar;C:\Users\lenovo\.m2\repository\org\hibernate\orm\hibernate-core\7.2.7.Final\hibernate-core-7.2.7.Final.jar;C:\Users\lenovo\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\lenovo\.m2\repository\org\jboss\logging\jboss-logging\3.6.3.Final\jboss-logging-3.6.3.Final.jar;C:\Users\lenovo\.m2\repository\org\hibernate\models\hibernate-models\1.0.1\hibernate-models-1.0.1.jar;C:\Users\lenovo\.m2\repository\com\fasterxml\classmate\1.7.3\classmate-1.7.3.jar;C:\Users\lenovo\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.6\jaxb-runtime-4.0.6.jar;C:\Users\lenovo\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.6\jaxb-core-4.0.6.jar;C:\Users\lenovo\.m2\repository\org\eclipse\angus\angus-activation\2.0.3\angus-activation-2.0.3.jar;C:\Users\lenovo\.m2\repository\org\glassfish\jaxb\txw2\4.0.6\txw2-4.0.6.jar;C:\Users\lenovo\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\lenovo\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-orm\7.0.6\spring-orm-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\data\spring-data-jpa\4.0.4\spring-data-jpa-4.0.4.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-tx\7.0.6\spring-tx-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\antlr\antlr4-runtime\4.13.2\antlr4-runtime-4.13.2.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-aspects\7.0.6\spring-aspects-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\aspectj\aspectjweaver\1.9.25.1\aspectjweaver-1.9.25.1.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-jdbc\4.0.5\spring-boot-jdbc-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-sql\4.0.5\spring-boot-sql-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-transaction\4.0.5\spring-boot-transaction-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-jdbc\7.0.6\spring-jdbc-7.0.6.jar;C:\Users\lenovo\.m2\repository\com\mysql\mysql-connector-j\8.0.33\mysql-connector-j-8.0.33.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-amqp\4.0.5\spring-boot-starter-amqp-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-amqp\4.0.5\spring-boot-amqp-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-messaging\7.0.6\spring-messaging-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\amqp\spring-rabbit\4.0.2\spring-rabbit-4.0.2.jar;C:\Users\lenovo\.m2\repository\org\springframework\amqp\spring-amqp\4.0.2\spring-amqp-4.0.2.jar;C:\Users\lenovo\.m2\repository\com\rabbitmq\amqp-client\5.27.1\amqp-client-5.27.1.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec\4.2.12.Final\netty-codec-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec-compression\4.2.12.Final\netty-codec-compression-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec-protobuf\4.2.12.Final\netty-codec-protobuf-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec-marshalling\4.2.12.Final\netty-codec-marshalling-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-data-redis\4.0.5\spring-boot-starter-data-redis-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-data-redis\4.0.5\spring-boot-data-redis-4.0.5.jar;C:\Users\lenovo\.m2\repository\io\lettuce\lettuce-core\6.8.2.RELEASE\lettuce-core-6.8.2.RELEASE.jar;C:\Users\lenovo\.m2\repository\redis\clients\authentication\redis-authx-core\0.1.1-beta2\redis-authx-core-0.1.1-beta2.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-common\4.2.12.Final\netty-common-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-handler\4.2.12.Final\netty-handler-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-resolver\4.2.12.Final\netty-resolver-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-buffer\4.2.12.Final\netty-buffer-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-transport-native-unix-common\4.2.12.Final\netty-transport-native-unix-common-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec-base\4.2.12.Final\netty-codec-base-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-transport\4.2.12.Final\netty-transport-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\projectreactor\reactor-core\3.8.4\reactor-core-3.8.4.jar;C:\Users\lenovo\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-resolver-dns\4.2.12.Final\netty-resolver-dns-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\io\netty\netty-codec-dns\4.2.12.Final\netty-codec-dns-4.2.12.Final.jar;C:\Users\lenovo\.m2\repository\org\springframework\data\spring-data-redis\4.0.4\spring-data-redis-4.0.4.jar;C:\Users\lenovo\.m2\repository\org\springframework\data\spring-data-keyvalue\4.0.4\spring-data-keyvalue-4.0.4.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-oxm\7.0.6\spring-oxm-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-context-support\7.0.6\spring-context-support-7.0.6.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-netty\4.0.5\spring-boot-netty-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-starter-websocket\4.0.5\spring-boot-starter-websocket-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-websocket\4.0.5\spring-boot-websocket-4.0.5.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-websocket\7.0.6\spring-websocket-7.0.6.jar;C:\Users\lenovo\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.4\jakarta.xml.bind-api-4.0.4.jar;C:\Users\lenovo\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\lenovo\.m2\repository\net\bytebuddy\byte-buddy\1.17.8\byte-buddy-1.17.8.jar;C:\Users\lenovo\.m2\repository\org\springframework\spring-core\7.0.6\spring-core-7.0.6.jar;C:\Users\lenovo\.m2\repository\commons-logging\commons-logging\1.3.6\commons-logging-1.3.6.jar;C:\Users\lenovo\.m2\repository\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar;C:\Users\lenovo\.m2\repository\org\springframework\boot\spring-boot-web-server\4.0.5\spring-boot-web-server-4.0.5.jar;C:\Users\lenovo\.m2\repository\javax\servlet\javax.servlet-api\4.0.1\javax.servlet-api-4.0.1.jar;C:\Users\lenovo\.m2\repository\org\json\json\20230227\json-20230227.jar;C:\Users\lenovo\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.21.2\jackson-databind-2.21.2.jar;C:\Users\lenovo\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\lenovo\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.21.2\jackson-core-2.21.2.jar com.example.chinesecostumeevolution.ChineseCostumeEvolutionApplication
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.intellij.rt.execution.application.AppMainV2 in an unnamed module (file:/D:/IntelliJ%20IDEA%202023.3.8/lib/idea_rt.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.5)
+
+2026-04-17T14:36:52.234+08:00  INFO 2224 --- [           main] c.e.c.ChineseCostumeEvolutionApplication : Starting ChineseCostumeEvolutionApplication using Java 24.0.1 with PID 2224 (D:\Idea_code\ChineseCostumeEvolution\target\classes started by lenovo in D:\Idea_code\ChineseCostumeEvolution)
+2026-04-17T14:36:52.236+08:00 DEBUG 2224 --- [           main] c.e.c.ChineseCostumeEvolutionApplication : Running with Spring Boot v4.0.5, Spring v7.0.6
+2026-04-17T14:36:52.236+08:00  INFO 2224 --- [           main] c.e.c.ChineseCostumeEvolutionApplication : No active profile set, falling back to 1 default profile: "default"
+2026-04-17T14:36:52.763+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-17T14:36:52.764+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-04-17T14:36:52.868+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 97 ms. Found 11 JPA repository interfaces.
+2026-04-17T14:36:52.898+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-17T14:36:52.898+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-17T14:36:52.912+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.AITaskRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.912+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.ChatRecordRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.913+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.ChatSessionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.913+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.CostumePeriodRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.913+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.FavoriteRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.913+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.ImageRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.913+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.MessageRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.914+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.OrderRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.914+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.914+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.ReviewRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.914+08:00  INFO 2224 --- [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.chinesecostumeevolution.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-04-17T14:36:52.914+08:00  INFO 2224 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 8 ms. Found 0 Redis repository interfaces.
+2026-04-17T14:36:53.238+08:00  INFO 2224 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-04-17T14:36:53.249+08:00  INFO 2224 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-04-17T14:36:53.249+08:00  INFO 2224 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.20]
+2026-04-17T14:36:53.303+08:00  INFO 2224 --- [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1030 ms
+2026-04-17T14:36:53.422+08:00  INFO 2224 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-04-17T14:36:53.472+08:00  INFO 2224 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.7.Final
+2026-04-17T14:36:53.780+08:00  INFO 2224 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-04-17T14:36:53.805+08:00  INFO 2224 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-04-17T14:36:53.895+08:00  INFO 2224 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@a1d926b
+2026-04-17T14:36:53.895+08:00  INFO 2224 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-04-17T14:36:53.932+08:00  WARN 2224 --- [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-04-17T14:36:53.946+08:00  INFO 2224 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/user_database?useSSL=false&serverTimezone=UTC&characterEncoding=UTF-8]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.39
+	Default catalog/schema: user_database/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-04-17T14:36:54.736+08:00  INFO 2224 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: alter table aitask modify column response varchar(255)
+2026-04-17T14:36:54.864+08:00  WARN 2224 --- [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "alter table aitask modify column response varchar(255)" via JDBC [Data truncation: Data too long for column 'response' at row 17]
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table aitask modify column response varchar(255)" via JDBC [Data truncation: Data too long for column 'response' at row 17]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:81) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:566) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:506) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.migrateTable(AbstractSchemaMigrator.java:324) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:84) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:436) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:411) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at com.example.chinesecostumeevolution.ChineseCostumeEvolutionApplication.main(ChineseCostumeEvolutionApplication.java:13) ~[classes/:na]
+Caused by: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'response' at row 17
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:763) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:648) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:76) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	... 38 common frames omitted
+
+Hibernate: alter table chat_record modify column response varchar(255)
+2026-04-17T14:36:54.908+08:00  WARN 2224 --- [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "alter table chat_record modify column response varchar(255)" via JDBC [Data truncation: Data too long for column 'response' at row 17]
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "alter table chat_record modify column response varchar(255)" via JDBC [Data truncation: Data too long for column 'response' at row 17]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:81) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:566) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:506) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.migrateTable(AbstractSchemaMigrator.java:324) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:84) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:96) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:269) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$1(SchemaManagementToolCoordinator.java:101) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at java.base/java.util.HashMap.forEach(HashMap.java:1430) ~[na:na]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:100) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:35) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:33) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:323) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.internal.SessionFactoryRegistry.instantiateSessionFactory(SessionFactoryRegistry.java:64) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:437) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1456) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:436) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:411) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1864) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1813) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.6.jar:7.0.6]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.0.5.jar:4.0.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.0.5.jar:4.0.5]
+	at com.example.chinesecostumeevolution.ChineseCostumeEvolutionApplication.main(ChineseCostumeEvolutionApplication.java:13) ~[classes/:na]
+Caused by: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column 'response' at row 17
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:104) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.StatementImpl.executeInternal(StatementImpl.java:763) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.mysql.cj.jdbc.StatementImpl.execute(StatementImpl.java:648) ~[mysql-connector-j-8.0.33.jar:8.0.33]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:95) ~[HikariCP-7.0.2.jar:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-7.0.2.jar:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:76) ~[hibernate-core-7.2.7.Final.jar:7.2.7.Final]
+	... 38 common frames omitted
+
+2026-04-17T14:36:54.924+08:00  INFO 2224 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::allocateMemory has been called by io.netty.util.internal.PlatformDependent0$2 (file:/C:/Users/lenovo/.m2/repository/io/netty/netty-common/4.2.12.Final/netty-common-4.2.12.Final.jar)
+WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$2
+WARNING: sun.misc.Unsafe::allocateMemory will be removed in a future release
+2026-04-17T14:36:55.329+08:00  INFO 2224 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-04-17T14:36:55.587+08:00  WARN 2224 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-04-17T14:36:55.894+08:00  INFO 2224 --- [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-04-17T14:36:55.896+08:00  INFO 2224 --- [           main] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [localhost:5672]
+2026-04-17T14:36:55.923+08:00  INFO 2224 --- [           main] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#7671922b:0/SimpleConnection@295d8b70 [delegate=amqp://guest@127.0.0.1:5672/, localPort=58953]
+2026-04-17T14:36:55.963+08:00  INFO 2224 --- [           main] c.e.c.ChineseCostumeEvolutionApplication : Started ChineseCostumeEvolutionApplication in 3.995 seconds (process running for 4.496)
+=========================================
+[INFO] 开始初始化示例数据...
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: insert into chat_session (create_time,session_id,title,update_time,user_id) values (?,?,?,?,?)
+[DEBUG] 创建聊天会话: d8234b4d-af25-41a1-8494-f7e7244caf99，标题: 测试会话1
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: insert into chat_session (create_time,session_id,title,update_time,user_id) values (?,?,?,?,?)
+[DEBUG] 创建聊天会话: 32d19695-b1e2-4b51-84d8-2a145ac9f604，标题: 测试会话2
+2026-04-17T14:36:56.313+08:00  INFO 2224 --- [           main] .s.a.AnnotationAsyncExecutionInterceptor : More than one TaskExecutor bean found within the context, and none is named 'taskExecutor'. Mark one of them as primary or name it 'taskExecutor' (possibly as an alias) in order to use it for async processing: [aiTaskExecutor, cacheTaskExecutor]
+[INFO] 用户数据初始化完成
+[INFO] 图片数据初始化完成
+[INFO] 商品数据初始化完成
+[INFO] 订单数据初始化完成
+[INFO] 评论数据初始化完成
+[INFO] 收藏数据初始化完成
+[INFO] 服饰时期图片数据初始化完成
+[INFO] 示例数据初始化完成！
+=========================================
+开始导入图片到数据库...
+Hibernate: insert into chat_record (create_time,prompt,response,status,user_id) values (?,?,?,?,?)
+Hibernate: insert into chat_record (create_time,prompt,response,status,user_id) values (?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+处理时期: 先秦
+[DEBUG] 保存聊天记录到数据库: 你好...
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+[DEBUG] 保存聊天记录到数据库: 汉服的起源...
+[DEBUG] 保存服饰时期图片: /images/wei.jpg
+[DEBUG] 保存服饰时期图片: /images/minguo.jpg
+[DEBUG] 保存服饰时期图片: /images/song.jpg
+[DEBUG] 保存服饰时期图片: /images/tang.jpg
+[DEBUG] 保存服饰时期图片: /images/qin.jpg
+Hibernate: insert into favorite (description,item_id,link,saved_at,title,type,username) values (?,?,?,?,?,?,?)
+[DEBUG] 保存服饰时期图片: /images/primitive.jpg
+[DEBUG] 保存图片信息: 唐代襦裙
+[DEBUG] 保存图片信息: 明代官服
+[DEBUG] 保存图片信息: 清代旗袍
+Hibernate: insert into favorite (description,item_id,link,saved_at,title,type,username) values (?,?,?,?,?,?,?)
+Hibernate: insert into product (category,create_time,description,image_path,name,price,stock,update_time) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into product (category,create_time,description,image_path,name,price,stock,update_time) values (?,?,?,?,?,?,?,?)
+[DEBUG] 保存服饰时期图片: /images/modern.jpg
+[DEBUG] 保存服饰时期图片: /images/ming.jpg
+[DEBUG] 保存服饰时期图片: /images/zhou.jpg
+[DEBUG] 保存服饰时期图片: /images/xia.jpg
+Hibernate: insert into product (category,create_time,description,image_path,name,price,stock,update_time) values (?,?,?,?,?,?,?,?)
+Hibernate: insert into review (content,create_time,product_id,rating,user_id) values (?,?,?,?,?)
+Hibernate: insert into review (content,create_time,product_id,rating,user_id) values (?,?,?,?,?)
+[DEBUG] 保存收藏: 唐代服饰
+Hibernate: insert into orders (create_time,order_number,payment_method,recipient_address,recipient_name,recipient_phone,status,total_amount,update_time,user_id) values (?,?,?,?,?,?,?,?,?,?)
+Hibernate: insert into orders (create_time,order_number,payment_method,recipient_address,recipient_name,recipient_phone,status,total_amount,update_time,user_id) values (?,?,?,?,?,?,?,?,?,?)
+[DEBUG] 保存收藏: 明代圆领袍
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,cs1_0.user_id from chat_session cs1_0
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,cs1_0.user_id from chat_session cs1_0
+[DEBUG] 保存商品信息: 明代圆领袍
+[DEBUG] 保存评论，评分: 5
+[DEBUG] 保存评论，评分: 4
+[DEBUG] 保存商品信息: 清代汉服
+[DEBUG] 保存商品信息: 唐代襦裙套装
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+[DEBUG] 创建订单: 27894466-5a12-41b1-857c-38700d062c38
+[DEBUG] 创建订单: 8033b45d-1572-4bab-8e5c-bdba0fbbd17e
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: insert into message (content,create_time,role,session_id) values (?,?,?,?)
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: insert into message (content,create_time,role,session_id) values (?,?,?,?)
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+[DEBUG] 保存消息到会话: 32d19695-b1e2-4b51-84d8-2a145ac9f604，角色: user
+Hibernate: delete from image where id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from chat_session cs1_0 left join user u1_0 on u1_0.id=cs1_0.user_id where cs1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+[DEBUG] 保存消息到会话: d8234b4d-af25-41a1-8494-f7e7244caf99，角色: user
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from chat_session cs1_0 left join user u1_0 on u1_0.id=cs1_0.user_id where cs1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: update chat_session set create_time=?,session_id=?,title=?,update_time=?,user_id=? where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: update chat_session set create_time=?,session_id=?,title=?,update_time=?,user_id=? where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,cs1_0.user_id from chat_session cs1_0
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,cs1_0.user_id from chat_session cs1_0
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: insert into message (content,create_time,role,session_id) values (?,?,?,?)
+Hibernate: insert into message (content,create_time,role,session_id) values (?,?,?,?)
+已删除 26 张旧的先秦图片
+添加图片: 004f322edcfbecc6e9a30ed8d31469f.jpg -> 004f322edcfbecc6e9a30ed8d31469f.jpg
+添加图片: 17a2d803e5f9aa402ac004910730754.jpg -> 17a2d803e5f9aa402ac004910730754.jpg
+添加图片: 17e7b1699dea1a278468beb7795c0b6.jpg -> 17e7b1699dea1a278468beb7795c0b6.jpg
+添加图片: 1811059913e5cf6dc07563415649cc6.jpg -> 1811059913e5cf6dc07563415649cc6.jpg
+添加图片: 3ce211011b78903e19b952fe885051c.jpg -> 3ce211011b78903e19b952fe885051c.jpg
+添加图片: 4a267f4d2810c48765c08920f19493f.jpg -> 4a267f4d2810c48765c08920f19493f.jpg
+添加图片: 53c974ae31ad31fcd8098c5a56d4e76.jpg -> 53c974ae31ad31fcd8098c5a56d4e76.jpg
+添加图片: 5989d107ebaff6fb16b82924fea9c94.jpg -> 5989d107ebaff6fb16b82924fea9c94.jpg
+添加图片: 8106272125e4d646e85f9b8a3e55cae.jpg -> 8106272125e4d646e85f9b8a3e55cae.jpg
+添加图片: 8e710721bd2cb1aea30ab68214a3690.jpg -> 8e710721bd2cb1aea30ab68214a3690.jpg
+添加图片: 9b17b49b12d7dcee97cf7ebdc560cc6.jpg -> 9b17b49b12d7dcee97cf7ebdc560cc6.jpg
+添加图片: bea1157145129c0163ec479ba9ad091.jpg -> bea1157145129c0163ec479ba9ad091.jpg
+添加图片: d5cddadfb48c397f83be73bb1999d3d.jpg -> d5cddadfb48c397f83be73bb1999d3d.jpg
+添加图片: eb1bb4d389bb48f265f99f408dd951d.jpg -> eb1bb4d389bb48f265f99f408dd951d.jpg
+添加图片: qing1.jpg -> qing1.jpg
+添加图片: qing2.jpg -> qing2.jpg
+添加图片: qing3.jpg -> qing3.jpg
+添加图片: qing4.jpg -> qing4.jpg
+添加图片: qing5.jpg -> qing5.jpg
+添加图片: qing6.jpg -> qing6.jpg
+添加图片: xianqin1.jpg -> xianqin1.jpg
+添加图片: xianqin2.jpg -> xianqin2.jpg
+添加图片: xianqin3.jpg -> xianqin3.jpg
+添加图片: xianqin4.jpg -> xianqin4.jpg
+添加图片: xianqin5.jpg -> xianqin5.jpg
+添加图片: xianqin6.jpg -> xianqin6.jpg
+处理时期: 原始
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+[DEBUG] 保存消息到会话: d8234b4d-af25-41a1-8494-f7e7244caf99，角色: assistant
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from chat_session cs1_0 left join user u1_0 on u1_0.id=cs1_0.user_id where cs1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: update chat_session set create_time=?,session_id=?,title=?,update_time=?,user_id=? where id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+[DEBUG] 异步保存聊天交互完成
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+[DEBUG] 保存消息到会话: 32d19695-b1e2-4b51-84d8-2a145ac9f604，角色: assistant
+Hibernate: delete from image where id=?
+Hibernate: select cs1_0.id,cs1_0.create_time,cs1_0.session_id,cs1_0.title,cs1_0.update_time,u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from chat_session cs1_0 left join user u1_0 on u1_0.id=cs1_0.user_id where cs1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: update chat_session set create_time=?,session_id=?,title=?,update_time=?,user_id=? where id=?
+[DEBUG] 异步保存聊天交互完成
+已删除 7 张旧的原始图片
+添加图片: 19da3c7c2cf64164aa0c1de0897cad6.jpg -> 19da3c7c2cf64164aa0c1de0897cad6.jpg
+添加图片: 3fd3d032e05db3380a8c7413222a91a.jpg -> 3fd3d032e05db3380a8c7413222a91a.jpg
+添加图片: 416de409cab79b1e6e3dbce3b3f0ac0.jpg -> 416de409cab79b1e6e3dbce3b3f0ac0.jpg
+添加图片: 58b493a6c116842c526352bf6da8573.jpg -> 58b493a6c116842c526352bf6da8573.jpg
+添加图片: 879e7614f113d2da0ab99003322cb86.jpg -> 879e7614f113d2da0ab99003322cb86.jpg
+添加图片: c66008c5140f751e2707dc8e69287b2.jpg -> c66008c5140f751e2707dc8e69287b2.jpg
+添加图片: c7e65e6824cf40d9522823849034699.jpg -> c7e65e6824cf40d9522823849034699.jpg
+处理时期: 唐代
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 40 张旧的唐代图片
+添加图片: 01f14fc8c2b24af9dc6ccfa7880566f.jpg -> 01f14fc8c2b24af9dc6ccfa7880566f.jpg
+添加图片: 135a27f43c9118db718ac3665837a17.jpg -> 135a27f43c9118db718ac3665837a17.jpg
+添加图片: 1749c351283167642d66105e2a84c33.jpg -> 1749c351283167642d66105e2a84c33.jpg
+添加图片: 174ebf20685dae9686a65df33781af1.jpg -> 174ebf20685dae9686a65df33781af1.jpg
+添加图片: 17994fb53034d74f21343dccc31e240.jpg -> 17994fb53034d74f21343dccc31e240.jpg
+添加图片: 1fbd46f791347bcef78c4a9b1268820.jpg -> 1fbd46f791347bcef78c4a9b1268820.jpg
+添加图片: 2250e840f7c494a0671c4ec24ecab07.jpg -> 2250e840f7c494a0671c4ec24ecab07.jpg
+添加图片: 241d7591f8299a6a914cb70276b3230.jpg -> 241d7591f8299a6a914cb70276b3230.jpg
+添加图片: 2abfffc4403e226929bd212cc074d48.jpg -> 2abfffc4403e226929bd212cc074d48.jpg
+添加图片: 32a603cdbf54e9c18ba6f64cb726d52.jpg -> 32a603cdbf54e9c18ba6f64cb726d52.jpg
+添加图片: 369258fec11926b5c6b7683dfb9b85f.jpg -> 369258fec11926b5c6b7683dfb9b85f.jpg
+添加图片: 37560717224559f7c9192ad3cc478bb.jpg -> 37560717224559f7c9192ad3cc478bb.jpg
+添加图片: 3b7ca36eaab3aab6dd30e0a2c9ca688.jpg -> 3b7ca36eaab3aab6dd30e0a2c9ca688.jpg
+添加图片: 4547388c221a95e12b167d89baec59e.jpg -> 4547388c221a95e12b167d89baec59e.jpg
+添加图片: 50a9e80c714ede33f6154f1384f8130.jpg -> 50a9e80c714ede33f6154f1384f8130.jpg
+添加图片: 574bd8dbec6eafc2a182942772e4ee7.jpg -> 574bd8dbec6eafc2a182942772e4ee7.jpg
+添加图片: 75066ae45d62ab2097348058ff2e7dc.jpg -> 75066ae45d62ab2097348058ff2e7dc.jpg
+添加图片: 754b789ee4a0926cb57587f93176afe.jpg -> 754b789ee4a0926cb57587f93176afe.jpg
+添加图片: 81897c4ed710e9fc6b0e986cbdef7a6.jpg -> 81897c4ed710e9fc6b0e986cbdef7a6.jpg
+添加图片: 8500ff06a623c0a476ca81e7f44b910.jpg -> 8500ff06a623c0a476ca81e7f44b910.jpg
+添加图片: 99757a859f67db67502cc811cb205de.jpg -> 99757a859f67db67502cc811cb205de.jpg
+添加图片: 9a613af15030f088d92a8439db56b87.jpg -> 9a613af15030f088d92a8439db56b87.jpg
+添加图片: a1a9755858c9f0ac9dc13dec05bbd4b.jpg -> a1a9755858c9f0ac9dc13dec05bbd4b.jpg
+添加图片: a7d0206c0a839a8b7d39c3766fdeb47.jpg -> a7d0206c0a839a8b7d39c3766fdeb47.jpg
+添加图片: af5f7bdfc4825c2ff08d35d89a192e1.jpg -> af5f7bdfc4825c2ff08d35d89a192e1.jpg
+添加图片: b0818d6d742b36659d5f0351718be2d.jpg -> b0818d6d742b36659d5f0351718be2d.jpg
+添加图片: c175617731cf391b4854a9c82a1bbef.jpg -> c175617731cf391b4854a9c82a1bbef.jpg
+添加图片: cb050bab999f6dd736edc5b36434960.jpg -> cb050bab999f6dd736edc5b36434960.jpg
+添加图片: dd7b16b7e242b46c0ecdbe1ad0aee03.jpg -> dd7b16b7e242b46c0ecdbe1ad0aee03.jpg
+添加图片: e1d9aba356f61ce2fb01e000a7bd79e.jpg -> e1d9aba356f61ce2fb01e000a7bd79e.jpg
+添加图片: e5ac541436427e0e08dfe149e602715.jpg -> e5ac541436427e0e08dfe149e602715.jpg
+添加图片: ef6f8f29114cbff2868fb2bf4838715.jpg -> ef6f8f29114cbff2868fb2bf4838715.jpg
+添加图片: tang1.jpg -> tang1.jpg
+添加图片: tang2.jpg -> tang2.jpg
+添加图片: tang3.jpg -> tang3.jpg
+添加图片: tang4.jpg -> tang4.jpg
+添加图片: tang5.jpg -> tang5.jpg
+添加图片: tang6.jpg -> tang6.jpg
+处理时期: 夏商周
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 30 张旧的夏商周图片
+添加图片: 067113d07b6038d8c792c840528c104.jpg -> 067113d07b6038d8c792c840528c104.jpg
+添加图片: 1b8d4433e9e624b4e71f6e8b7c2d19c.jpg -> 1b8d4433e9e624b4e71f6e8b7c2d19c.jpg
+添加图片: 22d0a402dcb51907786a6a6d825b6ec.jpg -> 22d0a402dcb51907786a6a6d825b6ec.jpg
+添加图片: 2c57274386fddaa8109c590d755b175.jpg -> 2c57274386fddaa8109c590d755b175.jpg
+添加图片: 531b642b4487abda5b15ca3b120e454.jpg -> 531b642b4487abda5b15ca3b120e454.jpg
+添加图片: 5eb7e10ef3d36813a6f3a1e05bb404e.jpg -> 5eb7e10ef3d36813a6f3a1e05bb404e.jpg
+添加图片: 66eed9233e2c0a5f71345d2679a4dc2.jpg -> 66eed9233e2c0a5f71345d2679a4dc2.jpg
+添加图片: 6773ac4ab2d9e04183ff7b82cbd0c6e.jpg -> 6773ac4ab2d9e04183ff7b82cbd0c6e.jpg
+添加图片: 6fbda99570ab92a1c9fe424f7208e5e.jpg -> 6fbda99570ab92a1c9fe424f7208e5e.jpg
+添加图片: 798eb24f8f8be88b696e06923ee6ffa.jpg -> 798eb24f8f8be88b696e06923ee6ffa.jpg
+添加图片: 7ae87c8770d7a4266e58524f252a8c3.jpg -> 7ae87c8770d7a4266e58524f252a8c3.jpg
+添加图片: 7bfb040da67f8c1bf2d16ee88133169.jpg -> 7bfb040da67f8c1bf2d16ee88133169.jpg
+添加图片: 7ea09d0fdf1e6a74ff5de09a922de24.jpg -> 7ea09d0fdf1e6a74ff5de09a922de24.jpg
+添加图片: 809a34372d248bfddd69d0d62ae8e3b.jpg -> 809a34372d248bfddd69d0d62ae8e3b.jpg
+添加图片: 85e832cb5a6bfe0036d3bf4c9d70a45.jpg -> 85e832cb5a6bfe0036d3bf4c9d70a45.jpg
+添加图片: 88bb32d199aeada20d6c9273665f33a.jpg -> 88bb32d199aeada20d6c9273665f33a.jpg
+添加图片: 88dbcc049cb4eea87602c667220d263.jpg -> 88dbcc049cb4eea87602c667220d263.jpg
+添加图片: 8a315a814726f640c6806962a69f0db.jpg -> 8a315a814726f640c6806962a69f0db.jpg
+添加图片: 8b3ec88dfe82c6494f1f5f20d2870e3.jpg -> 8b3ec88dfe82c6494f1f5f20d2870e3.jpg
+添加图片: 9a7b1844bd17a24baf311a2b896ee4d.jpg -> 9a7b1844bd17a24baf311a2b896ee4d.jpg
+添加图片: 9dee8271c5b7dcc1fdc3261dabf09c6.jpg -> 9dee8271c5b7dcc1fdc3261dabf09c6.jpg
+添加图片: a1dde6acbc50c06b2fa69ef6ece1f0c.jpg -> a1dde6acbc50c06b2fa69ef6ece1f0c.jpg
+添加图片: bbaac5fb1ccbb89493587642f40c8e8.jpg -> bbaac5fb1ccbb89493587642f40c8e8.jpg
+添加图片: c3cbb5ff7c88105b5c2211ebcf8dd59.jpg -> c3cbb5ff7c88105b5c2211ebcf8dd59.jpg
+添加图片: c4cd74147bbef92aea9aafeef5ef7ac.jpg -> c4cd74147bbef92aea9aafeef5ef7ac.jpg
+添加图片: c5013458de722a737fc8545edd73c78.jpg -> c5013458de722a737fc8545edd73c78.jpg
+添加图片: e5ecdde17c5e586366bfc95413bd40d.jpg -> e5ecdde17c5e586366bfc95413bd40d.jpg
+添加图片: eefe3362a73f5a1024c1b0e736e123c.jpg -> eefe3362a73f5a1024c1b0e736e123c.jpg
+添加图片: f17eec0b374ef7ad92bc0a53f15fcd3.jpg -> f17eec0b374ef7ad92bc0a53f15fcd3.jpg
+添加图片: ff1d957a9aa212b9aab3af9511ecb67.jpg -> ff1d957a9aa212b9aab3af9511ecb67.jpg
+处理时期: 宋代
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 40 张旧的宋代图片
+添加图片: 040735c2128e4155bb66b02a4a4ea9f.jpg -> 040735c2128e4155bb66b02a4a4ea9f.jpg
+添加图片: 05f212c51afcce6e65703d5e39df5be.jpg -> 05f212c51afcce6e65703d5e39df5be.jpg
+添加图片: 082a3a4823725993725293f89fc30c7.jpg -> 082a3a4823725993725293f89fc30c7.jpg
+添加图片: 1278caa7838c5d45c29ce7d7a57e3d8.jpg -> 1278caa7838c5d45c29ce7d7a57e3d8.jpg
+添加图片: 1b6226f7d56cd8c5ea1c8037fb6664b.jpg -> 1b6226f7d56cd8c5ea1c8037fb6664b.jpg
+添加图片: 24944640a894ec491ab9e234d034847.jpg -> 24944640a894ec491ab9e234d034847.jpg
+添加图片: 297cc68d06083a7b5f9b24f72b9a5b7.jpg -> 297cc68d06083a7b5f9b24f72b9a5b7.jpg
+添加图片: 3877e3cd8254aaf6789858275ffddfb.jpg -> 3877e3cd8254aaf6789858275ffddfb.jpg
+添加图片: 3d13f52a1bf440a4f0cb096e12c9c7b.jpg -> 3d13f52a1bf440a4f0cb096e12c9c7b.jpg
+添加图片: 3f91d8f7d47f44382afdc65cacad25c.jpg -> 3f91d8f7d47f44382afdc65cacad25c.jpg
+添加图片: 48b31577ee342f74f1d4212d5a6d939.jpg -> 48b31577ee342f74f1d4212d5a6d939.jpg
+添加图片: 539d9f763c240a8ff59ca2798b2a9fe.jpg -> 539d9f763c240a8ff59ca2798b2a9fe.jpg
+添加图片: 566e75215c88905263ce9b2b37e9770.jpg -> 566e75215c88905263ce9b2b37e9770.jpg
+添加图片: 639addfc72b414c9a367071f93faa7d.jpg -> 639addfc72b414c9a367071f93faa7d.jpg
+添加图片: 657a17db4851f50b0a240c71a572b15.jpg -> 657a17db4851f50b0a240c71a572b15.jpg
+添加图片: 73f9bc4de8a8c3710fe36dacd7d720d.jpg -> 73f9bc4de8a8c3710fe36dacd7d720d.jpg
+添加图片: 755aca833f4fb5ce7da4b7622960b25.jpg -> 755aca833f4fb5ce7da4b7622960b25.jpg
+添加图片: 76a29034f99eaafed3cbe0e249fee3a.jpg -> 76a29034f99eaafed3cbe0e249fee3a.jpg
+添加图片: 7ca2bc67a2ac58ae82e08e129bd7dd9.jpg -> 7ca2bc67a2ac58ae82e08e129bd7dd9.jpg
+添加图片: 8466a0752d330f8b9d90d222c94f84e.jpg -> 8466a0752d330f8b9d90d222c94f84e.jpg
+添加图片: 8cb18d96bf1d8fca9fa9cb78151a2eb.jpg -> 8cb18d96bf1d8fca9fa9cb78151a2eb.jpg
+添加图片: 98296b7927ab7a828fda38a49353cb5.jpg -> 98296b7927ab7a828fda38a49353cb5.jpg
+添加图片: ad653df31238aebed150a163b4954ca.jpg -> ad653df31238aebed150a163b4954ca.jpg
+添加图片: c2a1db96cae03f53011b2e10e770e42.jpg -> c2a1db96cae03f53011b2e10e770e42.jpg
+添加图片: cfc1d561ea1014479f4470137e8865f.jpg -> cfc1d561ea1014479f4470137e8865f.jpg
+添加图片: d66866a575df53b5c4a5f18971ab0ef.jpg -> d66866a575df53b5c4a5f18971ab0ef.jpg
+添加图片: d7bf4e929eab90eb2634d9d751f9fa4.jpg -> d7bf4e929eab90eb2634d9d751f9fa4.jpg
+添加图片: d8aa76b06a825652b5cd2ea5fee1fb1.jpg -> d8aa76b06a825652b5cd2ea5fee1fb1.jpg
+添加图片: d8e6802e5c9f29454c684a439decaf6.jpg -> d8e6802e5c9f29454c684a439decaf6.jpg
+添加图片: ea6a10c5270e5f4d853e558fd9f2177.jpg -> ea6a10c5270e5f4d853e558fd9f2177.jpg
+添加图片: eb79ebb975c30077dedc01d07248982.jpg -> eb79ebb975c30077dedc01d07248982.jpg
+添加图片: ed22ada73c901294ad2906c3e5a3606.jpg -> ed22ada73c901294ad2906c3e5a3606.jpg
+添加图片: ef1fe6d82fb2494b9808bfea2d43163.jpg -> ef1fe6d82fb2494b9808bfea2d43163.jpg
+添加图片: f6e792973081626433884e310944110.jpg -> f6e792973081626433884e310944110.jpg
+添加图片: song1.jpg -> song1.jpg
+添加图片: song2.jpg -> song2.jpg
+添加图片: song3.jpg -> song3.jpg
+添加图片: song4.jpg -> song4.jpg
+添加图片: song5.jpg -> song5.jpg
+添加图片: song6.jpg -> song6.jpg
+处理时期: 明代
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 8 张旧的明代图片
+添加图片: ming1.jpg -> ming1.jpg
+添加图片: ming2.jpg -> ming2.jpg
+添加图片: ming3.jpg -> ming3.jpg
+添加图片: ming4.jpg -> ming4.jpg
+添加图片: ming5.jpg -> ming5.jpg
+添加图片: ming6.jpg -> ming6.jpg
+处理时期: 春秋战国
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 15 张旧的春秋战国图片
+添加图片: 01ef8c4011659fe6e6651dd1be1c53e.jpg -> 01ef8c4011659fe6e6651dd1be1c53e.jpg
+添加图片: 0478113cb062c06cda296388566f37b.jpg -> 0478113cb062c06cda296388566f37b.jpg
+添加图片: 2ccc5532d53fc75318ac034edfa00f5.jpg -> 2ccc5532d53fc75318ac034edfa00f5.jpg
+添加图片: 3b1a3e3e14b77664dd7bad142945612.jpg -> 3b1a3e3e14b77664dd7bad142945612.jpg
+添加图片: 5110ec2a0068bc5ffbd3e2582d66918.jpg -> 5110ec2a0068bc5ffbd3e2582d66918.jpg
+添加图片: 6f057263889c93506cff61d07eeb398.jpg -> 6f057263889c93506cff61d07eeb398.jpg
+添加图片: 86424e01a34d1de5e5c162b8ccfcd42.jpg -> 86424e01a34d1de5e5c162b8ccfcd42.jpg
+添加图片: 9b9f3d928487f520f075c2206d36c4d.jpg -> 9b9f3d928487f520f075c2206d36c4d.jpg
+添加图片: a75753f536175ba253a8f466aea242e.jpg -> a75753f536175ba253a8f466aea242e.jpg
+添加图片: ad8cd08cf861fd5feb0747dcdfe5781.jpg -> ad8cd08cf861fd5feb0747dcdfe5781.jpg
+添加图片: c30c032e6f716cdaaeeb091170deef6.jpg -> c30c032e6f716cdaaeeb091170deef6.jpg
+添加图片: d0ed864f4eb7092f4a3a747b4887e53.jpg -> d0ed864f4eb7092f4a3a747b4887e53.jpg
+添加图片: db05c9ddae2daf34e1ed4a3f857d1f7.jpg -> db05c9ddae2daf34e1ed4a3f857d1f7.jpg
+添加图片: e058a5b94f975140c6c15adc1074f7d.jpg -> e058a5b94f975140c6c15adc1074f7d.jpg
+添加图片: fe3616f48ab237154b7029d167269d3.jpg -> fe3616f48ab237154b7029d167269d3.jpg
+处理时期: 民国
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 42 张旧的民国图片
+添加图片: 0c1bebbb1c654f49098b9650568e87d.jpg -> 0c1bebbb1c654f49098b9650568e87d.jpg
+添加图片: 0d8464e13081365daefafd21d2a1a94.jpg -> 0d8464e13081365daefafd21d2a1a94.jpg
+添加图片: 0e36a09f45bed4130762cd2c0938f82.jpg -> 0e36a09f45bed4130762cd2c0938f82.jpg
+添加图片: 0e3b99bd694e537181be30bebe981b5.jpg -> 0e3b99bd694e537181be30bebe981b5.jpg
+添加图片: 1b084158d3acb9a785de7d9e95f7e2e.jpg -> 1b084158d3acb9a785de7d9e95f7e2e.jpg
+添加图片: 27c7f66e4c4ac5a003d3a898f0d6d43.jpg -> 27c7f66e4c4ac5a003d3a898f0d6d43.jpg
+添加图片: 331856bb828a91a54f5945b5541acc5.jpg -> 331856bb828a91a54f5945b5541acc5.jpg
+添加图片: 359239bb79db378a97be89c4e0c39ad.jpg -> 359239bb79db378a97be89c4e0c39ad.jpg
+添加图片: 3ac73babdd0f46b400bdae397f2c774.jpg -> 3ac73babdd0f46b400bdae397f2c774.jpg
+添加图片: 3af9ea0fe9e2834baa31909feaa28eb.jpg -> 3af9ea0fe9e2834baa31909feaa28eb.jpg
+添加图片: 3b2b3a4dbac2eacba46fb0f1511b504.jpg -> 3b2b3a4dbac2eacba46fb0f1511b504.jpg
+添加图片: 44dfa3bdbef37c2c5f84c945cf42dfb.jpg -> 44dfa3bdbef37c2c5f84c945cf42dfb.jpg
+添加图片: 5235a01221d50ee2c43771c91c2aa31.jpg -> 5235a01221d50ee2c43771c91c2aa31.jpg
+添加图片: 559742a24a72f7563a82eda10236323.jpg -> 559742a24a72f7563a82eda10236323.jpg
+添加图片: 59f01c8f67f959975d57dfdbb94b8b9.jpg -> 59f01c8f67f959975d57dfdbb94b8b9.jpg
+添加图片: 5a7458a04ab6f1da6720b2d40096b81.jpg -> 5a7458a04ab6f1da6720b2d40096b81.jpg
+添加图片: 695fb9408ae4553a30db52fc8788fac.jpg -> 695fb9408ae4553a30db52fc8788fac.jpg
+添加图片: 70854cf13efac4f3ce36b8b54e1e962.jpg -> 70854cf13efac4f3ce36b8b54e1e962.jpg
+添加图片: 718508c1757b00e91a62ecd787721dc.jpg -> 718508c1757b00e91a62ecd787721dc.jpg
+添加图片: 74b098ec5062f483e208811b179a945.jpg -> 74b098ec5062f483e208811b179a945.jpg
+添加图片: 77d66b6b84fff055e3951277f4727d3.jpg -> 77d66b6b84fff055e3951277f4727d3.jpg
+添加图片: 783f6dbbeddf1e8a8fc42123468bf08.jpg -> 783f6dbbeddf1e8a8fc42123468bf08.jpg
+添加图片: 7a28159217111cf7709508b2f2f57aa.jpg -> 7a28159217111cf7709508b2f2f57aa.jpg
+添加图片: 7aa41dbb74d6a6ddf03803812941a05.jpg -> 7aa41dbb74d6a6ddf03803812941a05.jpg
+添加图片: 7e2baf04eac67070e913c2809a53ff9.jpg -> 7e2baf04eac67070e913c2809a53ff9.jpg
+添加图片: 83b043f9cdf60759653669909a6072f.jpg -> 83b043f9cdf60759653669909a6072f.jpg
+添加图片: 8719d19a48a42aa105000157dbd5e63.jpg -> 8719d19a48a42aa105000157dbd5e63.jpg
+添加图片: 8c88c9cdd72603f115934eb19ae1253.jpg -> 8c88c9cdd72603f115934eb19ae1253.jpg
+添加图片: 8ffad63616debf5793b068303cffa7b.jpg -> 8ffad63616debf5793b068303cffa7b.jpg
+添加图片: 9794a5218b519d33b6530511e2ef5f5.jpg -> 9794a5218b519d33b6530511e2ef5f5.jpg
+添加图片: 9c35fb4a05448d4d4dd8ac9a14d1c76.jpg -> 9c35fb4a05448d4d4dd8ac9a14d1c76.jpg
+添加图片: a065424381ab637956fb38e07bab678.jpg -> a065424381ab637956fb38e07bab678.jpg
+添加图片: a2074c7bab7ee696a73111698401386.jpg -> a2074c7bab7ee696a73111698401386.jpg
+添加图片: a60b4f311d7450940cd5f32de6784fd.jpg -> a60b4f311d7450940cd5f32de6784fd.jpg
+添加图片: ad0772a8a3b5b96288a93ab7cf1b9e4.jpg -> ad0772a8a3b5b96288a93ab7cf1b9e4.jpg
+添加图片: bd9e0257e09447fbc9ac1e2db3b537b.jpg -> bd9e0257e09447fbc9ac1e2db3b537b.jpg
+添加图片: da22a2397d7cba0cc194808f1ffe923.jpg -> da22a2397d7cba0cc194808f1ffe923.jpg
+添加图片: e94468febd6c8f227c0c660591b70c5.jpg -> e94468febd6c8f227c0c660591b70c5.jpg
+添加图片: ed4b038f33c4b2e4cd5fa770ff0816b.jpg -> ed4b038f33c4b2e4cd5fa770ff0816b.jpg
+添加图片: eda3f75ca1a7e2a3774ad2d44e2b7a8.jpg -> eda3f75ca1a7e2a3774ad2d44e2b7a8.jpg
+添加图片: f1140dcc06b0401dfafc0f06f8bf718.jpg -> f1140dcc06b0401dfafc0f06f8bf718.jpg
+添加图片: fce565ed140fcae9c04640ae2d5dedd.jpg -> fce565ed140fcae9c04640ae2d5dedd.jpg
+处理时期: 汉代
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 17 张旧的汉代图片
+添加图片: 2fe433f4626f08637bdd22317859117.jpg -> 2fe433f4626f08637bdd22317859117.jpg
+添加图片: 38a13adeb2f2d11767cc4e0c9924af8.jpg -> 38a13adeb2f2d11767cc4e0c9924af8.jpg
+添加图片: 3dfbd8c3db88689e988ddb08c591e33.jpg -> 3dfbd8c3db88689e988ddb08c591e33.jpg
+添加图片: 489c33ca6c0135e92cb0163e9516094.jpg -> 489c33ca6c0135e92cb0163e9516094.jpg
+添加图片: 7d9336af9ee00158ac0e2b94e0c6327.jpg -> 7d9336af9ee00158ac0e2b94e0c6327.jpg
+添加图片: 8f533ccc4f494b2ffc3aad41fc91671.jpg -> 8f533ccc4f494b2ffc3aad41fc91671.jpg
+添加图片: 930c56708e7fd6e514cccf41cd2ff4e.jpg -> 930c56708e7fd6e514cccf41cd2ff4e.jpg
+添加图片: 9f6ca099b89823ccf7ca8e3c3aa217a.jpg -> 9f6ca099b89823ccf7ca8e3c3aa217a.jpg
+添加图片: b860a2365656745d69724b5ed0f7ddc.jpg -> b860a2365656745d69724b5ed0f7ddc.jpg
+添加图片: d17cc0b3c7113f610f0d5cccee98f61.jpg -> d17cc0b3c7113f610f0d5cccee98f61.jpg
+添加图片: dc7283a7091a630ef3f99b40c7ff0c1.jpg -> dc7283a7091a630ef3f99b40c7ff0c1.jpg
+添加图片: handai1.jpg -> handai1.jpg
+添加图片: handai2.jpg -> handai2.jpg
+添加图片: handai3.jpg -> handai3.jpg
+添加图片: handai4.jpg -> handai4.jpg
+添加图片: handai5.jpg -> handai5.jpg
+添加图片: handai6.jpg -> handai6.jpg
+处理时期: 清代
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 26 张旧的清代图片
+添加图片: 08ed8436bc133925f5ae6c871a8064a.jpg -> 08ed8436bc133925f5ae6c871a8064a.jpg
+添加图片: 0a86ffc2fc0cebeb936e3d9bcd5102a.jpg -> 0a86ffc2fc0cebeb936e3d9bcd5102a.jpg
+添加图片: 21c2d398da02d03d184ceeeb114981e.jpg -> 21c2d398da02d03d184ceeeb114981e.jpg
+添加图片: 25744b0688d1b3a3ef4d3563aed28af.jpg -> 25744b0688d1b3a3ef4d3563aed28af.jpg
+添加图片: 4dd9096a5f85c9fb42ae91f3c6358c3.jpg -> 4dd9096a5f85c9fb42ae91f3c6358c3.jpg
+添加图片: 5db65c7db0ce078cb830f502dc3a4cc.jpg -> 5db65c7db0ce078cb830f502dc3a4cc.jpg
+添加图片: 61ec7a95c22fb5235fef878c91ea80b.jpg -> 61ec7a95c22fb5235fef878c91ea80b.jpg
+添加图片: 697aef08c855dc06efb8bec073c2749.jpg -> 697aef08c855dc06efb8bec073c2749.jpg
+添加图片: 7229a8d354044f36433b06e9ba79133.jpg -> 7229a8d354044f36433b06e9ba79133.jpg
+添加图片: 7320a1b4aaf766ea6400d052eb46ff7.jpg -> 7320a1b4aaf766ea6400d052eb46ff7.jpg
+添加图片: 77fe4c47addd4439cf6e8d914d280a5.jpg -> 77fe4c47addd4439cf6e8d914d280a5.jpg
+添加图片: 8430f32c3412fcfb580ccdfb7310439.jpg -> 8430f32c3412fcfb580ccdfb7310439.jpg
+添加图片: b7a975d56d3c03d60d1388e2ae23397.jpg -> b7a975d56d3c03d60d1388e2ae23397.jpg
+添加图片: cee91c565447c61c8d2ff60c57f5c23.jpg -> cee91c565447c61c8d2ff60c57f5c23.jpg
+添加图片: d383f8bb49807265ceba0c9fac15928.jpg -> d383f8bb49807265ceba0c9fac15928.jpg
+添加图片: d7acec519c63545e84177c4c506eebb.jpg -> d7acec519c63545e84177c4c506eebb.jpg
+添加图片: e68f18c339cdb02202ef52ee634f4fd.jpg -> e68f18c339cdb02202ef52ee634f4fd.jpg
+添加图片: e9bb253234426f94c266d153967f392.jpg -> e9bb253234426f94c266d153967f392.jpg
+添加图片: ea2534d6c2ecd86c7259eae42e872f0.jpg -> ea2534d6c2ecd86c7259eae42e872f0.jpg
+添加图片: ed89ff131e37a1c33488b07dee9d1ec.jpg -> ed89ff131e37a1c33488b07dee9d1ec.jpg
+添加图片: f21e17de26ec9ad81fbb316e2115a80.jpg -> f21e17de26ec9ad81fbb316e2115a80.jpg
+添加图片: f2269d24b3d4c85fcc7b41c0c6b42de.jpg -> f2269d24b3d4c85fcc7b41c0c6b42de.jpg
+添加图片: f92d7c95c1803396948fa7ea02a226f.jpg -> f92d7c95c1803396948fa7ea02a226f.jpg
+添加图片: fc99958af1e4fda1f8c212bafe16bba.jpg -> fc99958af1e4fda1f8c212bafe16bba.jpg
+处理时期: 购物
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 109 张旧的购物图片
+添加图片: 0312435b95e7155f9529c77a403a162.jpg -> 现代汉服改良版-云想衣裳
+添加图片: 139db95f82d3b5884367c6aeed342e0.jpg -> 传统元素连衣裙-花好月圆
+添加图片: 18e675393b98bf1f109e19fb1c4f181.jpg -> 中式刺绣外套-锦绣前程
+添加图片: 1cbf0f3aeb2ada2ee9aa776ef55e5a2.jpg -> 民国风汉服-花样年华
+添加图片: 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（白）.jpg -> 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（白）
+添加图片: 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（红）.jpg -> 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（红）
+添加图片: 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（蓝）.jpg -> 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（蓝）
+添加图片: 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（黑）.jpg -> 2026唐制圆领袍李白汉服缺腾袍青少年汉服男女帅气侠客中国风古装（黑）
+添加图片: 27741ae0a2d2032469b76c7ee68723c.jpg -> 中国风外套-国色天香
+添加图片: 27f27eb3c140e9d8560a99748947bab.jpg -> 古典刺绣长裙-珠圆玉润
+添加图片: 2bf178bc706d45c5d9f7ded9490bdbd.jpg -> 现代汉服改良版-风华正茂
+添加图片: 2e1fceac59ce4a5535782fa80124608.jpg -> 中式立领衬衫-雅致天成
+添加图片: 321de9f303cec51500b26602a5d8dc7.jpg -> 传统花纹外套-金缕玉衣
+添加图片: 3771ea54d293f6faa4e5ca098ad0834.jpg -> 民国风上衣-流光溢彩
+添加图片: 38fc311b0875dcee4dbd9818aeec0e3.jpg -> 中国风连衣裙-绝代风华
+添加图片: 3a447eef0cde58e765828659e65a8c6.jpg -> 古典元素卫衣-锦上添花
+添加图片: 4278566a286e30a1e5ac1fef4b50483.jpg -> 现代汉服套装-气质如兰
+添加图片: 44d71b2aca8d38211682f2bb9d95744.jpg -> 传统刺绣衬衫-雍容华贵
+添加图片: 4907957aea59fc91ae3415a49685e43.jpg -> 中式花纹外套-清新脱俗
+添加图片: 4d4e5a03634e0201ca6216c2ccb305e.jpg -> 民国风长裙-仪态万方
+添加图片: 53e2d6a45e3162dcdf0cb6e0d56af55.jpg -> 现代汉服改良版-精致华丽
+添加图片: 581a983ec9f3121e45b719d3b68c5ee.jpg -> 传统元素连衣裙-舒适时尚
+添加图片: 5ac5374d83f793e25f8e5abaf190fee.jpg -> 中式刺绣外套-经典百搭
+添加图片: 611e382566765feb9a619d5e89efc1b.jpg -> 民国风汉服-气质优雅
+添加图片: 68066c3b4a9e59d5ce1629826088dcf.jpg -> 古典花纹上衣-时尚大方
+添加图片: 694f747714f7084ddee93d5f88331c1.jpg -> 现代唐装-高端大气
+添加图片: 6a0a68bb469ae1d69d680b7e0ea5ee4.jpg -> 中式盘扣衬衫-休闲舒适
+添加图片: 6c34c1cea11e0e36f4fd3d0918caa36.jpg -> 传统图案卫衣-简约时尚
+添加图片: 6da53ae7849e3ee99129c55ac412f8a.jpg -> 中国风外套-优雅得体
+添加图片: 6e0c0795fb55ee5931d02d6269c9b58.jpg -> 古典刺绣长裙-精致华丽
+添加图片: 7275b62537b13eb3e34decf0f2b17bf.jpg -> 现代汉服改良版-古典韵味
+添加图片: 77d9245629879283f4698be35f543e3.jpg -> 传统元素连衣裙-温婉大方
+添加图片: 7df396a9ee821919397150d32ef412d.jpg -> 中式刺绣外套-高端品质
+添加图片: 7e98155349a23154238c4941ae10027.jpg -> 民国风汉服-优雅气质
+添加图片: 9376227ab16ccc593d1f24b3f66485c.jpg -> 古典花纹上衣-简约经典
+添加图片: 93e94ebc0aa8c1eda42ffe23da85f8f.jpg -> 现代唐装-时尚复古
+添加图片: 966044aede2fa5992c86164c016f78b.jpg -> 中式盘扣衬衫-传统工艺
+添加图片: 99ce2461d586d6b51e1d6035499c0ff.jpg -> 传统图案卫衣-舒适面料
+添加图片: 9ba9d36cda3b5aded0a59a30c4a50b4.jpg -> 中国风外套-精美刺绣
+添加图片: 9d3c9d0858e893eb49afe208e50aabc.jpg -> 古典刺绣长裙-飘逸动人
+添加图片: b463c69acdff1a07fe77a77ed1464c4.jpg -> 现代汉服改良版-云想衣裳
+添加图片: b74bc782adbf5af5ef8299ac4f381ef.jpg -> 传统元素连衣裙-花好月圆
+添加图片: b839ce42627eb755892ef38a95dc0a7.jpg -> 中式刺绣外套-锦绣前程
+添加图片: b9f671c29dd86c2126554a16ab52824.jpg -> 民国风汉服-花样年华
+添加图片: ba5efcd47cfd82b6b4bd0d8930992e8.jpg -> 古典花纹上衣-清风徐来
+添加图片: bacea518052adcd51e0eb88919100e7.jpg -> 现代唐装-盛世华章
+添加图片: c0eb64fd3639135cff7494ac1364d0b.jpg -> 中式盘扣衬衫-雅韵天成
+添加图片: c4485b6cbefe57c8d287bbc2bd851ad.jpg -> 传统图案卫衣-古韵今风
+添加图片: c596613536240f344a3619ec694debe.jpg -> 中国风外套-国色天香
+添加图片: c5e32bd43eeef9d816b69628d6359b1.jpg -> 古典刺绣长裙-珠圆玉润
+添加图片: c623a7389b3e8c0196c853fef95438e.jpg -> 现代汉服改良版-风华正茂
+添加图片: c64138e9ef768b6c02e9723905f4595.jpg -> 中式立领衬衫-雅致天成
+添加图片: c7e5db2dfce7c542d2df4cb0ca240cd.jpg -> 传统花纹外套-金缕玉衣
+添加图片: c93286b0a1ec8f0d2e6cdb87062a09c.jpg -> 民国风上衣-流光溢彩
+添加图片: cc6402eeb691e9f76b0160f246c69c0.jpg -> 中国风连衣裙-绝代风华
+添加图片: cccffd7a3f892f6090baee1288ace06.jpg -> 古典元素卫衣-锦上添花
+添加图片: ccddd8c0db1325c9b07c3ac700b5c28.jpg -> 现代汉服套装-气质如兰
+添加图片: d80ca4a6d773c856ce0887bb4ad6858.jpg -> 传统刺绣衬衫-雍容华贵
+添加图片: d8f33ca717303989a1bef32ea72d246.jpg -> 中式花纹外套-清新脱俗
+添加图片: d9628329ccdaa3970ad5c1a160df82b.jpg -> 民国风长裙-仪态万方
+添加图片: e4fd6fff35bde73aab345b8ba6fe6f1.jpg -> 现代汉服改良版-精致华丽
+添加图片: e64282bff7a2f3ef2d684ffec76f470.jpg -> 传统元素连衣裙-舒适时尚
+添加图片: e6c9fd0495189b225fce38969936f23.jpg -> 中式刺绣外套-经典百搭
+添加图片: f3f44bee07285ee5a82ca9af8ead9ac.jpg -> 民国风汉服-气质优雅
+添加图片: f8fca2a3ceae49f8d3db6331cb07dfb.jpg -> 古典花纹上衣-时尚大方
+添加图片: fdf0017f2750bcefd7d73692739b7da.jpg -> 现代唐装-高端大气
+添加图片: fed1cf498f7e49951981f3767043a3c.jpg -> 中式盘扣衬衫-休闲舒适
+添加图片: ff4cbda353ec36aa3cbf93a647b618e.jpg -> 传统图案卫衣-简约时尚
+添加图片: fff9c10ff8f5180237682f51cd5ee84.jpg -> 中国风外套-优雅得体
+添加图片: [芜山梅-齐胸裙汉服套装.jpg -> [芜山梅-齐胸裙汉服套装
+添加图片: [长离]男女同款帅气酷飒侠客风古装灯笼裤套装日常汉元素.jpg -> [长离]男女同款帅气酷飒侠客风古装灯笼裤套装日常汉元素
+添加图片: [青鸾宝瓶]提花半袖大袖襦绣花破裙晋制汉服女成人.jpg -> [青鸾宝瓶]提花半袖大袖襦绣花破裙晋制汉服女成人
+添加图片: 【月落星辰】原创唐制汉服女国风齐胸襦裙重工华丽春夏新款.jpg -> 【月落星辰】原创唐制汉服女国风齐胸襦裙重工华丽春夏新款
+添加图片: 【琵琶】原创汉服国风女.jpg -> 【琵琶】原创汉服国风女
+添加图片: 仙楚姬【清辞】原创汉服男女同款魏晋直裾交领战国袍日常春夏新款.jpg -> 仙楚姬【清辞】原创汉服男女同款魏晋直裾交领战国袍日常春夏新款
+添加图片: 侠客书生中国风古装齐腰.jpg -> 侠客书生中国风古装齐腰
+添加图片: 南北朝大袖衫重工刺绣古风魏晋武侠风国风套装.jpg -> 南北朝大袖衫重工刺绣古风魏晋武侠风国风套装
+添加图片: 原创唐制汉服诃子裙舞台走秀男女大袖衫高档印花中国风CP情侣套装.jpg -> 原创唐制汉服诃子裙舞台走秀男女大袖衫高档印花中国风CP情侣套装
+添加图片: 原创少年武侠古装汉服改良汉.jpg -> 原创少年武侠古装汉服改良汉
+添加图片: 原创改良汉元素男女侠客风宋制交领长衫褙子武侠古装汉服.jpg -> 原创改良汉元素男女侠客风宋制交领长衫褙子武侠古装汉服
+添加图片: 原创新款唐制圆领袍书生男款汉服青少年女生帅气侠客风中国风古装.jpg -> 原创新款唐制圆领袍书生男款汉服青少年女生帅气侠客风中国风古装
+添加图片: 原创汉服2025新款男装武侠客古装劲装青武侠风COS服影视学生舞蹈.jpg -> 原创汉服2025新款男装武侠客古装劲装青武侠风COS服影视学生舞蹈
+添加图片: 原创汉服【少年游】正品唐制圆领袍衫春夏秋季古装男女侠客风套装.jpg -> 原创汉服【少年游】正品唐制圆领袍衫春夏秋季古装男女侠客风套装
+添加图片: 原创汉服【青玄】古装演出服劲装COS服剧本杀cosplay套装男女同款.jpg -> 原创汉服【青玄】古装演出服劲装COS服剧本杀cosplay套装男女同款
+添加图片: 原创汉服男2026新款魏晋风交领长袍加帝王风旅拍大祭司套装秋冬款.jpg -> 原创汉服男2026新款魏晋风交领长袍加帝王风旅拍大祭司套装秋冬款
+添加图片: 原创汉服男女同款【红莲业火】直裾战国袍复原重工刺绣改良.jpg -> 原创汉服男女同款【红莲业火】直裾战国袍复原重工刺绣改良
+添加图片: 原创汉服男女款云肩魏晋风飘逸酷飒黑白色交领日常.jpg -> 原创汉服男女款云肩魏晋风飘逸酷飒黑白色交领日常
+添加图片: 原创汉服男魏晋风交领长袍.jpg -> 原创汉服男魏晋风交领长袍
+添加图片: 原创魏晋汉服2025新款仙侠风中国风男女同款明制披风交领日常秋冬.jpg -> 原创魏晋汉服2025新款仙侠风中国风男女同款明制披风交领日常秋冬
+添加图片: 古风侠客仙气套装交领酷飒武侠日常可穿古装.jpg -> 古风侠客仙气套装交领酷飒武侠日常可穿古装
+添加图片: 唐制原创汉服女复原诃子裙套装女春秋.jpg -> 唐制原创汉服女复原诃子裙套装女春秋
+添加图片: 国风女子黑色汉服.jpg -> 国风女子黑色汉服
+添加图片: 慕夏【绕指柔】汉元素套装汉服男女同款飘逸齐腰襦裙古风武侠风.jpg -> 慕夏【绕指柔】汉元素套装汉服男女同款飘逸齐腰襦裙古风武侠风
+添加图片: 战国袍复原款织金双层汉服女春秋季中国风交领日常套装马山慈墓.jpg -> 战国袍复原款织金双层汉服女春秋季中国风交领日常套装马山慈墓
+添加图片: 新款原创【苍溟】汉服男女同款立领重工绣花黑色仙侠风春秋季套装.jpg -> 新款原创【苍溟】汉服男女同款立领重工绣花黑色仙侠风春秋季套装
+添加图片: 新款汉服女竹叶青蛇年战国袍魏晋制交领齐腰大袖襦裙超仙古装春夏.jpg -> 新款汉服女竹叶青蛇年战国袍魏晋制交领齐腰大袖襦裙超仙古装春夏
+添加图片: 汉服南北朝大袖衫重工刺绣古风齐腰交领魏晋武侠风男女款国风套装.jpg -> 汉服南北朝大袖衫重工刺绣古风齐腰交领魏晋武侠风男女款国风套装
+添加图片: 汉服司缘魏晋风重工刺绣钉珠交领大袖衫男女同款仙侠古风套装.jpg -> 汉服司缘魏晋风重工刺绣钉珠交领大袖衫男女同款仙侠古风套装
+添加图片: 汉服司缘魏晋风重工刺绣钉珠交领大袖衫男女同款仙侠古风影视套装.jpg -> 汉服司缘魏晋风重工刺绣钉珠交领大袖衫男女同款仙侠古风影视套装
+添加图片: 汉服女2026新款古风侠客套装交领酷飒男女同款武侠日常可穿古装.jpg -> 汉服女2026新款古风侠客套装交领酷飒男女同款武侠日常可穿古装
+添加图片: 汉服女2026新款古风武侠日常可穿古装.jpg -> 汉服女2026新款古风武侠日常可穿古装
+添加图片: 汉服少年白马醉春风凤九男款武侠古装改良汉元素古风女款仙侠套装.jpg -> 汉服少年白马醉春风凤九男款武侠古装改良汉元素古风女款仙侠套装
+添加图片: 汉服男原创武侠风仙气侠客书生中国风古装齐腰绣花学生日常班服.jpg -> 汉服男原创武侠风仙气侠客书生中国风古装齐腰绣花学生日常班服
+添加图片: 玉术【极乐盛唐】唐制复原款原创汉服女大袖衫齐胸显瘦显高春夏款.jpg -> 玉术【极乐盛唐】唐制复原款原创汉服女大袖衫齐胸显瘦显高春夏款
+添加图片: 男女同款仙气飘逸晋制齐腰渐变襦裙魏晋风.jpg -> 男女同款仙气飘逸晋制齐腰渐变襦裙魏晋风
+添加图片: 素羽华裳 新款【不念】汉服女战国袍复原款直裾仙气拖尾春夏套装.jpg -> 素羽华裳 新款【不念】汉服女战国袍复原款直裾仙气拖尾春夏套装
+添加图片: 红色战国袍汉服女2026新款宿命感古装成人直裾大袖衫襦裙古风套装.jpg -> 红色战国袍汉服女2026新款宿命感古装成人直裾大袖衫襦裙古风套装
+添加图片: 荟萃阁【春山空】汉服女正品原创宋制重工刺绣大袖国风霞帔绝美.jpg -> 荟萃阁【春山空】汉服女正品原创宋制重工刺绣大袖国风霞帔绝美
+添加图片: 迎笙诺《唐宫乐宴》唐制原创汉服女复原诃子裙套装女春秋显瘦.jpg -> 迎笙诺《唐宫乐宴》唐制原创汉服女复原诃子裙套装女春秋显瘦
+处理时期: 魏晋南北朝
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.dynasty=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0 where i1_0.id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+Hibernate: delete from image where id=?
+已删除 43 张旧的魏晋南北朝图片
+添加图片: 019d36c641fb2f4792b8963cce4c01a.jpg -> 019d36c641fb2f4792b8963cce4c01a.jpg
+添加图片: 08c7a5a02c46263ec1327d8f5697260.jpg -> 08c7a5a02c46263ec1327d8f5697260.jpg
+添加图片: 1e1c122b060f67711c4575265da6dd4.jpg -> 1e1c122b060f67711c4575265da6dd4.jpg
+添加图片: 37dd87097b3f97c292b3c8ff51e177a.jpg -> 37dd87097b3f97c292b3c8ff51e177a.jpg
+添加图片: 3bc6f00aad91ac337d5394442c63f0b.jpg -> 3bc6f00aad91ac337d5394442c63f0b.jpg
+添加图片: 427d11c71bc87c887559c2b6a221987.jpg -> 427d11c71bc87c887559c2b6a221987.jpg
+添加图片: 455050a2ccdae37ccb9937018f6eacb.jpg -> 455050a2ccdae37ccb9937018f6eacb.jpg
+添加图片: 45816188b3db6c3f78889748b5c0d0c.jpg -> 45816188b3db6c3f78889748b5c0d0c.jpg
+添加图片: 551a247789d2586b7290d721b942f70.jpg -> 551a247789d2586b7290d721b942f70.jpg
+添加图片: 5fa7df30c561b9bae328f3b1d3a9e72.jpg -> 5fa7df30c561b9bae328f3b1d3a9e72.jpg
+添加图片: 60caa2e17d86e5de3acf58dcde12de0.jpg -> 60caa2e17d86e5de3acf58dcde12de0.jpg
+添加图片: 61f4c995826c6ba1bae24fd775d7bf8.jpg -> 61f4c995826c6ba1bae24fd775d7bf8.jpg
+添加图片: 6211359fc5eed7a0508bf11825606a1.jpg -> 6211359fc5eed7a0508bf11825606a1.jpg
+添加图片: 6790ceabc3022a4b9e95e7139fd02b3.jpg -> 6790ceabc3022a4b9e95e7139fd02b3.jpg
+添加图片: 6c51c91c26f89c82d37788825c79674.jpg -> 6c51c91c26f89c82d37788825c79674.jpg
+添加图片: 72e2dfe0882b4036040013a97d221d9.jpg -> 72e2dfe0882b4036040013a97d221d9.jpg
+添加图片: 741c62bac4697a0ccaf9bcd1b2564da.jpg -> 741c62bac4697a0ccaf9bcd1b2564da.jpg
+添加图片: 7449fc7b544e2942c68853f28aa2050.jpg -> 7449fc7b544e2942c68853f28aa2050.jpg
+添加图片: 74685fda624633ec1ef2388e9a18a2a.jpg -> 74685fda624633ec1ef2388e9a18a2a.jpg
+添加图片: 77a173d8405a2e34772dd70cf0fe181.jpg -> 77a173d8405a2e34772dd70cf0fe181.jpg
+添加图片: 7aaed6fd2ec5e9dd87be30270bb7dbb.jpg -> 7aaed6fd2ec5e9dd87be30270bb7dbb.jpg
+添加图片: 886fcdb72fdd9d6b054c8fb3c8c0974.jpg -> 886fcdb72fdd9d6b054c8fb3c8c0974.jpg
+添加图片: a3aaa06309744cf6e15e0dfd448dbd0.jpg -> a3aaa06309744cf6e15e0dfd448dbd0.jpg
+添加图片: a65d0855567b1e7b14c0b213746bbd1.jpg -> a65d0855567b1e7b14c0b213746bbd1.jpg
+添加图片: ad8fdf9e5796f15796d4f9fd04e8086.jpg -> ad8fdf9e5796f15796d4f9fd04e8086.jpg
+添加图片: aead7158aa0c50e79285c27acea597a.jpg -> aead7158aa0c50e79285c27acea597a.jpg
+添加图片: b530d9e84992d866802be132dfa51ef.jpg -> b530d9e84992d866802be132dfa51ef.jpg
+添加图片: bc37b1bad0a26cbc9007404a3dcb3d6.jpg -> bc37b1bad0a26cbc9007404a3dcb3d6.jpg
+添加图片: c07cd8c6355a0a8d9a09c497319f573.jpg -> c07cd8c6355a0a8d9a09c497319f573.jpg
+添加图片: cca94f207a7d343fc8211130b6d1ec1.jpg -> cca94f207a7d343fc8211130b6d1ec1.jpg
+添加图片: cdfe6e213ca063f9037fd8de1f9b2f8.jpg -> cdfe6e213ca063f9037fd8de1f9b2f8.jpg
+添加图片: d301b58fe278a41f3e989f40f8e4ab0.jpg -> d301b58fe278a41f3e989f40f8e4ab0.jpg
+添加图片: d6eff494d779c9531caa73c9723e363.jpg -> d6eff494d779c9531caa73c9723e363.jpg
+添加图片: d7a239f2ac310deb2443e4e95fe343a.jpg -> d7a239f2ac310deb2443e4e95fe343a.jpg
+添加图片: daea6fbd58219db08e76469e690bde1.jpg -> daea6fbd58219db08e76469e690bde1.jpg
+添加图片: df1322d522fc717305bdce15e4d81a5.jpg -> df1322d522fc717305bdce15e4d81a5.jpg
+添加图片: dfa2f71215aab1e159ec6690b9e843c.jpg -> dfa2f71215aab1e159ec6690b9e843c.jpg
+添加图片: dff0c1ccc67d690edb8639701003952.jpg -> dff0c1ccc67d690edb8639701003952.jpg
+添加图片: e3fbc19b771522baa242a4884c5e9c9.jpg -> e3fbc19b771522baa242a4884c5e9c9.jpg
+添加图片: e474a2df23845a27d5b142b34c0e76b.jpg -> e474a2df23845a27d5b142b34c0e76b.jpg
+添加图片: e9a11c5a1ffb36d4831359d691dc4ae.jpg -> e9a11c5a1ffb36d4831359d691dc4ae.jpg
+添加图片: ec30a0c0d4abb162206bcb6beceef32.jpg -> ec30a0c0d4abb162206bcb6beceef32.jpg
+添加图片: f970a05a7198debaba0a142f6e16236.jpg -> f970a05a7198debaba0a142f6e16236.jpg
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+Hibernate: insert into image (description,dynasty,name,path,type,upload_time) values (?,?,?,?,?,?)
+成功导入 397 张图片到数据库
+图片导入完成!
+2026-04-17T14:37:36.769+08:00  INFO 2224 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-17T14:37:36.769+08:00  INFO 2224 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-04-17T14:37:36.771+08:00  INFO 2224 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+收到修改密码请求，用户ID: 5
+请求参数: {oldPassword=123, newPassword=123456}
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.id=?
+旧密码: ***
+新密码: ***
+数据库中的密码: 123
+Hibernate: update user set avatar=?,password=?,username=? where id=?
+密码修改成功
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0
+Hibernate: select u1_0.id,u1_0.avatar,u1_0.password,u1_0.username from user u1_0 where u1_0.username=?
+Hibernate: select i1_0.id,i1_0.description,i1_0.dynasty,i1_0.name,i1_0.path,i1_0.type,i1_0.upload_time from image i1_0
