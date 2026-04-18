@@ -34,3 +34,6 @@ build/
 
 ### Node.js ###
 node_modules/
+
+### Video files ###
+*.mp4
