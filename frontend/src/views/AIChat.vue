@@ -75,8 +75,7 @@ export default {
         '唐代服饰有什么特点？',
         '汉服的历史演变',
         '如何区分宋明服饰？',
-        '清代服饰的特点',
-        '我想死'
+        '清代服饰的特点'
       ],
       isGenerating: false,
       generationTaskId: null,

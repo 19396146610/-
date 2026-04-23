@@ -263,9 +263,10 @@ export default {
 
 .nav-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  padding: 0.7rem 1.5rem;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
   text-decoration: none;
   color: #888;
   font-family: 'ZCOOL XiaoWei', serif;
@@ -273,37 +274,37 @@ export default {
   transition: all 0.3s ease;
   cursor: pointer;
   overflow: hidden;
+  background: rgba(191, 149, 63, 0.05);
+  border: 1px solid rgba(191, 149, 63, 0.15);
+  border-radius: 25px;
 }
 
 .nav-number {
   font-size: 0.75rem;
   color: rgba(191, 149, 63, 0.5);
   letter-spacing: 0.1em;
-  margin-bottom: 0.3rem;
   transition: all 0.3s ease;
 }
 
 .nav-text {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   letter-spacing: 0.05em;
   transition: all 0.3s ease;
   position: relative;
   z-index: 2;
+  white-space: nowrap;
 }
 
 .nav-line {
-  position: absolute;
-  bottom: 0;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #bf953f, transparent);
-  transition: all 0.3s ease;
+  display: none;
 }
 
 .nav-item:hover {
   color: #bf953f;
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.2);
+  transform: translateY(-2px);
+  background: rgba(191, 149, 63, 0.15);
+  border-color: rgba(191, 149, 63, 0.4);
+  box-shadow: 0 4px 15px rgba(191, 149, 63, 0.25);
 }
 
 .nav-item:hover .nav-number {
@@ -317,20 +318,18 @@ export default {
 }
 
 .nav-item.active {
-  color: #bf953f;
-  transform: translateY(-2px);
-  box-shadow: 0 3px 10px rgba(191, 149, 63, 0.3);
+  color: #fcf6ba;
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.2) 0%, rgba(191, 149, 63, 0.1) 100%);
+  border-color: rgba(191, 149, 63, 0.5);
+  box-shadow: 0 4px 20px rgba(191, 149, 63, 0.35);
 }
 
 .nav-item.active .nav-number {
-  color: #bf953f;
-  transform: scale(1.1);
+  color: #fcf6ba;
 }
 
 .nav-item.active .nav-line {
-  width: 80%;
-  background: linear-gradient(90deg, transparent, #fcf6ba, transparent);
-  box-shadow: 0 0 15px rgba(191, 149, 63, 0.6);
+  display: none;
 }
 
 /* 点击特效 */
@@ -372,26 +371,26 @@ export default {
 
 /* Login Item Special Style */
 .login-item {
-  background: rgba(191, 149, 63, 0.1);
-  border: 1px solid rgba(191, 149, 63, 0.2);
-  border-radius: 30px;
-  padding: 0.6rem 1.5rem;
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.2) 0%, rgba(191, 149, 63, 0.1) 100%);
+  border: 1px solid rgba(191, 149, 63, 0.4);
+  color: #bf953f;
 }
 
 .login-item:hover {
-  background: rgba(191, 149, 63, 0.2);
-  border-color: rgba(191, 149, 63, 0.4);
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.3) 0%, rgba(191, 149, 63, 0.2) 100%);
+  border-color: rgba(191, 149, 63, 0.6);
+  color: #fcf6ba;
 }
 
 /* User Menu */
 .user-menu {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   padding: 0.5rem 1rem;
-  background: rgba(191, 149, 63, 0.1);
-  border: 1px solid rgba(191, 149, 63, 0.2);
-  border-radius: 30px;
+  background: linear-gradient(135deg, rgba(191, 149, 63, 0.15) 0%, rgba(191, 149, 63, 0.08) 100%);
+  border: 1px solid rgba(191, 149, 63, 0.3);
+  border-radius: 25px;
   margin-left: 0.5rem;
 }
 
