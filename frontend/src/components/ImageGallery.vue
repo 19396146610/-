@@ -45,7 +45,7 @@
     <div v-else class="gallery-content">
       <div class="image-grid">
         <div v-for="(image, index) in images" :key="index" class="image-item" :style="{ animationDelay: `${index * 0.1}s` }">
-          <div class="image-container">
+          <div class="image-container" @click="openImageViewer(image)">
             <img 
               :src="getImageUrl(image.path)" 
               :alt="image.name"
@@ -60,6 +60,9 @@
               <div class="image-info">
                 <span class="image-name">{{ image.name }}</span>
                 <span class="image-description" v-if="image.description">{{ image.description }}</span>
+              </div>
+              <div class="image-action">
+                <span class="action-text">点击查看</span>
               </div>
             </div>
           </div>
@@ -81,14 +84,28 @@
         <div class="footer-line"></div>
       </div>
     </div>
+
+    <!-- 图片查看器 -->
+    <ImageViewer 
+      :visible="imageViewerVisible" 
+      :image-url="selectedImageUrl"
+      :image-alt="selectedImageAlt"
+      :image-name="selectedImageName"
+      :image-description="selectedImageDescription"
+      @close="closeImageViewer"
+    />
   </div>
 </template>
 
 <script>
 import { fetchImagesByDynastyAndType, fetchAllImages, API_BASE_URL } from '../services/api.js';
+import ImageViewer from './ImageViewer.vue';
 
 export default {
   name: 'ImageGallery',
+  components: {
+    ImageViewer
+  },
   data() {
     return {
       period: '',
@@ -98,7 +115,12 @@ export default {
       loading: true,
       error: null,
       imageError: null,
-      printedUrls: new Set() // 用于跟踪已打印的图片地址，避免重复打印
+      printedUrls: new Set(), // 用于跟踪已打印的图片地址，避免重复打印
+      imageViewerVisible: false,
+      selectedImageUrl: '',
+      selectedImageAlt: '',
+      selectedImageName: '',
+      selectedImageDescription: ''
     };
   },
   async mounted() {
@@ -343,6 +365,24 @@ export default {
       } else {
         return `${imagePath}?t=${timestamp}`;
       }
+    },
+
+    // 打开图片查看器
+    openImageViewer(image) {
+      this.selectedImageUrl = this.getImageUrl(image.path);
+      this.selectedImageAlt = image.name;
+      this.selectedImageName = image.name;
+      this.selectedImageDescription = image.description || '';
+      this.imageViewerVisible = true;
+    },
+
+    // 关闭图片查看器
+    closeImageViewer() {
+      this.imageViewerVisible = false;
+      this.selectedImageUrl = '';
+      this.selectedImageAlt = '';
+      this.selectedImageName = '';
+      this.selectedImageDescription = '';
     },
 
   }
@@ -624,12 +664,17 @@ export default {
   background: linear-gradient(145deg, rgba(20, 20, 24, 0.9), rgba(15, 15, 18, 0.95));
   border: 1px solid rgba(191, 149, 63, 0.2);
   transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .image-container:hover {
   transform: translateY(-5px);
   border-color: rgba(191, 149, 63, 0.4);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(191, 149, 63, 0.1);
+}
+
+.image-container:active {
+  transform: translateY(-2px);
 }
 
 .image-container img {
@@ -682,6 +727,9 @@ export default {
   padding: 1.5rem;
   transform: translateY(100%);
   transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .image-container:hover .image-overlay {
@@ -690,6 +738,29 @@ export default {
 
 .image-info {
   color: #f5f5f5;
+}
+
+.image-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.action-text {
+  background: rgba(191, 149, 63, 0.8);
+  color: #000;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'ZCOOL XiaoWei', serif;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 .image-name {

@@ -82,7 +82,8 @@
           <div 
             v-for="(image, index) in allImages" 
             :key="index"
-            class="douyin-image-card">
+            class="douyin-image-card" 
+            @click="openImageViewer(image, index)">
             <div class="douyin-image-thumbnail">
               <img 
                 :src="image" 
@@ -103,6 +104,9 @@
                     link: image
                   }"
                 />
+              </div>
+              <div class="image-action">
+                <span class="action-text">点击查看</span>
               </div>
             </div>
           </div>
@@ -138,17 +142,29 @@
         </div>
       </div>
     </div>
+    
+    <!-- 图片查看器 -->
+    <ImageViewer 
+      :visible="imageViewerVisible" 
+      :image-url="selectedImageUrl"
+      :image-alt="selectedImageAlt"
+      :image-name="selectedImageName"
+      :image-description="selectedImageDescription"
+      @close="closeImageViewer"
+    />
   </div>
 </template>
 
 <script>
 import { API_BASE_URL } from '../services/api';
 import FavoriteButton from '../components/FavoriteButton.vue';
+import ImageViewer from '../components/ImageViewer.vue';
 
 export default {
   name: 'DouyinVideos',
   components: {
-    FavoriteButton
+    FavoriteButton,
+    ImageViewer
   },
   data() {
     return {
@@ -167,7 +183,12 @@ export default {
       retryCount: 0, // 重试次数
       maxRetries: 3, // 最大重试次数
       videoCache: {}, // 视频缓存
-      playHistory: [] // 播放历史
+      playHistory: [], // 播放历史
+      imageViewerVisible: false,
+      selectedImageUrl: '',
+      selectedImageAlt: '',
+      selectedImageName: '',
+      selectedImageDescription: ''
     };
   },
   
@@ -687,6 +708,24 @@ export default {
       }
       
       return title + (index ? ` ${index + 1}` : '');
+    },
+    
+    // 打开图片查看器
+    openImageViewer(image, index) {
+      this.selectedImageUrl = image;
+      this.selectedImageAlt = '中国服饰图片 ' + index;
+      this.selectedImageName = '中国服饰图片 ' + (index + 1);
+      this.selectedImageDescription = '';
+      this.imageViewerVisible = true;
+    },
+    
+    // 关闭图片查看器
+    closeImageViewer() {
+      this.imageViewerVisible = false;
+      this.selectedImageUrl = '';
+      this.selectedImageAlt = '';
+      this.selectedImageName = '';
+      this.selectedImageDescription = '';
     }
   }
 }
@@ -890,6 +929,7 @@ export default {
   position: relative;
   height: 200px;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .douyin-image-thumbnail img {
@@ -915,6 +955,32 @@ export default {
   justify-content: center;
   color: #888;
   font-size: 0.9rem;
+}
+
+.image-action {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-text {
+  background: rgba(191, 149, 63, 0.8);
+  color: #000;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: 'ZCOOL XiaoWei', serif;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
 }
 
 .douyin-images-container {
