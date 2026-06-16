@@ -57,6 +57,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/users/register", "/api/users/login").permitAll()
                 .requestMatchers("/api/products/**", "/api/costume-periods/**", "/api/orders/**").permitAll()
                 .requestMatchers("/api/images/**").permitAll()
+                .requestMatchers("/api/ai/**").permitAll()
+                .requestMatchers("/ws/**").permitAll()
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/image/**", "/images/**", "/public/**", "/static/**").permitAll()
                 .requestMatchers("/*.html", "/*.svg", "/*.favicon.ico").permitAll()
