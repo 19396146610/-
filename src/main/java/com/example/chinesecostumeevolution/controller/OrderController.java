@@ -10,11 +10,14 @@ import com.example.chinesecostumeevolution.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @RestController
@@ -51,11 +54,14 @@ public class OrderController {
 
     // 创建订单
     @PostMapping
-    public ResponseEntity<Order> createOrder(@RequestBody OrderRequest orderRequest) {
+    @Transactional
+    public ResponseEntity<?> createOrder(@RequestBody OrderRequest orderRequest) {
         // 验证用户是否存在
         User user = userRepository.findById(orderRequest.getUserId()).orElse(null);
         if (user == null) {
-            return ResponseEntity.badRequest().build();
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "用户不存在");
+            return ResponseEntity.badRequest().body(error);
         }
 
         // 创建订单
@@ -70,13 +76,32 @@ public class OrderController {
         order.setCreateTime(LocalDateTime.now());
         order.setUpdateTime(LocalDateTime.now());
 
-        // 计算总金额并创建订单项
+        // 计算总金额并创建订单项，同时扣减库存
         BigDecimal totalAmount = BigDecimal.ZERO;
         for (OrderItemRequest itemRequest : orderRequest.getItems()) {
             Product product = productRepository.findById(itemRequest.getProductId()).orElse(null);
             if (product == null) {
-                return ResponseEntity.badRequest().build();
+                Map<String, String> error = new HashMap<>();
+                error.put("error", "商品不存在: " + itemRequest.getProductId());
+                return ResponseEntity.badRequest().body(error);
             }
+
+            // 检查库存是否充足
+            if (product.getStock() == null || product.getStock() < itemRequest.getQuantity()) {
+                Map<String, String> error = new HashMap<>();
+                error.put("error", "商品库存不足: " + product.getName());
+                return ResponseEntity.badRequest().body(error);
+            }
+
+            // 扣减库存
+            product.setStock(product.getStock() - itemRequest.getQuantity());
+            // 增加销量
+            if (product.getSales() == null) {
+                product.setSales(0);
+            }
+            product.setSales(product.getSales() + itemRequest.getQuantity());
+            product.setUpdateTime(LocalDateTime.now());
+            productRepository.save(product);
 
             OrderItem orderItem = new OrderItem();
             orderItem.setProduct(product);

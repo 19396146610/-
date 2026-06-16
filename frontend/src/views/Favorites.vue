@@ -374,7 +374,6 @@ export default {
 .favorites-container {
   min-height: 100vh;
   padding: 2rem;
-  background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 50%, #16213e 100%);
   color: #f5f5f5;
   font-family: 'ZCOOL XiaoWei', serif;
 }
@@ -564,27 +563,35 @@ export default {
   font-weight: bold;
   flex: 1;
   margin-right: 1rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .remove-button {
-  background: rgba(239, 68, 68, 0.2);
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  color: #ef4444;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.8) 0%, rgba(220, 38, 38, 0.8) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+  z-index: 10;
+  position: relative;
 }
 
 .remove-button:hover {
-  background: rgba(239, 68, 68, 0.4);
-  transform: scale(1.1);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 1) 0%, rgba(220, 38, 38, 1) 100%);
+  transform: scale(1.15);
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.6);
 }
 
 .favorite-card-description {
@@ -592,6 +599,11 @@ export default {
   color: #888;
   margin-bottom: 1rem;
   line-height: 1.6;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
 }
 
 .favorite-card-footer {

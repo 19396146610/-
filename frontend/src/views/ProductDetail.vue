@@ -233,15 +233,16 @@
           <div class="carousel-track" :style="{ transform: `translateX(${carouselPosition}px)` }">
             <div 
               v-for="(item, index) in relatedProducts" 
-              :key="index"
+              :key="item.id || index"
               class="related-item"
               @click="navigateToProduct(item)">
               <div class="related-image">
-                <img :src="item.image" :alt="item.name" />
+                <img :src="getImageUrl(item.image)" :alt="item.name" />
               </div>
               <div class="related-info">
                 <h4 class="related-name">{{ item.name }}</h4>
-                <p class="related-price">¥{{ item.price }}</p>
+                <p class="related-price">¥{{ formatPrice(item.price) }}</p>
+                <button class="jump-btn" @click.stop="navigateToProduct(item)">查看详情</button>
               </div>
             </div>
           </div>
@@ -370,7 +371,7 @@
 </template>
 
 <script>
-import { fetchShoppingItems } from '../services/api.js';
+import { fetchShoppingItems, createOrder } from '../services/api.js';
 import { useCartStore } from '../store/cart';
 import CartIcon from '../components/CartIcon.vue';
 
@@ -473,6 +474,31 @@ export default {
       return this.reviews.slice(0, 3); // 默认显示前3条评论
     }
   },
+  watch: {
+    '$route.params.id': {
+      immediate: false,
+      async handler(newId) {
+        console.log('路由参数变化，重新加载商品:', newId);
+        
+        // 滚动到页面顶部
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+        
+        const productId = parseInt(newId);
+        // 重置页面状态
+        this.selectedSize = 'M';
+        this.selectedHeight = '160-170cm';
+        this.currentPage = 1;
+        this.showAllReviews = false;
+        
+        await this.fetchProductDetails(productId);
+        await this.fetchReviews();
+        await this.fetchRelatedProducts();
+      }
+    }
+  },
   async mounted() {
     const productId = parseInt(this.$route.params.id);
     await this.fetchProductDetails(productId);
@@ -500,25 +526,85 @@ export default {
       }
     },
 
-    async fetchProductDetails(id) {
-      // 从 API获取商品数据
-      const items = await fetchShoppingItems();
-      // console.log('从API获取商品数据:', items);
+    getImageUrl(imagePath) {
+      if (!imagePath) return '/image/default.jpg';
       
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('/image/')) {
+        // 如果已经是 /image/ 开头的路径，直接返回
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('images/')) {
+        const pathParts = imagePath.substring(7).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (imagePath.startsWith('image/')) {
+        const pathParts = imagePath.substring(6).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (imagePath.startsWith('/')) {
+        const fileName = imagePath.substring(imagePath.lastIndexOf('/') + 1);
+        return `/image/购物/${encodeURIComponent(fileName)}`;
+      }
+      
+      if (imagePath.includes('/')) {
+        const pathParts = imagePath.split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      return `/image/购物/${encodeURIComponent(imagePath)}`;
+    },
+
+    async fetchProductDetails(id) {
+      try {
+        const response = await fetch(`/api/products/${id}`);
+        if (response.ok) {
+          const productData = await response.json();
+          const imageUrl = this.getImageUrl(productData.imagePath);
+          this.product = {
+            id: productData.id,
+            name: productData.name,
+            price: productData.price,
+            image: imageUrl,
+            description: productData.description || ''
+          };
+          
+          this.productImages = imageUrl ? [imageUrl] : [];
+          this.selectedImage = imageUrl;
+          
+          this.stats = {
+            sales: productData.sales !== undefined && productData.sales !== null ? productData.sales : 0,
+            stock: productData.stock || 0,
+            views: productData.views !== undefined && productData.views !== null ? productData.views : 0
+          };
+          
+          this.generateRandomSeller();
+        } else {
+          console.error('获取商品详情失败:', response.status);
+          this.fetchFallbackProduct(id);
+        }
+      } catch (error) {
+        console.error('获取商品详情失败:', error);
+        this.fetchFallbackProduct(id);
+      }
+    },
+    
+    async fetchFallbackProduct(id) {
+      const items = await fetchShoppingItems();
       const product = items.find(item => item.id === id);
       if (product) {
         this.product = product;
-        // 生成多个图片（实际项目中应该从后端获取）
-        this.productImages = [
-          product.image,
-          product.image,
-          product.image,
-          product.image
-        ];
+        this.productImages = [product.image, product.image, product.image, product.image];
         this.selectedImage = product.image;
-        // console.log('商品详情:', this.product);
-        
-        // 生成随机商家信息
         this.generateRandomSeller();
       }
     },
@@ -643,6 +729,7 @@ export default {
       // 获取所有相关商品
       const items = await fetchShoppingItems();
       this.relatedProducts = items;
+      console.log('加载相关商品:', items.length, '个');
     },
 
     selectImage(index) {
@@ -714,7 +801,8 @@ export default {
         price: this.product.price,
         image: this.product.image,
         size: this.selectedSize,
-        height: this.selectedHeight
+        height: this.selectedHeight,
+        fromDetail: true
       });
       
       // 显示添加成功提示
@@ -722,28 +810,42 @@ export default {
     },
     buyNow() {
       // 实现立即购买功能
-      // 跳转到购物页面并打开结算模态框，传递商品信息
-      this.$router.push({
-        path: '/shopping',
-        query: {
-          checkout: 'true',
-          productId: this.product.id,
-          productName: this.product.name,
-          productPrice: this.product.price,
-          productImage: this.product.image,
-          size: this.selectedSize,
-          height: this.selectedHeight
-        }
-      });
+      // 直接在当前页面显示结算模态框
+      this.showCheckoutModal = true;
     },
-    processCheckout() {
+    async processCheckout() {
       // 处理结算逻辑
-      // 这里可以调用API创建订单
-      // console.log('Processing checkout...');
-      // console.log('Selected address:', this.addresses[this.selectedAddress]);
-      // console.log('Selected payment:', this.paymentMethods[this.selectedPayment]);
+      const address = this.addresses[this.selectedAddress];
+      const payment = this.paymentMethods[this.selectedPayment];
       
-      // 显示支付成功提示
+      if (!address || !payment) {
+        this.showToast('请选择收货地址和支付方式');
+        return;
+      }
+      
+      // 构建订单数据
+      const orderData = {
+        userId: 1,
+        recipientName: address.name,
+        recipientPhone: address.phone,
+        recipientAddress: address.detail,
+        paymentMethod: payment.name,
+        items: [{
+          productId: this.product.id,
+          quantity: 1
+        }]
+      };
+      
+      // 调用后端API创建订单
+      const result = await createOrder(orderData);
+      
+      if (result.error) {
+        // 订单创建失败
+        this.showToast('购买失败: ' + result.error);
+        return;
+      }
+      
+      // 订单创建成功，显示支付成功提示
       this.showToast('支付成功！');
       
       // 关闭模态框
@@ -751,6 +853,9 @@ export default {
       
       // 清空购物车
       this.cartStore.clearCart();
+      
+      // 刷新商品数据，更新库存显示
+      await this.fetchProductDetails(this.product.id);
     },
     addAddress() {
       // 添加新地址
@@ -787,7 +892,29 @@ export default {
       review.likes += review.liked ? 1 : -1;
     },
     navigateToProduct(product) {
-      this.$router.push(`/product/${product.id}`);
+      console.log('点击相关商品:', product);
+      if (product && product.id) {
+        const targetPath = `/product/${product.id}`;
+        console.log('跳转到:', targetPath);
+        
+        if (this.$router) {
+          this.$router.push(targetPath).then(() => {
+            console.log('路由跳转成功');
+          }).catch(err => {
+            console.error('路由跳转失败:', err);
+          });
+        } else {
+          console.error('路由实例不存在');
+        }
+      } else {
+        console.error('商品数据无效:', product);
+      }
+    },
+    formatPrice(price) {
+      if (typeof price === 'number') {
+        return price.toFixed(2);
+      }
+      return String(price);
     },
     goBack() {
       this.$router.back();
@@ -1818,6 +1945,7 @@ export default {
   padding: 2rem;
   margin-bottom: 3rem;
   position: relative;
+  z-index: 1;
 }
 
 .related-carousel {
@@ -1843,14 +1971,22 @@ export default {
   overflow: hidden;
   cursor: pointer;
   transition: all 0.3s ease;
-  min-width: 200px;
-  width: 200px;
+  min-width: 220px;
+  width: 220px;
+  position: relative;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .related-item:hover {
   transform: translateY(-5px);
-  border-color: rgba(191, 149, 63, 0.4);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  border-color: #bf953f;
+  box-shadow: 0 15px 30px rgba(191, 149, 63, 0.3);
+}
+
+.related-item:active {
+  transform: translateY(-3px);
 }
 
 .related-image {
@@ -1871,12 +2007,38 @@ export default {
 
 .related-info {
   padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.jump-btn {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #bf953f, #b38728);
+  border: none;
+  border-radius: 20px;
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'ZCOOL XiaoWei', serif;
+}
+
+.jump-btn:hover {
+  background: linear-gradient(135deg, #fcf6ba, #bf953f);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(191, 149, 63, 0.4);
 }
 
 .related-name {
   color: #f5f5f5;
   font-size: 0.9rem;
   margin-bottom: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .related-price {

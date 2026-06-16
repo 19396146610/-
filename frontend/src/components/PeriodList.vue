@@ -194,10 +194,20 @@ export default {
   right: 0;
   bottom: 0;
   background: 
-    radial-gradient(ellipse at 0% 0%, rgba(191, 149, 63, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 100% 100%, rgba(179, 135, 40, 0.1) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(20, 20, 30, 0.8) 0%, #0a0a0c 70%),
-    linear-gradient(180deg, #0d0d10 0%, #0a0a0c 50%, #0d0d10 100%);
+    radial-gradient(ellipse at 0% 50%, rgba(155, 89, 182, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 100% 50%, rgba(191, 149, 63, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, rgba(191, 149, 63, 0.2) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(108, 52, 131, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, 
+      #1a0a2e 0%, 
+      #2d1b4e 15%, 
+      #4a2c6a 30%, 
+      #6b3a7d 45%, 
+      #8b5a9b 55%, 
+      #c9a227 70%, 
+      #bf953f 85%, 
+      #b38728 100%
+    );
 }
 
 .bg-orb {

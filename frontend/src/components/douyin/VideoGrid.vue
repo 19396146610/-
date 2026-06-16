@@ -7,7 +7,7 @@
     
     <div v-else-if="error" class="error-container">
       <p>视频加载失败</p>
-      <button class="retry-button" @click="$emit('retry')">重试</button>
+      <button class="retry-button" @click="emit('retry')">重试</button>
     </div>
     
     <div v-else class="douyin-videos-grid">
@@ -15,7 +15,7 @@
         v-for="(video, index) in videos" 
         :key="video.videoId || index"
         class="douyin-video-card"
-        @click="$emit('play', video)">
+        @click="emit('play', video)">
         <div class="douyin-video-thumbnail">
           <img :src="video.thumbnail" :alt="getFriendlyTitle(video.title, index)" />
           <div class="play-button">
@@ -42,112 +42,106 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import FavoriteButton from '../FavoriteButton.vue';
 
-export default {
-  name: 'VideoGrid',
-  components: {
-    FavoriteButton
+const props = defineProps({
+  videos: {
+    type: Array,
+    default: () => []
   },
-  props: {
-    videos: {
-      type: Array,
-      default: () => []
-    },
-    loading: {
-      type: Boolean,
-      default: false
-    },
-    error: {
-      type: Boolean,
-      default: false
-    }
+  loading: {
+    type: Boolean,
+    default: false
   },
-  emits: ['play', 'retry'],
-  methods: {
-    getFriendlyTitle(title, index) {
-      const dynasties = ['原始社会', '夏商周', '春秋战国', '秦汉', '魏晋南北朝', '隋唐', '宋元', '明清', '民国', '现代'];
-      const costumeTypes = ['汉服', '唐装', '宋服', '明服', '清服', '旗袍', '马褂', '中山装', '传统服饰', '民族服饰'];
-      const prefixes = [
-        '华裳之美', '锦绣中华', '霓裳羽衣', '衣冠楚楚', '锦衣玉食',
-        '衣锦还乡', '衣冠礼乐', '衣香鬓影', '衣冠南渡', '华服盛典',
-        '传统服饰', '民族衣冠', '古典霓裳', '中华服饰', '服饰演变'
-      ];
-      const suffixes = [
-        '传统服饰展示', '服饰文化传承', '古典服饰之美', '传统服饰赏析',
-        '古代服饰文化', '传统服饰演变', '服饰文化探索', '服饰历史回顾',
-        '服饰工艺展示', '服饰美学欣赏'
-      ];
-      
-      if (!title) {
-        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-        const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-        const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-        
-        const titleVariations = [
-          `${prefix} - ${dynasty}${costumeType}${suffix}`,
-          `${dynasty}${costumeType} - ${prefix}`,
-          `${prefix} - ${costumeType}${suffix}`,
-          `${dynasty}服饰文化 - ${prefix}`,
-          `${prefix} - ${dynasty}服饰历史`
-        ];
-        
-        return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-      }
-      
-      if (title.startsWith('http')) {
-        const parts = title.split('/');
-        let lastPart = parts[parts.length - 1];
-        lastPart = lastPart.replace(/\.[^/.]+$/, '');
-        lastPart = lastPart.replace(/-/g, ' ');
-        lastPart = lastPart.split(' ').map(word => {
-          return word.charAt(0).toUpperCase() + word.slice(1);
-        }).join(' ');
-        
-        if (!lastPart || lastPart.length < 3) {
-          const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-          const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-          const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-          const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-          
-          const titleVariations = [
-            `${prefix} - ${dynasty}${costumeType}${suffix}`,
-            `${dynasty}${costumeType} - ${prefix}`,
-            `${prefix} - ${costumeType}${suffix}`,
-            `${dynasty}服饰文化 - ${prefix}`,
-            `${prefix} - ${dynasty}服饰历史`
-          ];
-          
-          return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-        }
-        
-        return lastPart + (index ? ` ${index + 1}` : '');
-      }
-      
-      const isChinese = /[\u4e00-\u9fa5]/.test(title);
-      if (!isChinese) {
-        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-        const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-        const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-        
-        const titleVariations = [
-          `${prefix} - ${dynasty}${costumeType}${suffix}`,
-          `${dynasty}${costumeType} - ${prefix}`,
-          `${prefix} - ${costumeType}${suffix}`,
-          `${dynasty}服饰文化 - ${prefix}`,
-          `${prefix} - ${dynasty}服饰历史`
-        ];
-        
-        return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-      }
-      
-      return title + (index ? ` ${index + 1}` : '');
-    }
+  error: {
+    type: Boolean,
+    default: false
   }
-}
+});
+
+const emit = defineEmits(['play', 'retry']);
+
+const getFriendlyTitle = (title, index) => {
+  const dynasties = ['原始社会', '夏商周', '春秋战国', '秦汉', '魏晋南北朝', '隋唐', '宋元', '明清', '民国', '现代'];
+  const costumeTypes = ['汉服', '唐装', '宋服', '明服', '清服', '旗袍', '马褂', '中山装', '传统服饰', '民族服饰'];
+  const prefixes = [
+    '华裳之美', '锦绣中华', '霓裳羽衣', '衣冠楚楚', '锦衣玉食',
+    '衣锦还乡', '衣冠礼乐', '衣香鬓影', '衣冠南渡', '华服盛典',
+    '传统服饰', '民族衣冠', '古典霓裳', '中华服饰', '服饰演变'
+  ];
+  const suffixes = [
+    '传统服饰展示', '服饰文化传承', '古典服饰之美', '传统服饰赏析',
+    '古代服饰文化', '传统服饰演变', '服饰文化探索', '服饰历史回顾',
+    '服饰工艺展示', '服饰美学欣赏'
+  ];
+  
+  if (!title) {
+    const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
+    const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
+    
+    const titleVariations = [
+      `${prefix} - ${dynasty}${costumeType}${suffix}`,
+      `${dynasty}${costumeType} - ${prefix}`,
+      `${prefix} - ${costumeType}${suffix}`,
+      `${dynasty}服饰文化 - ${prefix}`,
+      `${prefix} - ${dynasty}服饰历史`
+    ];
+    
+    return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
+  }
+  
+  if (title.startsWith('http')) {
+    const parts = title.split('/');
+    let lastPart = parts[parts.length - 1];
+    lastPart = lastPart.replace(/\.[^/.]+$/, '');
+    lastPart = lastPart.replace(/-/g, ' ');
+    lastPart = lastPart.split(' ').map(word => {
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    }).join(' ');
+    
+    if (!lastPart || lastPart.length < 3) {
+      const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+      const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+      const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
+      const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
+      
+      const titleVariations = [
+        `${prefix} - ${dynasty}${costumeType}${suffix}`,
+        `${dynasty}${costumeType} - ${prefix}`,
+        `${prefix} - ${costumeType}${suffix}`,
+        `${dynasty}服饰文化 - ${prefix}`,
+        `${prefix} - ${dynasty}服饰历史`
+      ];
+      
+      return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
+    }
+    
+    return lastPart + (index ? ` ${index + 1}` : '');
+  }
+  
+  const isChinese = /[\u4e00-\u9fa5]/.test(title);
+  if (!isChinese) {
+    const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
+    const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
+    
+    const titleVariations = [
+      `${prefix} - ${dynasty}${costumeType}${suffix}`,
+      `${dynasty}${costumeType} - ${prefix}`,
+      `${prefix} - ${costumeType}${suffix}`,
+      `${dynasty}服饰文化 - ${prefix}`,
+      `${prefix} - ${dynasty}服饰历史`
+    ];
+    
+    return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
+  }
+  
+  return title + (index ? ` ${index + 1}` : '');
+};
 </script>
 
 <style scoped>

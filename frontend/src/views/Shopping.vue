@@ -55,7 +55,7 @@
           @click="navigateToProduct(item)"
         >
           <div class="product-image">
-            <img :src="item.image" :alt="item.name" />
+            <img :src="getProductImageUrl(item.image)" :alt="item.name" />
           </div>
           <div class="product-info">
             <h3 class="product-name">{{ item.name }}</h3>
@@ -87,7 +87,7 @@
         <div v-else>
           <div v-for="(item, index) in cart" :key="index" class="cart-item">
             <div class="cart-item-image">
-              <img :src="item.image" :alt="item.name" />
+              <img :src="getProductImageUrl(item.image)" :alt="item.name" />
             </div>
             <div class="cart-item-info">
               <h4>{{ item.name }}</h4>
@@ -269,7 +269,7 @@
 </template>
 
 <script>
-import { fetchShoppingItems, reimportShoppingImages } from '../services/api.js';
+import { fetchShoppingItems, createOrder } from '../services/api.js';
 import { useCartStore } from '../store/cart';
 
 export default {
@@ -330,48 +330,46 @@ export default {
     document.addEventListener('visibilitychange', this.handleVisibilityChange);
   },
   async mounted() {
-    // 先处理URL参数，确保商品被添加到购物车
-    const { openCart, checkout, productId, productName, productPrice, productImage, size, height } = this.$route.query;
-    
-    let hasProduct = false;
-    // 如果有商品信息，添加到购物车
-    if (productId) {
-      const product = {
-        id: parseInt(productId),
-        name: productName,
-        price: parseFloat(productPrice),
-        image: productImage,
-        description: '',
-        size: size,
-        height: height
-      };
-      this.cartStore.addItem(product);
-      hasProduct = true;
-    }
-    
-    // 打开购物车或结算模态框
-    if (openCart === 'true' && (hasProduct || this.cart.length > 0)) {
-      this.showCart = true;
-    } else if (checkout === 'true' && (hasProduct || this.cart.length > 0)) {
-      this.showCheckoutModal = true;
-    }
-    
-    // 初始化商品数据 - 延迟执行，确保模态框先打开
-    setTimeout(async () => {
-      // console.log('初始化商品数据...');
-      const reimportResult = await reimportShoppingImages();
-      // console.log('商品数据初始化结果:', reimportResult);
-      
-      // 强制刷新商品数据，确保从后端获取最新数据
+      // 先获取商品数据，确保页面内容加载完成
       await this.fetchShoppingItems();
-    }, 1000);
-  },
+      
+      // 处理URL参数，确保商品被添加到购物车
+      const { openCart, checkout, productId, productName, productPrice, productImage, size, height } = this.$route.query;
+      
+      let hasProduct = false;
+      // 如果有商品信息，添加到购物车
+      if (productId) {
+        const product = {
+          id: parseInt(productId),
+          name: productName,
+          price: parseFloat(productPrice),
+          image: productImage,
+          description: '',
+          size: size,
+          height: height
+        };
+        this.cartStore.addItem(product);
+        hasProduct = true;
+      }
+      
+      // 清除URL参数，防止刷新页面时再次触发
+      if (openCart || checkout || productId) {
+        this.$router.replace({ query: {} });
+      }
+      
+      // 打开购物车或结算模态框（在数据加载完成后）
+      if (openCart === 'true' && (hasProduct || this.cart.length > 0)) {
+        this.showCart = true;
+      } else if (checkout === 'true' && (hasProduct || this.cart.length > 0)) {
+        this.showCheckoutModal = true;
+      }
+    },
   // 添加路由守卫，当路由变化时处理参数
   watch: {
-    '$route': {
-      handler: async function(to) {
+    '$route.query': {
+      handler: function(query) {
         // 处理URL参数
-        const { openCart, checkout, productId, productName, productPrice, productImage, size, height } = to.query;
+        const { openCart, checkout, productId, productName, productPrice, productImage, size, height } = query;
         
         let hasProduct = false;
         // 如果有商品信息，添加到购物车
@@ -396,7 +394,7 @@ export default {
           this.showCheckoutModal = true;
         }
       },
-      deep: true
+      immediate: false
     }
   },
   beforeUnmount() {
@@ -417,42 +415,11 @@ export default {
       try {
         const items = await fetchShoppingItems();
         
-        // 为每个商品添加id属性和商家信息
+        // 直接使用后端返回的商品数据，不再生成随机商家信息
         const itemsWithId = items.map((item, index) => {
-          const productId = item.id || index + 1;
-          
-          // 商家名称列表
-          const sellerNames = [
-            '汉服官方旗舰店',
-            '古风服饰专营店',
-            '华夏衣冠阁',
-            '汉风堂',
-            '古韵轩',
-            '汉服传承店',
-            '古风雅韵',
-            '汉服世家',
-            '汉文化生活馆',
-            '古风市集'
-          ];
-          
-          // 根据商品ID生成固定的商家索引
-          const sellerIndex = productId % sellerNames.length;
-          const sellerName = sellerNames[sellerIndex];
-          
-          // 生成固定的评分
-          const fixedRating = ((productId % 20) / 10 + 3).toFixed(1);
-          
-          // 商家头像使用商品图片
-          const sellerAvatar = item.image;
-          
           return {
             ...item,
-            id: productId,
-            seller: {
-              name: sellerName,
-              avatar: sellerAvatar,
-              rating: parseFloat(fixedRating)
-            }
+            id: item.id || index + 1
           };
         });
         
@@ -466,22 +433,9 @@ export default {
         
         this.shoppingItems = itemsWithId;
         
-        // 处理URL参数中的seller
-        const urlParams = new URLSearchParams(window.location.search);
-        const sellerName = urlParams.get('seller');
-        
-        if (sellerName) {
-          // 过滤显示该商家的商品
-          this.filteredItems = itemsWithId.filter(item => item.seller.name === sellerName);
-          // 设置当前商家信息
-          if (this.filteredItems.length > 0) {
-            this.currentSeller = this.filteredItems[0].seller;
-          }
-        } else {
-          // 显示所有商品
-          this.filteredItems = itemsWithId;
-          this.currentSeller = null;
-        }
+        // 显示所有商品
+        this.filteredItems = itemsWithId;
+        this.currentSeller = null;
         
         // console.log('获取到的购物商品数量:', itemsWithId.length);
         // console.log('过滤后的商品数量:', this.filteredItems.length);
@@ -551,16 +505,35 @@ export default {
       this.showAddressModal = false;
     },
     // 处理结算
-    processCheckout() {
+    async processCheckout() {
       if (this.cart.length === 0) return;
       
-      // 模拟支付过程
       const address = this.addresses[this.selectedAddress];
       const payment = this.paymentMethods[this.selectedPayment];
-      const total = this.calculateTotal();
-      const cartLength = this.cart.length;
       
-      // 显示支付成功提示
+      // 构建订单数据
+      const orderData = {
+        userId: 1,
+        recipientName: address.name,
+        recipientPhone: address.phone,
+        recipientAddress: address.detail,
+        paymentMethod: payment.name,
+        items: this.cart.map(item => ({
+          productId: item.id,
+          quantity: item.quantity || 1
+        }))
+      };
+      
+      // 调用后端API创建订单
+      const result = await createOrder(orderData);
+      
+      if (result.error) {
+        // 订单创建失败
+        alert(result.error);
+        return;
+      }
+      
+      // 订单创建成功，显示支付成功提示
       this.showPaymentSuccessModal = true;
       
       // 延迟清空购物车，确保支付成功提示已经显示
@@ -568,12 +541,51 @@ export default {
         // 清空购物车
         this.cartStore.clearCart();
         this.showCheckoutModal = false;
+        // 刷新商品数据，更新库存显示
+        this.fetchShoppingItems();
       }, 1000);
     },
 
     // 导航到商品详情页
     navigateToProduct(product) {
       this.$router.push(`/product/${product.id}`);
+    },
+    // 获取商品图片URL
+    getProductImageUrl(imagePath) {
+      if (!imagePath) return '/image/default.jpg';
+      
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('/image/')) {
+        // 如果已经是 /image/ 开头的路径，直接返回
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('images/')) {
+        const pathParts = imagePath.substring(7).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (imagePath.startsWith('image/')) {
+        const pathParts = imagePath.substring(6).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (!imagePath.startsWith('/')) {
+        if (imagePath.includes('/')) {
+          const pathParts = imagePath.split('/');
+          const encodedParts = pathParts.map(part => encodeURIComponent(part));
+          return `/image/${encodedParts.join('/')}`;
+        } else {
+          return `/image/购物/${encodeURIComponent(imagePath)}`;
+        }
+      }
+      
+      return imagePath;
     },
     // 生成订单号
     generateOrderNumber() {
@@ -827,7 +839,6 @@ export default {
 /* Hero Section */
 .shopping-hero {
   min-height: 60vh;
-  background: linear-gradient(135deg, rgba(10, 10, 12, 0.9), rgba(10, 10, 12, 0.8));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -835,17 +846,6 @@ export default {
   padding: 2rem;
   position: relative;
   overflow: hidden;
-}
-
-.shopping-hero::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(191, 149, 63, 0.1), rgba(191, 149, 63, 0.05));
-  z-index: 1;
 }
 
 .hero-content {
@@ -878,7 +878,6 @@ export default {
 /* Products Section */
 .products-section {
   padding: 6rem 2rem;
-  background: var(--bg-color);
 }
 
 .section-header {

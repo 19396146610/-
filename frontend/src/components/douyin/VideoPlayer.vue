@@ -1,7 +1,7 @@
 <template>
-  <div v-if="video" class="video-player-overlay" @click="$emit('close')">
+  <div v-if="video" class="video-player-overlay" @click="emit('close')">
     <div class="video-player-container" @click.stop>
-      <button class="close-button" @click="$emit('close')">×</button>
+      <button class="close-button" @click="emit('close')">×</button>
       <div class="video-player-wrapper">
         <video 
           ref="videoPlayer" 
@@ -24,57 +24,168 @@
         <h3 class="video-title">{{ video.title }}</h3>
         <p class="video-author">{{ video.author }}</p>
         <span class="video-keyword">{{ video.keyword }}</span>
+        <div class="video-actions">
+          <ShareButton :item="video" />
+          <button class="action-button" @click="toggleFavorite">
+            <span class="favorite-icon">{{ isFavorite ? '♥' : '♡' }}</span>
+            <span>收藏</span>
+          </button>
+        </div>
       </div>
       <div class="video-navigation">
-        <button class="nav-button prev-button" @click="$emit('prev')">上一个</button>
-        <button class="nav-button next-button" @click="$emit('next')">下一个</button>
+        <button class="nav-button prev-button" @click="emit('prev')">上一个</button>
+        <button class="nav-button next-button" @click="emit('next')">下一个</button>
       </div>
+      <CommentSection 
+        :item-id="video.videoId"
+        :initial-comments="comments"
+        @add-comment="addComment"
+        @like-comment="likeComment"
+      />
     </div>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'VideoPlayer',
-  props: {
-    video: {
-      type: Object,
-      default: null
-    }
-  },
-  emits: ['close', 'prev', 'next'],
-  data() {
-    return {
-      retryCount: 0,
-      maxRetries: 3
-    };
-  },
-  methods: {
-    handleVideoError(e) {
-      if (this.retryCount < this.maxRetries) {
-        this.retryCount++;
-        setTimeout(() => {
-          const videoElement = this.$refs.videoPlayer;
-          if (videoElement && this.video) {
-            videoElement.src = this.video.url + '?t=' + new Date().getTime();
-            videoElement.load();
-          }
-        }, 1000);
-      } else {
-        this.retryCount = 0;
-      }
-    },
-    handleVideoLoaded() {
-      this.retryCount = 0;
-    },
-    handleVideoCanPlay() {
-    },
-    handleVideoStalled() {
-    },
-    handleVideoWaiting() {
+<script setup>
+import { ref, watch } from 'vue';
+import ShareButton from './ShareButton.vue';
+import CommentSection from './CommentSection.vue';
+
+const props = defineProps({
+  video: {
+    type: Object,
+    default: null
+  }
+});
+
+const emit = defineEmits(['close', 'prev', 'next']);
+
+const retryCount = ref(0);
+const maxRetries = 3;
+const isFavorite = ref(false);
+const comments = ref([]);
+const videoPlayer = ref(null);
+
+// 监听视频变化，重置评论等状态
+watch(
+  () => props.video?.videoId,
+  (newVideoId, oldVideoId) => {
+    if (newVideoId && newVideoId !== oldVideoId) {
+      // 当视频切换时，加载新视频的评论
+      loadComments();
+      retryCount.value = 0;
+      // 检查新视频的收藏状态
+      checkFavorite();
     }
   }
-}
+);
+
+const handleVideoError = (e) => {
+  if (retryCount.value < maxRetries) {
+    retryCount.value++;
+    setTimeout(() => {
+      const videoElement = videoPlayer.value;
+      if (videoElement && props.video) {
+        videoElement.src = props.video.url + '?t=' + new Date().getTime();
+        videoElement.load();
+      }
+    }, 1000);
+  } else {
+    retryCount.value = 0;
+  }
+};
+
+const handleVideoLoaded = () => {
+  retryCount.value = 0;
+};
+
+const handleVideoCanPlay = () => {
+};
+
+const handleVideoStalled = () => {
+};
+
+const handleVideoWaiting = () => {
+};
+
+const getLocalFavorites = () => {
+  const saved = localStorage.getItem('favorites');
+  return saved ? JSON.parse(saved) : [];
+};
+
+const saveLocalFavorites = (favorites) => {
+  localStorage.setItem('favorites', JSON.stringify(favorites));
+};
+
+const checkFavorite = () => {
+  if (!props.video) {
+    isFavorite.value = false;
+    return;
+  }
+  const favorites = getLocalFavorites();
+  isFavorite.value = favorites.some(fav => (fav.itemId || fav.id) === props.video.videoId);
+};
+
+const loadComments = () => {
+  if (!props.video) return;
+  const videoId = props.video.videoId;
+  const savedComments = localStorage.getItem(`comments_${videoId}`);
+  if (savedComments) {
+    try {
+      comments.value = JSON.parse(savedComments);
+    } catch (error) {
+      comments.value = [];
+    }
+  } else {
+    comments.value = [];
+  }
+};
+
+const saveComments = () => {
+  if (!props.video) return;
+  const videoId = props.video.videoId;
+  localStorage.setItem(`comments_${videoId}`, JSON.stringify(comments.value));
+};
+
+const toggleFavorite = () => {
+  if (!props.video) return;
+  const favorites = getLocalFavorites();
+  
+  if (isFavorite.value) {
+    // 取消收藏
+    const index = favorites.findIndex(fav => (fav.itemId || fav.id) === props.video.videoId);
+    if (index > -1) {
+      favorites.splice(index, 1);
+    }
+    isFavorite.value = false;
+  } else {
+    // 添加收藏
+    favorites.push({
+      itemId: props.video.videoId,
+      title: props.video.title,
+      description: props.video.author,
+      type: 'video',
+      link: props.video.url,
+      savedAt: new Date().toISOString()
+    });
+    isFavorite.value = true;
+  }
+  
+  saveLocalFavorites(favorites);
+};
+
+const addComment = (comment) => {
+  comments.value.unshift(comment);
+  saveComments();
+};
+
+// 组件挂载时检查收藏状态和加载评论
+checkFavorite();
+loadComments();
+
+const likeComment = (index) => {
+  // 这里可以添加评论点赞逻辑
+};
 </script>
 
 <style scoped>
@@ -168,6 +279,37 @@ export default {
   border-radius: 10px;
   font-size: 0.8rem;
   margin-top: 0.5rem;
+}
+
+.video-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.action-button {
+  padding: 0.6rem 1.5rem;
+  border: 1px solid rgba(191, 149, 63, 0.3);
+  background: rgba(30, 30, 40, 0.7);
+  color: #f5f5f5;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'ZCOOL XiaoWei', serif;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.action-button:hover {
+  border-color: rgba(191, 149, 63, 0.6);
+  background: rgba(191, 149, 63, 0.1);
+}
+
+.favorite-icon {
+  font-size: 1.2rem;
+  color: #ff4757;
 }
 
 .video-navigation {

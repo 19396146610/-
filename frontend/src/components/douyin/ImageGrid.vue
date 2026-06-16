@@ -7,7 +7,7 @@
     
     <div v-else-if="error" class="error-container">
       <p>图片加载失败</p>
-      <button class="retry-button" @click="$emit('retry')">重试</button>
+      <button class="retry-button" @click="emit('retry')">重试</button>
     </div>
     
     <div v-else class="douyin-images-container">
@@ -16,13 +16,14 @@
           v-for="(image, index) in images" 
           :key="index"
           class="douyin-image-card" 
-          @click="$emit('view', image, index)">
+          @click="emit('view', image, index)">
           <div class="douyin-image-thumbnail">
             <img 
-              :src="image" 
+              ref="imageRefs"
+              :data-src="image" 
               :alt="'中国服饰图片 ' + index" 
-              loading="lazy"
-              @error="$emit('image-error', $event, index)"
+              src="/placeholder.svg"
+              @error="emit('image-error', $event, index)"
             />
             <div v-if="imageErrors[index]" class="image-error">
               <span>图片加载失败</span>
@@ -48,34 +49,68 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import FavoriteButton from '../FavoriteButton.vue';
 
-export default {
-  name: 'ImageGrid',
-  components: {
-    FavoriteButton
+const props = defineProps({
+  images: {
+    type: Array,
+    default: () => []
   },
-  props: {
-    images: {
-      type: Array,
-      default: () => []
-    },
-    loading: {
-      type: Boolean,
-      default: false
-    },
-    error: {
-      type: Boolean,
-      default: false
-    },
-    imageErrors: {
-      type: Object,
-      default: () => {}
-    }
+  loading: {
+    type: Boolean,
+    default: false
   },
-  emits: ['view', 'retry', 'image-error']
-}
+  error: {
+    type: Boolean,
+    default: false
+  },
+  imageErrors: {
+    type: Object,
+    default: () => {}
+  }
+});
+
+const emit = defineEmits(['view', 'retry', 'image-error']);
+
+const imageRefs = ref([]);
+let observer = null;
+
+onMounted(() => {
+  // 实现基于IntersectionObserver的图片懒加载
+  observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        const src = img.dataset.src;
+        if (src) {
+          img.src = src;
+          img.removeAttribute('data-src');
+          observer.unobserve(img);
+        }
+      }
+    });
+  }, {
+    rootMargin: '200px', // 提前200px开始加载
+    threshold: 0.1
+  });
+  
+  // 观察所有图片元素
+  setTimeout(() => {
+    imageRefs.value.forEach(img => {
+      if (img) {
+        observer.observe(img);
+      }
+    });
+  }, 100);
+});
+
+onBeforeUnmount(() => {
+  if (observer) {
+    observer.disconnect();
+  }
+});
 </script>
 
 <style scoped>

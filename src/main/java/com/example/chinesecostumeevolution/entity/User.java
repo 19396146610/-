@@ -20,6 +20,9 @@ public class User {
     @Column(nullable = false, length = 255)
     private String password;
     
+    @Column(length = 20)
+    private String role = "USER"; // 默认角色
+    
     @Lob
     @Column(columnDefinition = "LONGTEXT")
     private String avatar; // 用户头像URL（Base64）
@@ -55,5 +58,13 @@ public class User {
 
     public void setAvatar(String avatar) {
         this.avatar = avatar;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

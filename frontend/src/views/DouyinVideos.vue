@@ -24,718 +24,124 @@
     
     <!-- 视频模块 -->
     <div v-if="activeModule === 'videos'">
-      <div v-if="loadingVideos" class="loading-container">
-        <div class="loading-spinner"></div>
-        <p>视频加载中...</p>
-      </div>
-      
-      <div v-else-if="errorVideos" class="error-container">
-        <p>视频加载失败</p>
-        <button class="retry-button" @click="loadVideos">重试</button>
-      </div>
-      
-      <div v-else class="douyin-videos-grid">
-        <div 
-          v-for="(video, index) in allVideos" 
-          :key="index"
-          class="douyin-video-card"
-          @click="playVideo(video)">
-          <div class="douyin-video-thumbnail">
-            <img :src="video.thumbnail" :alt="getFriendlyTitle(video.title, index)" />
-            <div class="play-button">
-              <span>▶</span>
-            </div>
-            <div class="favorite-button-container">
-              <FavoriteButton 
-                :item="{
-                  id: video.videoId,
-                  title: getFriendlyTitle(video.title, index),
-                  description: video.author,
-                  type: 'video',
-                  link: video.url
-                }"
-              />
-            </div>
-          </div>
-          <div class="douyin-video-info">
-            <h3 class="douyin-video-title">{{ getFriendlyTitle(video.title, index) }}</h3>
-            <p class="douyin-video-author">{{ video.author }}</p>
-          </div>
-        </div>
-      </div>
+      <VideoGrid 
+        :videos="videoStore.videos"
+        :loading="videoStore.loading"
+        :error="videoStore.error"
+        @play="playVideo"
+        @retry="videoStore.loadVideos"
+      />
     </div>
     
     <!-- 图片模块 -->
     <div v-if="activeModule === 'images'">
-      <div v-if="loadingImages" class="loading-container">
-        <div class="loading-spinner"></div>
-        <p>图片加载中...</p>
-      </div>
-      
-      <div v-else-if="errorImages" class="error-container">
-        <p>图片加载失败</p>
-        <button class="retry-button" @click="loadImages">重试</button>
-      </div>
-      
-      <div v-else class="douyin-images-container">
-        <div class="douyin-images-grid">
-          <div 
-            v-for="(image, index) in allImages" 
-            :key="index"
-            class="douyin-image-card" 
-            @click="openImageViewer(image, index)">
-            <div class="douyin-image-thumbnail">
-              <img 
-                :src="image" 
-                :alt="'中国服饰图片 ' + index" 
-                loading="lazy"
-                @error="handleImageError($event, index)"
-              />
-              <div v-if="imageError[index]" class="image-error">
-                <span>图片加载失败</span>
-              </div>
-              <div class="favorite-button-container">
-                <FavoriteButton 
-                  :item="{
-                    id: 'image-' + index,
-                    title: '中国服饰图片 ' + index,
-                    description: image,
-                    type: 'image',
-                    link: image
-                  }"
-                />
-              </div>
-              <div class="image-action">
-                <span class="action-text">点击查看</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <ImageGrid 
+        :images="imageStore.images"
+        :loading="imageStore.loading"
+        :error="imageStore.error"
+        :image-errors="imageStore.imageErrors"
+        @view="openImageViewer"
+        @retry="imageStore.loadImages"
+        @image-error="handleImageError"
+      />
     </div>
     
     <!-- 视频播放器 -->
-    <div v-if="currentVideo" class="video-player-overlay" @click="closeVideo">
-      <div class="video-player-container" @click.stop>
-        <button class="close-button" @click="closeVideo">×</button>
-        <div class="video-player-wrapper">
-          <video 
-            ref="videoPlayer" 
-            :src="currentVideo.url" 
-            controls 
-            autoplay 
-            preload="auto"
-            :buffered="true"
-            :crossorigin="'anonymous'"
-            class="video-player">
-            您的浏览器不支持视频播放
-          </video>
-        </div>
-        <div class="video-info">
-          <h3 class="video-title">{{ currentVideo.title }}</h3>
-          <p class="video-author">{{ currentVideo.author }}</p>
-          <span class="video-keyword">{{ currentVideo.keyword }}</span>
-        </div>
-        <div class="video-navigation">
-          <button class="nav-button prev-button" @click="prevVideo">上一个</button>
-          <button class="nav-button next-button" @click="nextVideo">下一个</button>
-        </div>
-      </div>
-    </div>
+    <VideoPlayer 
+      :video="videoStore.currentVideo"
+      @close="closeVideo"
+      @prev="prevVideo"
+      @next="nextVideo"
+    />
     
     <!-- 图片查看器 -->
     <ImageViewer 
-      :visible="imageViewerVisible" 
-      :image-url="selectedImageUrl"
-      :image-alt="selectedImageAlt"
-      :image-name="selectedImageName"
-      :image-description="selectedImageDescription"
+      :visible="imageStore.imageViewerVisible" 
+      :image-url="imageStore.selectedImageUrl"
+      :image-alt="imageStore.selectedImageAlt"
+      :image-name="imageStore.selectedImageName"
+      :image-description="imageStore.selectedImageDescription"
       @close="closeImageViewer"
     />
   </div>
 </template>
 
-<script>
-import { API_BASE_URL } from '../services/api';
+<script setup>
+import { ref, onMounted, onBeforeUnmount } from 'vue';
 import FavoriteButton from '../components/FavoriteButton.vue';
 import ImageViewer from '../components/ImageViewer.vue';
+import VideoGrid from '../components/douyin/VideoGrid.vue';
+import ImageGrid from '../components/douyin/ImageGrid.vue';
+import VideoPlayer from '../components/douyin/VideoPlayer.vue';
+import { useVideoStore } from '../stores/videoStore';
+import { useImageStore } from '../stores/imageStore';
 
-export default {
-  name: 'DouyinVideos',
-  components: {
-    FavoriteButton,
-    ImageViewer
-  },
-  data() {
-    return {
-      currentVideo: null,
-      currentIndex: -1,
-      allVideos: [],
-      allImages: [],
-      imageError: {}, // 记录图片加载错误
-      activeModule: 'videos', // 'videos' 或 'images'
-      loadingVideos: false,
-      errorVideos: false,
-      loadingImages: false,
-      errorImages: false,
-      preloadedVideos: [], // 预加载视频池
-      isNetworkFast: true, // 网络速度检测
-      retryCount: 0, // 重试次数
-      maxRetries: 3, // 最大重试次数
-      videoCache: {}, // 视频缓存
-      playHistory: [], // 播放历史
-      imageViewerVisible: false,
-      selectedImageUrl: '',
-      selectedImageAlt: '',
-      selectedImageName: '',
-      selectedImageDescription: ''
-    };
-  },
-  
-  created() {
-    // 从本地存储加载缓存
-    this.loadFromLocalStorage();
-  },
-  
-  beforeUnmount() {
-    // 保存缓存到本地存储
-    this.saveToLocalStorage();
-  },
+const videoStore = useVideoStore();
+const imageStore = useImageStore();
 
-  mounted() {
-    this.loadVideos();
-    this.detectNetworkSpeed();
-  },
-  methods: {
-    // 检测网络速度
-    detectNetworkSpeed() {
-      // 使用更可靠的网络检测方法
-      if (navigator.connection) {
-        // 使用 Network Information API
-        const connection = navigator.connection;
-        const effectiveType = connection.effectiveType;
-        this.isNetworkFast = effectiveType === '4g' || effectiveType === '3g';
-        // console.log('网络速度检测结果 (Network API):', this.isNetworkFast ? '快速' : '慢速');
-        // console.log('网络类型:', effectiveType);
-      } else {
-        // 备用方案：使用本地图片检测
-        const startTime = Date.now();
-        const testImage = new Image();
-        testImage.onload = () => {
-          const endTime = Date.now();
-          const loadTime = endTime - startTime;
-          // 根据加载时间判断网络速度
-          this.isNetworkFast = loadTime < 1000; // 1秒内加载完成认为是快速网络
-          // console.log('网络速度检测结果 (Image):', this.isNetworkFast ? '快速' : '慢速');
-        };
-        testImage.onerror = () => {
-          // 错误时不默认慢速，而是根据之前的状态或设置为快速
-          this.isNetworkFast = true;
-          // console.log('网络速度检测失败，默认为快速');
-        };
-        // 使用本地图片或更可靠的CDN图片
-        testImage.src = '/favicon.svg?' + new Date().getTime();
-      }
-    },
-    
-    // 智能预加载视频
-    preloadVideo(video) {
-      if (!video || !video.url) return;
-      
-      // 检查是否已经预加载
-      const isPreloaded = this.preloadedVideos.some(v => v.src === video.url);
-      if (isPreloaded) return;
-      
-      const videoElement = document.createElement('video');
-      videoElement.src = video.url;
-      videoElement.preload = this.isNetworkFast ? 'auto' : 'metadata'; // 根据网络速度调整预加载策略
-      videoElement.addEventListener('loadedmetadata', () => {
-        // console.log('视频元数据加载完成，准备就绪:', video.title);
-      });
-      videoElement.addEventListener('error', (e) => {
-        // console.log('视频预加载错误:', e);
-        // 从预加载池中移除
-        this.preloadedVideos = this.preloadedVideos.filter(v => v.src !== video.url);
-      });
-      
-      // 存储到预加载池
-      this.preloadedVideos.push(videoElement);
-      
-      // 限制预加载池大小
-      if (this.preloadedVideos.length > 5) {
-        const oldestVideo = this.preloadedVideos.shift();
-        oldestVideo.src = ''; // 释放资源
-      }
-    },
-    // 切换模块
-    switchModule(module) {
-      this.activeModule = module;
-      if (module === 'images' && this.allImages.length === 0) {
-        this.loadImages();
-      }
-    },
-    
-    // 加载视频
-    loadVideos() {
-      this.loadingVideos = true;
-      this.errorVideos = false;
-      this.allVideos = []; // 清空现有视频
-      
-      // 清除浏览器缓存，确保获取最新数据
-      const timestamp = new Date().getTime();
-      let url = '/api/douyin/videos';
-      url += '?t=' + timestamp;
-      
-      // console.log('=========================================');
-      // console.log('[DEBUG] 请求视频列表:', url);
-      // console.log('=========================================');
-      
-      // 使用EventSource接收SSE数据
-      const eventSource = new EventSource(url);
-      
-      eventSource.onmessage = (event) => {
-        // console.log('=========================================');
-        // console.log('[DEBUG] 接收到视频数据:');
-        // console.log(event.data);
-        // console.log('=========================================');
-        
-        try {
-          const video = JSON.parse(event.data);
-          if (video) {
-            this.allVideos.push(video);
-            // 当加载第一个视频时，设置loading为false，让用户可以开始浏览
-            if (this.allVideos.length === 1) {
-              this.loadingVideos = false;
-            }
-            // 预加载视频
-            if (this.allVideos.length <= 3) { // 只预加载前3个视频
-              this.preloadVideo(video);
-            }
-          }
-        } catch (error) {
-          // console.error('Error parsing video data:', error);
-        }
-      };
-      
-      eventSource.addEventListener('end', (event) => {
-        // console.log('=========================================');
-        // console.log('[DEBUG] 视频加载完成');
-        // console.log('=========================================');
-        eventSource.close();
-        // 确保loading状态为false
-        if (this.loadingVideos) {
-          this.loadingVideos = false;
-        }
-      });
-      
-      eventSource.onerror = (error) => {
-        // console.error('Error with EventSource:', error);
-        this.errorVideos = true;
-        this.loadingVideos = false;
-        eventSource.close();
-        
-        // 显示友好的错误提示
-        // console.log('=========================================');
-        // console.log('[DEBUG] 后端服务器可能未启动，请检查后端服务状态');
-        // console.log('=========================================');
-      };
-    },
-    
-    // 加载图片
-    loadImages() {
-      this.loadingImages = true;
-      this.errorImages = false;
-      this.allImages = []; // 清空现有图片
-      
-      // 清除浏览器缓存，确保获取最新数据
-      const timestamp = new Date().getTime();
-      let url = '/api/douyin/images';
-      url += '?t=' + timestamp;
-      
-      // console.log('=========================================');
-      // console.log('[DEBUG] 请求图片列表:', url);
-      // console.log('=========================================');
-      
-      // 使用EventSource接收SSE数据
-      const eventSource = new EventSource(url);
-      
-      eventSource.onmessage = (event) => {
-        // console.log('=========================================');
-        // console.log('[DEBUG] 接收到图片数据:');
-        // console.log(event.data);
-        // console.log('=========================================');
-        
-        try {
-          const imageData = JSON.parse(event.data);
-          if (imageData && imageData.url) {
-            this.allImages.push(imageData.url);
-            // 当加载第一个图片时，设置loading为false，让用户可以开始浏览
-            if (this.allImages.length === 1) {
-              this.loadingImages = false;
-            }
-          }
-        } catch (error) {
-          // console.error('Error parsing image data:', error);
-        }
-      };
-      
-      eventSource.addEventListener('end', (event) => {
-        // console.log('=========================================');
-        // console.log('[DEBUG] 图片加载完成');
-        // console.log('=========================================');
-        eventSource.close();
-        // 确保loading状态为false
-        if (this.loadingImages) {
-          this.loadingImages = false;
-        }
-      });
-      
-      eventSource.onerror = (error) => {
-        // console.error('Error with EventSource:', error);
-        this.errorImages = true;
-        this.loadingImages = false;
-        eventSource.close();
-        
-        // 显示友好的错误提示
-        // console.log('=========================================');
-        // console.log('[DEBUG] 后端服务器可能未启动，请检查后端服务状态');
-        // console.log('=========================================');
-      };
-    },
+const activeModule = ref('videos');
 
-    playVideo(video) {
-      // console.log('=========================================');
-      // console.log('[DEBUG] 开始播放视频');
-      // console.log('[DEBUG] 视频信息:', video);
-      // console.log('[DEBUG] 视频URL:', video.url);
-      
-      // 检查缓存中是否存在该视频
-      if (this.videoCache[video.videoId]) {
-        // console.log('[DEBUG] 从本地缓存加载视频');
-        video = this.videoCache[video.videoId];
-      }
-      
-      this.currentVideo = video;
-      this.currentIndex = this.allVideos.findIndex(v => v.videoId === video.videoId);
-      
-      // 缓存视频信息
-      this.cacheVideo(video);
-      // 添加到播放历史
-      this.addToPlayHistory(video);
-      // 保存缓存到本地存储
-      this.saveToLocalStorage();
-      
-      // 预加载下一个视频
-      if (this.currentIndex < this.allVideos.length - 1) {
-        const nextVideo = this.allVideos[this.currentIndex + 1];
-        this.preloadVideo(nextVideo);
-      }
-      
-      // 监听视频事件
-      setTimeout(() => {
-        const videoElement = this.$refs.videoPlayer;
-        if (videoElement) {
-          // 清除之前的事件监听器
-          videoElement.removeEventListener('error', this.handleVideoError);
-          videoElement.removeEventListener('loadedmetadata', this.handleVideoLoaded);
-          videoElement.removeEventListener('canplay', this.handleVideoCanPlay);
-          videoElement.removeEventListener('stalled', this.handleVideoStalled);
-          videoElement.removeEventListener('waiting', this.handleVideoWaiting);
-          
-          // 重新添加事件监听器
-          videoElement.addEventListener('error', this.handleVideoError.bind(this));
-          videoElement.addEventListener('loadedmetadata', this.handleVideoLoaded.bind(this));
-          videoElement.addEventListener('canplay', this.handleVideoCanPlay.bind(this));
-          videoElement.addEventListener('stalled', this.handleVideoStalled.bind(this));
-          videoElement.addEventListener('waiting', this.handleVideoWaiting.bind(this));
-        }
-      }, 100);
-    },
-    
-    // 视频错误处理
-    handleVideoError(e) {
-      // // console.log('[DEBUG] 视频播放错误:', e);
-      // console.log('[DEBUG] 错误代码:', e.target.error.code);
-      // console.log('[DEBUG] 错误信息:', e.target.error.message);
-      
-      // 实现自动重试
-      if (this.retryCount < this.maxRetries) {
-        this.retryCount++;
-        // // console.log(`[DEBUG] 尝试重试 (${this.retryCount}/${this.maxRetries})`);
-        setTimeout(() => {
-          const videoElement = this.$refs.videoPlayer;
-          if (videoElement && this.currentVideo) {
-            videoElement.src = this.currentVideo.url + '?t=' + new Date().getTime();
-            videoElement.load();
-          }
-        }, 1000);
-      } else {
-        // // console.log('[DEBUG] 达到最大重试次数，停止重试');
-        this.retryCount = 0;
-      }
-    },
-    
-    // 视频元数据加载完成
-    handleVideoLoaded() {
-      const videoElement = this.$refs.videoPlayer;
-      if (videoElement) {
-        // // console.log('[DEBUG] 视频元数据加载完成');
-        // console.log('[DEBUG] 视频时长:', videoElement.duration);
-        // console.log('[DEBUG] 视频宽度:', videoElement.videoWidth);
-        // console.log('[DEBUG] 视频高度:', videoElement.videoHeight);
-        this.retryCount = 0; // 重置重试次数
-      }
-    },
-    
-    // 视频可以播放
-    handleVideoCanPlay() {
-      // // console.log('[DEBUG] 视频可以播放');
-    },
-    
-    // 视频加载 stalled
-    handleVideoStalled() {
-      // // console.log('[DEBUG] 视频加载 stalled');
-    },
-    
-    // 视频等待加载
-    handleVideoWaiting() {
-      // // console.log('[DEBUG] 视频等待加载');
-    },
-    
-    // 从本地存储加载缓存
-    loadFromLocalStorage() {
-      try {
-        const videoCache = localStorage.getItem('videoCache');
-        const playHistory = localStorage.getItem('playHistory');
-        if (videoCache) {
-          this.videoCache = JSON.parse(videoCache);
-          // // console.log('从本地存储加载视频缓存:', Object.keys(this.videoCache).length, '个视频');
-        }
-        if (playHistory) {
-          this.playHistory = JSON.parse(playHistory);
-          // // console.log('从本地存储加载播放历史:', this.playHistory.length, '个视频');
-        }
-      } catch (error) {
-        // // console.error('加载本地存储失败:', error);
-      }
-    },
-    
-    // 保存缓存到本地存储
-    saveToLocalStorage() {
-      try {
-        // 限制缓存大小，只保存最近的20个视频
-        const recentVideos = Object.keys(this.videoCache)
-          .sort((a, b) => this.videoCache[b].timestamp - this.videoCache[a].timestamp)
-          .slice(0, 20);
-        
-        const limitedCache = {};
-        recentVideos.forEach(videoId => {
-          limitedCache[videoId] = this.videoCache[videoId];
-        });
-        
-        localStorage.setItem('videoCache', JSON.stringify(limitedCache));
-        localStorage.setItem('playHistory', JSON.stringify(this.playHistory.slice(0, 50))); // 只保存最近50个播放历史
-        // // console.log('缓存已保存到本地存储');
-      } catch (error) {
-        // // console.error('保存本地存储失败:', error);
-      }
-    },
-    
-    // 缓存视频信息
-    cacheVideo(video) {
-      if (!video || !video.videoId) return;
-      
-      this.videoCache[video.videoId] = {
-        ...video,
-        timestamp: Date.now()
-      };
-      
-      // 限制缓存大小
-      if (Object.keys(this.videoCache).length > 30) {
-        const oldestVideoId = Object.keys(this.videoCache)
-          .sort((a, b) => this.videoCache[a].timestamp - this.videoCache[b].timestamp)[0];
-        delete this.videoCache[oldestVideoId];
-      }
-    },
-    
-    // 添加到播放历史
-    addToPlayHistory(video) {
-      if (!video || !video.videoId) return;
-      
-      // 移除已存在的记录
-      this.playHistory = this.playHistory.filter(item => item.videoId !== video.videoId);
-      
-      // 添加到历史记录开头
-      this.playHistory.unshift({
-        ...video,
-        timestamp: Date.now()
-      });
-      
-      // 限制历史记录长度
-      if (this.playHistory.length > 50) {
-        this.playHistory = this.playHistory.slice(0, 50);
-      }
-    },
-    closeVideo() {
-      this.currentVideo = null;
-      this.currentIndex = -1;
-    },
-    prevVideo() {
-      if (this.currentIndex > 0) {
-        this.currentIndex--;
-        this.currentVideo = this.allVideos[this.currentIndex];
-      }
-    },
-    nextVideo() {
-      if (this.currentIndex < this.allVideos.length - 1) {
-        this.currentIndex++;
-        this.currentVideo = this.allVideos[this.currentIndex];
-      }
-    },
-    handleWheel(event) {
-      if (this.currentVideo) {
-        event.preventDefault();
-        if (event.deltaY > 0) {
-          this.nextVideo();
-        } else {
-          this.prevVideo();
-        }
-      }
-    },
-    
-    // 处理图片加载错误
-    handleImageError(event, index) {
-      // // console.log('图片加载错误:', event.target.src);
-      this.$set(this.imageError, index, true);
-    },
-    
-    // 从URL中提取友好的标题
-    getFriendlyTitle(title, index) {
-      // 朝代列表
-      const dynasties = ['原始社会', '夏商周', '春秋战国', '秦汉', '魏晋南北朝', '隋唐', '宋元', '明清', '民国', '现代'];
-      
-      // 服饰类型
-      const costumeTypes = ['汉服', '唐装', '宋服', '明服', '清服', '旗袍', '马褂', '中山装', '传统服饰', '民族服饰'];
-      
-      // 标题前缀
-      const prefixes = [
-        '华裳之美', '锦绣中华', '霓裳羽衣', '衣冠楚楚', '锦衣玉食',
-        '衣锦还乡', '衣冠礼乐', '衣香鬓影', '衣冠南渡', '华服盛典',
-        '传统服饰', '民族衣冠', '古典霓裳', '中华服饰', '服饰演变'
-      ];
-      
-      // 标题后缀
-      const suffixes = [
-        '传统服饰展示', '服饰文化传承', '古典服饰之美', '传统服饰赏析',
-        '古代服饰文化', '传统服饰演变', '服饰文化探索', '服饰历史回顾',
-        '服饰工艺展示', '服饰美学欣赏'
-      ];
-      
-      if (!title) {
-        // 为未知视频生成随机但有意义的标题
-        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-        const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-        const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-        
-        // 随机组合标题
-        const titleVariations = [
-          `${prefix} - ${dynasty}${costumeType}${suffix}`,
-          `${dynasty}${costumeType} - ${prefix}`,
-          `${prefix} - ${costumeType}${suffix}`,
-          `${dynasty}服饰文化 - ${prefix}`,
-          `${prefix} - ${dynasty}服饰历史`
-        ];
-        
-        return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-      }
-      
-      // 如果标题是URL，从URL中提取友好的标题
-      if (title.startsWith('http')) {
-        // 提取URL路径的最后部分
-        const parts = title.split('/');
-        let lastPart = parts[parts.length - 1];
-        
-        // 移除文件扩展名
-        lastPart = lastPart.replace(/\.[^/.]+$/, '');
-        
-        // 将连字符替换为空格
-        lastPart = lastPart.replace(/-/g, ' ');
-        
-        // 首字母大写
-        lastPart = lastPart.split(' ').map(word => {
-          return word.charAt(0).toUpperCase() + word.slice(1);
-        }).join(' ');
-        
-        // 如果提取的标题太短或没有意义，使用默认标题
-        if (!lastPart || lastPart.length < 3) {
-          const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-          const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-          const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-          const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-          
-          const titleVariations = [
-            `${prefix} - ${dynasty}${costumeType}${suffix}`,
-            `${dynasty}${costumeType} - ${prefix}`,
-            `${prefix} - ${costumeType}${suffix}`,
-            `${dynasty}服饰文化 - ${prefix}`,
-            `${prefix} - ${dynasty}服饰历史`
-          ];
-          
-          return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-        }
-        
-        return lastPart + (index ? ` ${index + 1}` : '');
-      }
-      
-      // 如果标题是英文或乱码，使用默认标题
-      const isChinese = /[\u4e00-\u9fa5]/.test(title);
-      if (!isChinese) {
-        const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-        const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-        const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-        const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-        
-        const titleVariations = [
-          `${prefix} - ${dynasty}${costumeType}${suffix}`,
-          `${dynasty}${costumeType} - ${prefix}`,
-          `${prefix} - ${costumeType}${suffix}`,
-          `${dynasty}服饰文化 - ${prefix}`,
-          `${prefix} - ${dynasty}服饰历史`
-        ];
-        
-        return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-      }
-      
-      return title + (index ? ` ${index + 1}` : '');
-    },
-    
-    // 打开图片查看器
-    openImageViewer(image, index) {
-      this.selectedImageUrl = image;
-      this.selectedImageAlt = '中国服饰图片 ' + index;
-      this.selectedImageName = '中国服饰图片 ' + (index + 1);
-      this.selectedImageDescription = '';
-      this.imageViewerVisible = true;
-    },
-    
-    // 关闭图片查看器
-    closeImageViewer() {
-      this.imageViewerVisible = false;
-      this.selectedImageUrl = '';
-      this.selectedImageAlt = '';
-      this.selectedImageName = '';
-      this.selectedImageDescription = '';
+onMounted(() => {
+  videoStore.loadFromLocalStorage();
+  videoStore.detectNetworkSpeed();
+  videoStore.loadVideos();
+});
+
+onBeforeUnmount(() => {
+  videoStore.saveToLocalStorage();
+});
+
+const switchModule = (module) => {
+  activeModule.value = module;
+  if (module === 'images' && imageStore.images.length === 0) {
+    imageStore.loadImages();
+  }
+};
+
+const playVideo = (video) => {
+  videoStore.playVideo(video);
+};
+
+const closeVideo = () => {
+  videoStore.closeVideo();
+};
+
+const prevVideo = () => {
+  videoStore.prevVideo();
+};
+
+const nextVideo = () => {
+  videoStore.nextVideo();
+};
+
+const handleWheel = (event) => {
+  if (videoStore.currentVideo) {
+    event.preventDefault();
+    if (event.deltaY > 0) {
+      videoStore.nextVideo();
+    } else {
+      videoStore.prevVideo();
     }
   }
-}
+};
+
+const openImageViewer = (image, index) => {
+  imageStore.openImageViewer(image, index);
+};
+
+const closeImageViewer = () => {
+  imageStore.closeImageViewer();
+};
+
+const handleImageError = (event, index) => {
+  imageStore.handleImageError(event, index);
+};
 </script>
 
 <style scoped>
 .douyin-videos-container {
   min-height: 100vh;
   padding: 2rem;
-  background: linear-gradient(135deg, #0a0a0c 0%, #1a1a2e 50%, #16213e 100%);
   color: #f5f5f5;
   font-family: 'ZCOOL XiaoWei', serif;
 }

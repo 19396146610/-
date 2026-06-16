@@ -770,11 +770,15 @@ export default {
   min-height: 80vh;
   display: flex;
   flex-direction: column;
-  background-color: rgba(10, 10, 12, 0.7);
+  background: linear-gradient(135deg, 
+    rgba(26, 10, 46, 0.85) 0%, 
+    rgba(45, 27, 78, 0.85) 50%, 
+    rgba(191, 149, 63, 0.7) 100%
+  );
   backdrop-filter: blur(20px);
-  border: 1px solid rgba(191, 149, 63, 0.2);
+  border: 1px solid rgba(255, 182, 193, 0.3);
   border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 20px rgba(155, 89, 182, 0.3);
 }
 
 .chat-header {

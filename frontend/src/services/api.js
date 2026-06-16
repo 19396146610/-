@@ -121,28 +121,28 @@ export const fetchImagesByDynastyAndType = async (dynasty, type) => {
 export const fetchShoppingItems = async () => {
   try {
     const response = await fetch('/api/products');
-    
+
     if (!response.ok) {
       throw new Error('Failed to fetch shopping items');
     }
-    
+
     const data = await response.json();
 
     // 处理商品数据，确保不包含"旗袍"名称
     const processedData = data.map((item) => {
       // 替换商品名称中的"旗袍"为"汉服"
       const cleanedName = item.name.replace(/旗袍/g, '汉服');
-      
+
       return {
         id: item.id,
         name: cleanedName,
         price: item.price,
-        image: item.imagePath ? item.imagePath.replace('images/', 'image/') : '',
+        image: item.imagePath ? '/' + item.imagePath : '',
         description: item.description || '现代汉服，融合传统与现代元素',
         stock: item.stock
       };
     });
-    
+
     return processedData;
   } catch (error) {
     // 当API不可用时，返回空数组
@@ -165,5 +165,39 @@ export const reimportShoppingImages = async () => {
   } catch (error) {
     // console.error('Error reimporting shopping images:', error);
     return { success: false, message: error.message };
+  }
+};
+
+// 创建订单
+export const createOrder = async (orderData) => {
+  try {
+    const response = await fetch('/api/orders', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(orderData)
+    });
+    
+    if (!response.ok) {
+      let errorMessage = '创建订单失败';
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.error || JSON.stringify(errorData);
+      } catch (e) {
+        // 如果响应不是JSON格式，尝试获取文本
+        try {
+          errorMessage = await response.text();
+        } catch (e2) {
+          errorMessage = `HTTP错误: ${response.status}`;
+        }
+      }
+      throw new Error(errorMessage);
+    }
+    
+    return await response.json();
+  } catch (error) {
+    // console.error('Error creating order:', error);
+    return { error: error.message };
   }
 };

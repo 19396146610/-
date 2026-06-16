@@ -10,7 +10,7 @@
     <div class="side-cart" :class="{ 'open': showCart }">
       <div class="side-cart-header">
         <h3>购物车 ({{ cartItems.length }})</h3>
-        <button class="close-cart-btn" @click="showCart = false">×</button>
+        <button class="close-cart-btn" @click.stop="showCart = false">×</button>
       </div>
       <div class="side-cart-items">
         <div v-if="cartItems.length === 0" class="empty-cart">
@@ -20,7 +20,7 @@
         <div v-else>
           <div v-for="(item, index) in cartItems" :key="index" class="cart-item">
             <div class="cart-item-image">
-              <img :src="item.image" :alt="item.name" />
+              <img :src="getImageUrl(item.image)" :alt="item.name" />
             </div>
             <div class="cart-item-info">
               <h4>{{ item.name }}</h4>
@@ -89,6 +89,42 @@ export default {
     goToCheckout() {
       this.showCart = false;
       this.$router.push('/shopping?checkout=true');
+    },
+    getImageUrl(imagePath) {
+      if (!imagePath) return '/image/default.jpg';
+      
+      if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('/image/')) {
+        // 如果已经是 /image/ 开头的路径，直接返回
+        return imagePath;
+      }
+      
+      if (imagePath.startsWith('images/')) {
+        const pathParts = imagePath.substring(7).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (imagePath.startsWith('image/')) {
+        const pathParts = imagePath.substring(6).split('/');
+        const encodedParts = pathParts.map(part => encodeURIComponent(part));
+        return `/image/${encodedParts.join('/')}`;
+      }
+      
+      if (!imagePath.startsWith('/')) {
+        if (imagePath.includes('/')) {
+          const pathParts = imagePath.split('/');
+          const encodedParts = pathParts.map(part => encodeURIComponent(part));
+          return `/image/${encodedParts.join('/')}`;
+        } else {
+          return `/image/购物/${encodeURIComponent(imagePath)}`;
+        }
+      }
+      
+      return imagePath;
     }
   }
 };

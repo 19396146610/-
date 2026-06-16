@@ -2,9 +2,11 @@ package com.example.chinesecostumeevolution.controller;
 
 import com.example.chinesecostumeevolution.entity.User;
 import com.example.chinesecostumeevolution.repository.UserRepository;
+import com.example.chinesecostumeevolution.util.JwtUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -16,6 +18,12 @@ public class UserController {
 
     @Autowired
     private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtUtil jwtUtil;
 
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody User user) {
@@ -40,6 +48,9 @@ public class UserController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
             }
 
+            // 加密密码
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            
             // 保存新用户
             User savedUser = userRepository.save(user);
             Map<String, Object> success = new HashMap<>();
@@ -60,11 +71,37 @@ public class UserController {
     public ResponseEntity<?> login(@RequestBody User user) {
         // 查找用户
         User existingUser = userRepository.findByUsername(user.getUsername());
-        if (existingUser == null || !existingUser.getPassword().equals(user.getPassword())) {
+        if (existingUser == null) {
             Map<String, String> error = new HashMap<>();
             error.put("error", "用户名或密码错误");
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
         }
+        
+        // 验证密码（兼容明文密码和加密密码）
+        boolean passwordMatch = false;
+        String storedPassword = existingUser.getPassword();
+        
+        if (storedPassword.startsWith("$2a$") || storedPassword.startsWith("$2b$")) {
+            // 加密密码
+            passwordMatch = passwordEncoder.matches(user.getPassword(), storedPassword);
+        } else {
+            // 明文密码（兼容旧数据）
+            passwordMatch = user.getPassword().equals(storedPassword);
+            // 如果是明文密码，自动更新为加密密码
+            if (passwordMatch) {
+                existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
+                userRepository.save(existingUser);
+            }
+        }
+        
+        if (!passwordMatch) {
+            Map<String, String> error = new HashMap<>();
+            error.put("error", "用户名或密码错误");
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(error);
+        }
+
+        // 生成JWT token
+        String token = jwtUtil.generateToken(existingUser.getUsername());
 
         // 登录成功
         Map<String, Object> success = new HashMap<>();
@@ -72,6 +109,8 @@ public class UserController {
         success.put("username", existingUser.getUsername());
         success.put("avatar", existingUser.getAvatar() != null ? existingUser.getAvatar() : "");
         success.put("userId", existingUser.getId());
+        success.put("token", token);
+        success.put("role", existingUser.getRole() != null ? existingUser.getRole() : "USER");
         return ResponseEntity.ok(success);
     }
 
@@ -132,7 +171,7 @@ public class UserController {
             // System.out.println("数据库中的密码: " + user.getPassword());
 
             // 验证旧密码
-            if (!user.getPassword().equals(oldPassword)) {
+            if (!passwordEncoder.matches(oldPassword, user.getPassword())) {
                 // System.out.println("旧密码不匹配");
                 Map<String, String> error = new HashMap<>();
                 error.put("error", "原密码错误");
@@ -147,8 +186,8 @@ public class UserController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
             }
 
-            // 更新密码
-            user.setPassword(newPassword);
+            // 更新密码（加密）
+            user.setPassword(passwordEncoder.encode(newPassword));
             userRepository.save(user);
             
             // System.out.println("密码修改成功");

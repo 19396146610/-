@@ -35,7 +35,16 @@ public class ProductController {
     @GetMapping("/{id}")
     public ResponseEntity<Product> getProductById(@PathVariable Long id) {
         return productRepository.findById(id)
-                .map(ResponseEntity::ok)
+                .map(product -> {
+                    // 增加浏览量
+                    if (product.getViews() == null) {
+                        product.setViews(0);
+                    }
+                    product.setViews(product.getViews() + 1);
+                    product.setUpdateTime(LocalDateTime.now());
+                    Product updatedProduct = productRepository.save(product);
+                    return ResponseEntity.ok(updatedProduct);
+                })
                 .orElse(ResponseEntity.notFound().build());
     }
 

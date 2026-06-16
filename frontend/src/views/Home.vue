@@ -191,7 +191,11 @@ export default {
             }
             
             // 构建图片URL，将'images'替换为'image'
-            const correctedPath = image.path.replace('images/', 'image/');
+            let correctedPath = image.path.replace('images/', 'image/');
+            // 对路径中的特殊字符进行URL编码
+            const correctedPathParts = correctedPath.split('/');
+            const encodedParts = correctedPathParts.map(part => encodeURIComponent(part));
+            correctedPath = encodedParts.join('/');
             // 确保路径是正确的相对路径
             const imageUrl = (correctedPath.startsWith('/') ? correctedPath : '/' + correctedPath) + '?t=' + timestamp;
             

@@ -26,6 +26,11 @@ export default {
   },
   mounted() {
     this.checkFavorite();
+    // 监听localStorage中favorites变化
+    window.addEventListener('storage', this.handleStorageChange);
+  },
+  beforeUnmount() {
+    window.removeEventListener('storage', this.handleStorageChange);
   },
   methods: {
     async checkFavorite() {
@@ -139,6 +144,11 @@ export default {
       }
       
       this.saveLocalFavorites(favorites);
+    },
+    handleStorageChange(event) {
+      if (event.key === 'favorites') {
+        this.checkLocalStorageFavorite();
+      }
     }
   }
 };

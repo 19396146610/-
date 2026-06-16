@@ -216,7 +216,9 @@ export default {
           const userData = {
             username: response.username,
             avatar: response.avatar || '',
-            userId: response.userId || null
+            userId: response.userId || null,
+            token: response.token || '',
+            role: response.role || 'USER'
           };
           localStorage.setItem('user', JSON.stringify(userData));
           

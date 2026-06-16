@@ -16,6 +16,8 @@ public class Product {
     private String description;
     private BigDecimal price;
     private Integer stock;
+    private Integer sales;
+    private Integer views;
     private String imagePath;
     private String category;
     private LocalDateTime createTime;
@@ -60,6 +62,22 @@ public class Product {
 
     public void setStock(Integer stock) {
         this.stock = stock;
+    }
+
+    public Integer getSales() {
+        return sales;
+    }
+
+    public void setSales(Integer sales) {
+        this.sales = sales;
+    }
+
+    public Integer getViews() {
+        return views;
+    }
+
+    public void setViews(Integer views) {
+        this.views = views;
     }
 
     public String getImagePath() {

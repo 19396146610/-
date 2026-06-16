@@ -14,6 +14,9 @@ import Favorites from '../views/Favorites.vue';
 import Shopping from '../views/Shopping.vue';
 import ProductDetail from '../views/ProductDetail.vue';
 import Profile from '../views/Profile.vue';
+import Admin from '../views/Admin.vue';
+import AdminProducts from '../views/AdminProducts.vue';
+import AdminImages from '../views/AdminImages.vue';
 
 const routes = [
   {
@@ -96,6 +99,27 @@ const routes = [
     path: '/color-feature',
     name: 'ColorFeature',
     component: () => import('../components/ColorFeature.vue')
+  },
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: Admin,
+    children: [
+      {
+        path: 'products',
+        name: 'AdminProducts',
+        component: AdminProducts
+      },
+      {
+        path: 'images',
+        name: 'AdminImages',
+        component: AdminImages
+      }
+    ]
+  },
+  {
+    path: '/admire',
+    redirect: '/admin'
   }
 ];
 

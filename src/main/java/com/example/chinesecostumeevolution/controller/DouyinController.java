@@ -84,11 +84,17 @@ public class DouyinController {
     // 视频详情缓存，使用视频ID作为键，视频对象作为值
     private static final Map<String, Video> videoDetailCache = new HashMap<>();
     
+    // 图片缓存，使用关键词作为键，图片URL列表作为值
+    private static final Map<String, List<String>> imageCache = new HashMap<>();
+    
     // 缓存过期时间（毫秒）
     private static final long CACHE_EXPIRY = 3600000; // 1小时
     
     // 缓存时间戳，记录每个缓存的创建时间
     private static final Map<String, Long> cacheTimestamps = new HashMap<>();
+    
+    // 缓存大小限制
+    private static final int MAX_CACHE_SIZE = 100; // 最大缓存条目数
 
     static {
         // 清空本地视频列表，只使用Pexels API获取视频
@@ -286,6 +292,42 @@ public class DouyinController {
     }
     
     /**
+     * 清理过期缓存和超出大小限制的缓存
+     */
+    private void cleanupCache() {
+        // 清理过期缓存
+        long now = System.currentTimeMillis();
+        List<String> expiredKeys = new ArrayList<>();
+        for (Map.Entry<String, Long> entry : cacheTimestamps.entrySet()) {
+            if (now - entry.getValue() > CACHE_EXPIRY) {
+                expiredKeys.add(entry.getKey());
+            }
+        }
+        
+        for (String key : expiredKeys) {
+            cacheTimestamps.remove(key);
+            videoCache.remove(key);
+            imageCache.remove(key);
+            videoDetailCache.remove(key);
+        }
+        
+        // 检查缓存大小，超出限制则移除最旧的缓存
+        if (cacheTimestamps.size() > MAX_CACHE_SIZE) {
+            List<Map.Entry<String, Long>> entries = new ArrayList<>(cacheTimestamps.entrySet());
+            entries.sort(Map.Entry.comparingByValue());
+            
+            int toRemove = cacheTimestamps.size() - MAX_CACHE_SIZE;
+            for (int i = 0; i < toRemove; i++) {
+                String key = entries.get(i).getKey();
+                cacheTimestamps.remove(key);
+                videoCache.remove(key);
+                imageCache.remove(key);
+                videoDetailCache.remove(key);
+            }
+        }
+    }
+    
+    /**
      * 从Pexels API获取视频
      * @param keyword 关键词
      * @return 视频列表
@@ -478,6 +520,8 @@ public class DouyinController {
             videoCache.put(keyword, videos);
             cacheTimestamps.put(keyword, System.currentTimeMillis());
             System.out.println("[DEBUG] 视频已缓存: " + keyword);
+            // 清理缓存
+            cleanupCache();
         }
         
         return videos;
@@ -845,6 +889,14 @@ public class DouyinController {
      * @return 图片URL列表
      */
     private List<String> fetchImagesFromPexels(String keyword) {
+        // 检查缓存
+        if (isCacheValid(keyword) && imageCache.containsKey(keyword)) {
+            System.out.println("=========================================");
+            System.out.println("[DEBUG] 从缓存中获取图片");
+            System.out.println("[DEBUG] 关键词: " + keyword);
+            return imageCache.get(keyword);
+        }
+        
         List<String> images = new ArrayList<>();
         
         System.out.println("=========================================");
@@ -916,6 +968,15 @@ public class DouyinController {
         
         System.out.println("[DEBUG] 从Pexels API获取图片完成，共获取: " + images.size() + " 张图片");
         System.out.println("=========================================");
+        
+        // 存储到缓存
+        if (!images.isEmpty()) {
+            imageCache.put(keyword, images);
+            cacheTimestamps.put(keyword, System.currentTimeMillis());
+            System.out.println("[DEBUG] 图片已缓存: " + keyword);
+            // 清理缓存
+            cleanupCache();
+        }
         
         return images;
     }

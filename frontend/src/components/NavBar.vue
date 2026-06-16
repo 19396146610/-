@@ -25,6 +25,12 @@
           <span class="nav-line"></span>
         </router-link>
         <template v-if="isLoggedIn">
+          <template v-if="isAdmin">
+            <router-link to="/admin" class="nav-item admin-item" :class="{ 'active': $route.path.startsWith('/admin') }">
+              <span class="nav-text">管理后台</span>
+              <span class="nav-line"></span>
+            </router-link>
+          </template>
           <div class="user-menu">
             <router-link to="/profile" class="user-avatar-link">
               <div class="user-avatar">
@@ -78,9 +84,11 @@ export default {
   data() {
     return {
       isLoggedIn: false,
+      isAdmin: false,
       username: '',
       userAvatar: '',
       userId: null,
+      userRole: '',
       isScrolled: false,
       showLogoutConfirm: false,
       navItems: [
@@ -121,6 +129,8 @@ export default {
         this.username = userData.username;
         this.userAvatar = userData.avatar || '';
         this.userId = userData.userId || null;
+        this.userRole = userData.role || 'USER';
+        this.isAdmin = this.userRole === 'ADMIN';
       }
     },
     handleLogout() {
@@ -131,9 +141,11 @@ export default {
       // 清除 localStorage 中的用户信息
       localStorage.removeItem('user');
       this.isLoggedIn = false;
+      this.isAdmin = false;
       this.username = '';
       this.userAvatar = '';
       this.userId = null;
+      this.userRole = '';
       this.showLogoutConfirm = false;
       
       // 触发全局事件，通知其他组件用户已退出
@@ -156,6 +168,8 @@ export default {
         this.username = userData.username;
         this.userAvatar = userData.avatar || '';
         this.userId = userData.userId || null;
+        this.userRole = userData.role || 'USER';
+        this.isAdmin = this.userRole === 'ADMIN';
       }
     },
     handleUserUpdated(event) {
@@ -181,7 +195,7 @@ export default {
   position: sticky;
   top: 0;
   z-index: 1000;
-  padding: 0 2rem;
+  padding: 0 20px;
   transition: all 0.4s ease;
 }
 
@@ -191,11 +205,17 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(10, 10, 12, 0.85);
+  background: linear-gradient(135deg, 
+    rgba(26, 10, 46, 0.9) 0%, 
+    rgba(45, 27, 78, 0.9) 30%, 
+    rgba(107, 58, 125, 0.85) 50%, 
+    rgba(191, 149, 63, 0.85) 70%, 
+    rgba(179, 135, 40, 0.9) 100%
+  );
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(191, 149, 63, 0.2);
+  border-bottom: 1px solid rgba(255, 182, 193, 0.3);
   transition: all 0.4s ease;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 20px rgba(155, 89, 182, 0.3);
 }
 
 .navbar-glow {
@@ -220,16 +240,21 @@ export default {
 }
 
 .navbar.scrolled .navbar-bg {
-  background: rgba(10, 10, 12, 0.95);
-  border-bottom-color: rgba(191, 149, 63, 0.2);
+  background: linear-gradient(135deg, 
+    rgba(26, 10, 46, 0.98) 0%, 
+    rgba(45, 27, 78, 0.98) 30%, 
+    rgba(107, 58, 125, 0.95) 50%, 
+    rgba(191, 149, 63, 0.95) 70%, 
+    rgba(179, 135, 40, 0.98) 100%
+  );
+  border-bottom-color: rgba(255, 182, 193, 0.4);
 }
 
 .navbar-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1400px;
-  margin: 0 auto;
+  width: 100%;
   height: 80px;
   position: relative;
   z-index: 1;
@@ -240,6 +265,8 @@ export default {
   display: flex;
   align-items: center;
   gap: 0.8rem;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .logo-icon {
@@ -252,6 +279,8 @@ export default {
   font-size: 2rem;
   margin: 0;
   letter-spacing: 0.15em;
+  white-space: nowrap;
+  display: inline-block;
 }
 
 /* Navigation Styles */
@@ -268,14 +297,14 @@ export default {
   gap: 0.5rem;
   padding: 0.6rem 1.2rem;
   text-decoration: none;
-  color: #888;
+  color: #fff;
   font-family: 'ZCOOL XiaoWei', serif;
   position: relative;
   transition: all 0.3s ease;
   cursor: pointer;
   overflow: hidden;
-  background: rgba(191, 149, 63, 0.05);
-  border: 1px solid rgba(191, 149, 63, 0.15);
+  background: linear-gradient(135deg, rgba(255, 182, 193, 0.3) 0%, rgba(147, 112, 219, 0.3) 100%);
+  border: 1px solid rgba(255, 182, 193, 0.4);
   border-radius: 25px;
 }
 
@@ -300,32 +329,32 @@ export default {
 }
 
 .nav-item:hover {
-  color: #bf953f;
+  color: #ffd700;
   transform: translateY(-2px);
-  background: rgba(191, 149, 63, 0.15);
-  border-color: rgba(191, 149, 63, 0.4);
-  box-shadow: 0 4px 15px rgba(191, 149, 63, 0.25);
+  background: linear-gradient(135deg, rgba(255, 182, 193, 0.5) 0%, rgba(147, 112, 219, 0.5) 100%);
+  border-color: rgba(255, 182, 193, 0.6);
+  box-shadow: 0 4px 15px rgba(147, 112, 219, 0.35);
 }
 
 .nav-item:hover .nav-number {
-  color: #bf953f;
+  color: #ffd700;
   transform: scale(1.1);
 }
 
 .nav-item:hover .nav-line {
   width: 60%;
-  box-shadow: 0 0 10px rgba(191, 149, 63, 0.5);
+  box-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
 }
 
 .nav-item.active {
-  color: #fcf6ba;
-  background: linear-gradient(135deg, rgba(191, 149, 63, 0.2) 0%, rgba(191, 149, 63, 0.1) 100%);
-  border-color: rgba(191, 149, 63, 0.5);
-  box-shadow: 0 4px 20px rgba(191, 149, 63, 0.35);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 182, 193, 0.6) 0%, rgba(147, 112, 219, 0.6) 100%);
+  border-color: rgba(255, 182, 193, 0.8);
+  box-shadow: 0 4px 20px rgba(147, 112, 219, 0.5);
 }
 
 .nav-item.active .nav-number {
-  color: #fcf6ba;
+  color: #ffd700;
 }
 
 .nav-item.active .nav-line {
@@ -382,6 +411,27 @@ export default {
   color: #fcf6ba;
 }
 
+/* Admin Item Special Style */
+.admin-item {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.2) 0%, rgba(244, 67, 54, 0.1) 100%);
+  border: 1px solid rgba(244, 67, 54, 0.4);
+  color: #f44336;
+}
+
+.admin-item:hover {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.3) 0%, rgba(244, 67, 54, 0.2) 100%);
+  border-color: rgba(244, 67, 54, 0.6);
+  color: #ff9800;
+  box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+}
+
+.admin-item.active {
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.3) 0%, rgba(244, 67, 54, 0.2) 100%);
+  border-color: rgba(244, 67, 54, 0.6);
+  color: #ff9800;
+  box-shadow: 0 4px 20px rgba(244, 67, 54, 0.4);
+}
+
 /* User Menu */
 .user-menu {
   display: flex;
@@ -431,26 +481,32 @@ export default {
 }
 
 .user-name {
-  color: #fcf6ba;
+  color: #fff;
   font-family: 'ZCOOL XiaoWei', serif;
-  font-size: 0.9rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+  white-space: nowrap;
 }
 
 .logout-btn {
-  background: transparent;
-  border: none;
-  color: #888;
-  font-size: 0.8rem;
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.3) 0%, rgba(211, 47, 47, 0.3) 100%);
+  border: 1px solid rgba(244, 67, 54, 0.5);
+  color: #ffcdd2;
+  font-size: 0.9rem;
   cursor: pointer;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
   transition: all 0.3s ease;
   font-family: 'ZCOOL XiaoWei', serif;
+  white-space: nowrap;
 }
 
 .logout-btn:hover {
-  color: #f44336;
-  background: rgba(244, 67, 54, 0.1);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(244, 67, 54, 0.6) 0%, rgba(211, 47, 47, 0.6) 100%);
+  border-color: rgba(244, 67, 54, 0.8);
+  box-shadow: 0 0 15px rgba(244, 67, 54, 0.4);
 }
 
 

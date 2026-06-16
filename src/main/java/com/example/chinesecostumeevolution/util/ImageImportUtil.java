@@ -6,6 +6,7 @@ import com.example.chinesecostumeevolution.repository.ImageRepository;
 import com.example.chinesecostumeevolution.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.File;
 import java.math.BigDecimal;
@@ -105,6 +106,7 @@ public class ImageImportUtil {
         }
     }
 
+    @Transactional
     public void importImages() {
         System.out.println("开始导入图片到数据库...");
 
@@ -122,6 +124,7 @@ public class ImageImportUtil {
         }
 
         List<Image> imagesToSave = new ArrayList<>();
+        List<Product> productsToSave = new ArrayList<>();
         AtomicInteger modernHanfuIndex = new AtomicInteger(0);
 
         for (File periodDir : periodDirs) {
@@ -133,6 +136,15 @@ public class ImageImportUtil {
             if (!oldImages.isEmpty()) {
                 imageRepository.deleteAll(oldImages);
                 System.out.println("已删除 " + oldImages.size() + " 张旧的" + period + "图片");
+            }
+
+            // 如果是购物目录，还需要删除对应的现代汉服商品，避免重复
+            if ("购物".equals(period)) {
+                List<Product> oldProducts = productRepository.findByCategory("现代汉服");
+                if (!oldProducts.isEmpty()) {
+                    productRepository.deleteAll(oldProducts);
+                    System.out.println("已删除 " + oldProducts.size() + " 个旧的现代汉服商品");
+                }
             }
 
             // 遍历时期文件夹下的所有图片文件
@@ -149,10 +161,11 @@ public class ImageImportUtil {
                         String imagePath = "image/" + period + "/" + imageName;
 
                         Image image = new Image();
+                        String productName = "";
 
                         // 为购物目录生成合适的名称
                         if ("购物".equals(period)) {
-                            String productName = getProductName(imageName, modernHanfuIndex.getAndIncrement());
+                            productName = getProductName(imageName, modernHanfuIndex.getAndIncrement());
                             image.setName(productName);
                             image.setType("modern");
                             image.setDescription("现代汉服服饰，融合传统与现代元素");
@@ -167,6 +180,27 @@ public class ImageImportUtil {
                         image.setUploadTime(LocalDateTime.now());
                         imagesToSave.add(image);
                         System.out.println("添加图片: " + imageName + " -> " + image.getName());
+
+                        // 如果是购物目录，同时创建商品记录
+                        if ("购物".equals(period)) {
+                            Product product = new Product();
+                            product.setName(productName);
+                            product.setDescription("现代汉服服饰，融合传统与现代元素，做工精细，材质舒适");
+                            int priceInt = 180 + (int) (Math.random() * 321);
+                            product.setPrice(BigDecimal.valueOf(priceInt));
+                            int stock = 10 + (int) (Math.random() * 91);
+                            product.setStock(stock);
+                            int sales = (int) (Math.random() * 500);
+                            product.setSales(sales);
+                            int views = 1000 + (int) (Math.random() * 5000);
+                            product.setViews(views);
+                            product.setImagePath(imagePath);
+                            product.setCategory("现代汉服");
+                            product.setCreateTime(LocalDateTime.now());
+                            product.setUpdateTime(LocalDateTime.now());
+                            productsToSave.add(product);
+                            System.out.println("创建商品: " + productName + "，价格: ¥" + priceInt + "，库存: " + stock + "，销量: " + sales + "，浏览量: " + views);
+                        }
                     }
                 }
             }
@@ -178,6 +212,12 @@ public class ImageImportUtil {
             System.out.println("成功导入 " + imagesToSave.size() + " 张图片到数据库");
         } else {
             System.out.println("没有图片需要导入");
+        }
+
+        // 保存商品到数据库
+        if (!productsToSave.isEmpty()) {
+            productRepository.saveAll(productsToSave);
+            System.out.println("成功保存 " + productsToSave.size() + " 个商品到数据库");
         }
 
         System.out.println("图片导入完成!");
@@ -197,6 +237,13 @@ public class ImageImportUtil {
         List<Image> oldImages = imageRepository.findByDynasty("购物");
         imageRepository.deleteAll(oldImages);
         System.out.println("已删除 " + oldImages.size() + " 张旧的购物图片");
+
+        // 删除旧的现代汉服商品，避免重复
+        List<Product> oldProducts = productRepository.findByCategory("现代汉服");
+        if (!oldProducts.isEmpty()) {
+            productRepository.deleteAll(oldProducts);
+            System.out.println("已删除 " + oldProducts.size() + " 个旧的现代汉服商品");
+        }
 
         // 重新导入所有购物图片
         File[] imageFiles = shoppingDir.listFiles((dir, name) -> {

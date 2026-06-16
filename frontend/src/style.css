@@ -1,5 +1,6 @@
 :root {
   --bg: #1a1a24;
+  --bg-color: transparent;
   --fg: #ffffff;
   --muted: #b0b0b8;
   --card-bg: rgba(30, 30, 40, 0.8);
@@ -10,6 +11,9 @@
   --gold-light: #fcf6ba;
   --gold-dark: #b38728;
   --gold-accent: #aa771c;
+  --purple-light: #e8d5ff;
+  --purple-primary: #9b59b6;
+  --purple-dark: #6c3483;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,24 +30,24 @@ body {
   width: 100%;
   min-height: 100vh;
   background: 
-    /* 顶部金色光晕 */
-    radial-gradient(ellipse at 50% 0%, rgba(191, 149, 63, 0.25) 0%, transparent 60%),
-    /* 右上角琥珀色 */
-    radial-gradient(ellipse at 100% 0%, rgba(179, 135, 40, 0.2) 0%, transparent 50%),
-    /* 左下角淡金色 */
-    radial-gradient(ellipse at 0% 100%, rgba(252, 246, 186, 0.15) 0%, transparent 50%),
-    /* 右下角深金色 */
-    radial-gradient(ellipse at 100% 100%, rgba(191, 149, 63, 0.15) 0%, transparent 50%),
-    /* 中心区域 */
-    radial-gradient(ellipse at 50% 50%, rgba(40, 40, 50, 0.9) 0%, rgba(30, 30, 40, 0.95) 70%),
-    /* 基础渐变 - 从灰色开始 */
+    /* 左侧紫色光晕 */
+    radial-gradient(ellipse at 0% 50%, rgba(155, 89, 182, 0.35) 0%, transparent 50%),
+    /* 右侧金黄色光晕 */
+    radial-gradient(ellipse at 100% 50%, rgba(191, 149, 63, 0.35) 0%, transparent 50%),
+    /* 顶部混合光晕 */
+    radial-gradient(ellipse at 50% 0%, rgba(191, 149, 63, 0.2) 0%, transparent 60%),
+    /* 底部深紫光晕 */
+    radial-gradient(ellipse at 50% 100%, rgba(108, 52, 131, 0.2) 0%, transparent 50%),
+    /* 基础渐变 - 紫色到金黄色 */
     linear-gradient(135deg, 
-      #3a3a4a 0%, 
-      #2a2a3a 20%, 
-      #1a1a24 40%, 
-      #222232 60%, 
-      #2a2a3a 80%, 
-      #3a3a4a 100%
+      #1a0a2e 0%, 
+      #2d1b4e 15%, 
+      #4a2c6a 30%, 
+      #6b3a7d 45%, 
+      #8b5a9b 55%, 
+      #c9a227 70%, 
+      #bf953f 85%, 
+      #b38728 100%
     );
   position: relative;
 }
