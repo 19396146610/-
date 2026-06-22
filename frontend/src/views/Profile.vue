@@ -182,6 +182,7 @@
 </template>
 
 <script>
+import http from '../services/http.js';
 export default {
   name: 'Profile',
   data() {
@@ -262,27 +263,13 @@ export default {
     async updateAvatar(avatar) {
       this.loading = true;
       try {
-        const response = await fetch(`/api/users/${this.userInfo.userId}/avatar`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({ avatar })
-        });
-
-        const data = await response.json();
-        
-        if (response.ok) {
-          this.showMessage('头像更新成功', 'success');
-          // 更新localStorage中的用户信息
-          const user = JSON.parse(localStorage.getItem('user'));
-          user.avatar = avatar;
-          localStorage.setItem('user', JSON.stringify(user));
-        } else {
-          this.showMessage(data.error || '头像更新失败', 'error');
-        }
+        const data = await http.put(`/users/${this.userInfo.userId}/avatar`, { avatar });
+        this.showMessage('头像更新成功', 'success');
+        const user = JSON.parse(localStorage.getItem('user'));
+        user.avatar = avatar;
+        localStorage.setItem('user', JSON.stringify(user));
       } catch (error) {
-        this.showMessage('头像更新失败，请稍后重试', 'error');
+        this.showMessage(error.error || '头像更新失败，请稍后重试', 'error');
       } finally {
         this.loading = false;
       }
@@ -305,42 +292,19 @@ export default {
 
       this.loading = true;
       try {
-        // console.log('开始修改密码...');
-        // console.log('用户ID:', this.userInfo.userId);
-        // console.log('请求数据: {\n  oldPassword: "***",\n  newPassword: "***"\n});
-        
-        const response = await fetch(`/api/users/${this.userInfo.userId}/password`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            oldPassword: this.passwordForm.oldPassword,
-            newPassword: this.passwordForm.newPassword
-          })
+        await http.put(`/users/${this.userInfo.userId}/password`, {
+          oldPassword: this.passwordForm.oldPassword,
+          newPassword: this.passwordForm.newPassword
         });
-
-        // // console.log('响应状态:', response.status);
-        const data = await response.json();
-        // // console.log('响应数据:', data);
-        
-        if (response.ok) {
-          this.showMessage('密码修改成功', 'success');
-          this.showChangePassword = false;
-          this.passwordForm = {
-            oldPassword: '',
-            newPassword: '',
-            confirmPassword: ''
-          };
-        } else {
-          // 显示后端返回的具体错误信息
-          const errorMsg = data.error || '密码修改失败';
-          // // console.error('密码修改失败:', errorMsg);
-          this.showMessage(errorMsg, 'error');
-        }
+        this.showMessage('密码修改成功', 'success');
+        this.showChangePassword = false;
+        this.passwordForm = {
+          oldPassword: '',
+          newPassword: '',
+          confirmPassword: ''
+        };
       } catch (error) {
-        // // console.error('密码修改异常:', error);
-        this.showMessage('密码修改失败，请稍后重试', 'error');
+        this.showMessage(error.error || '密码修改失败，请稍后重试', 'error');
       } finally {
         this.loading = false;
       }
@@ -358,43 +322,30 @@ export default {
 
       this.loading = true;
       try {
-        const response = await fetch(`/api/users/${this.userInfo.userId}/username`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            username: this.usernameForm.newUsername.trim()
-          })
+        await http.put(`/users/${this.userInfo.userId}/username`, {
+          username: this.usernameForm.newUsername.trim()
         });
-
-        const data = await response.json();
+        this.showMessage('用户名修改成功', 'success');
         
-        if (response.ok) {
-          this.showMessage('用户名修改成功', 'success');
-          
-          // 更新本地显示
-          this.userInfo.username = this.usernameForm.newUsername.trim();
-          
-          // 更新 localStorage 中的用户信息
-          const user = JSON.parse(localStorage.getItem('user'));
-          user.username = this.usernameForm.newUsername.trim();
-          localStorage.setItem('user', JSON.stringify(user));
-          
-          // 触发全局事件，通知导航栏更新
-          window.dispatchEvent(new CustomEvent('user-updated', { 
-            detail: {
-              username: this.usernameForm.newUsername.trim()
-            }
-          }));
-          
-          this.showChangeUsername = false;
-          this.usernameForm.newUsername = '';
-        } else {
-          this.showMessage(data.error || '用户名修改失败', 'error');
-        }
+        // 更新本地显示
+        this.userInfo.username = this.usernameForm.newUsername.trim();
+        
+        // 更新 localStorage 中的用户信息
+        const user = JSON.parse(localStorage.getItem('user'));
+        user.username = this.usernameForm.newUsername.trim();
+        localStorage.setItem('user', JSON.stringify(user));
+        
+        // 触发全局事件，通知导航栏更新
+        window.dispatchEvent(new CustomEvent('user-updated', { 
+          detail: {
+            username: this.usernameForm.newUsername.trim()
+          }
+        }));
+        
+        this.showChangeUsername = false;
+        this.usernameForm.newUsername = '';
       } catch (error) {
-        this.showMessage('用户名修改失败，请稍后重试', 'error');
+        this.showMessage(error.error || '用户名修改失败，请稍后重试', 'error');
       } finally {
         this.loading = false;
       }

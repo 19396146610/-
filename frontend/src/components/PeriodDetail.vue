@@ -243,6 +243,7 @@
 
 <script>
 import { fetchCostumePeriodById } from '../services/api.js';
+import { fetchImagesByDynasty } from '../services/api.js';
 import FavoriteButton from './FavoriteButton.vue';
 import * as echarts from 'echarts';
 
@@ -940,51 +941,19 @@ export default {
       if (!this.period) return;
       
       try {
-        // console.log('=== 开始获取时期图片 ===');
         const timestamp = new Date().getTime();
-        
-        // 根据时期获取对应的朝代
         const dynasty = this.getDynastyFromPeriod(this.period.period);
-        // console.log('当前时期:', this.period.period);
-        // console.log('对应的朝代:', dynasty);
+        const images = await fetchImagesByDynasty(dynasty);
         
-        // 构建API请求URL
-        const requestUrl = `/api/images/dynasty/${dynasty}?timestamp=${timestamp}`;
-        // console.log('请求URL:', requestUrl);
-        
-        // 发送请求
-        const response = await fetch(requestUrl, {
-          headers: {
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
-            'Pragma': 'no-cache',
-            'Expires': '0'
-          },
-          cache: 'no-store'
-        });
-        
-        // console.log('API响应状态:', response.status);
-        
-        if (response.ok) {
-          const images = await response.json();
-          // console.log('获取到的图片数量:', images.length);
-          
-          if (images.length > 0) {
-            // 选择第一张图片作为典型服饰图片
-            const firstImage = images[0];
-            if (firstImage.path) {
-              this.currentImageSrc = '/' + firstImage.path + '?t=' + timestamp;
-              // console.log('设置典型服饰图片:', this.currentImageSrc);
-            }
-          } else {
-            // console.warn('没有获取到图片');
+        if (images.length > 0) {
+          const firstImage = images[0];
+          if (firstImage.path) {
+            this.currentImageSrc = '/' + firstImage.path + '?t=' + timestamp;
           }
-        } else {
-          // console.error('获取图片失败:', response.statusText);
         }
       } catch (error) {
         // console.error('获取时期图片时发生错误:', error);
       }
-      // console.log('=== 获取时期图片结束 ===');
     }
   }
 };

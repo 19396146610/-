@@ -10,6 +10,7 @@
 </template>
 
 <script>
+import http from '../services/http.js';
 export default {
   name: 'FavoriteButton',
   props: {
@@ -44,14 +45,8 @@ export default {
 
       try {
         const username = JSON.parse(user).username;
-        const response = await fetch(`/api/favorites/user/${username}/item/${this.item.id}`);
-        if (response.ok) {
-          const isFav = await response.json();
-          this.isFavorited = isFav;
-        } else {
-          // 如果API失败，使用localStorage作为fallback
-          this.checkLocalStorageFavorite();
-        }
+        const isFav = await http.get(`/favorites/user/${username}/item/${this.item.id}`);
+        this.isFavorited = isFav;
       } catch (error) {
         // console.error('检查收藏状态失败:', error);
         // 如果出错，使用localStorage作为fallback
@@ -83,15 +78,9 @@ export default {
         const username = JSON.parse(user).username;
         
         if (this.isFavorited) {
-          // 取消收藏
-          const response = await fetch(`/api/favorites/user/${username}/item/${this.item.id}`, {
-            method: 'DELETE'
-          });
-          if (response.ok) {
-            this.isFavorited = false;
-          }
+          await http.delete(`/favorites/user/${username}/item/${this.item.id}`);
+          this.isFavorited = false;
         } else {
-          // 添加收藏
           const favorite = {
             itemId: this.item.id,
             title: this.item.title || this.item.period || this.item.name,
@@ -100,18 +89,8 @@ export default {
             link: this.item.link || `/period/${this.item.id}`,
             username: username
           };
-          
-          const response = await fetch('/api/favorites', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(favorite)
-          });
-          
-          if (response.ok) {
-            this.isFavorited = true;
-          }
+          await http.post('/favorites', favorite);
+          this.isFavorited = true;
         }
       } catch (error) {
         // console.error('切换收藏状态失败:', error);

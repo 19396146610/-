@@ -77,6 +77,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import http from '../services/http';
 
 const products = ref([]);
 const showAddForm = ref(false);
@@ -91,98 +92,68 @@ const formData = ref({
   category: ''
 });
 
-// 获取所有商品
+const checkLogin = () => {
+  const userStr = localStorage.getItem('user');
+  if (!userStr) {
+    alert('请先登录');
+    window.location.href = '/#/login';
+    return false;
+  }
+  const user = JSON.parse(userStr);
+  if (!user.token) {
+    alert('登录信息无效，请重新登录');
+    window.location.href = '/#/login';
+    return false;
+  }
+  return true;
+};
+
+const checkAdminRole = (user) => {
+  return user.role === 'ADMIN';
+};
+
 const fetchProducts = async () => {
+  if (!checkLogin()) return;
+  
   try {
-    const userStr = localStorage.getItem('user');
-    if (!userStr) {
-      alert('请先登录');
-      window.location.href = '/#/login';
-      return;
-    }
-    
-    const user = JSON.parse(userStr);
-    const token = user.token;
-    
-    if (!token) {
-      alert('登录信息无效，请重新登录');
-      window.location.href = '/#/login';
-      return;
-    }
-    
-    const response = await fetch('/api/admin/products', {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    if (response.ok) {
-      products.value = await response.json();
-    } else if (response.status === 403 || response.status === 401) {
+    const data = await http.get('/admin/products');
+    products.value = data;
+  } catch (error) {
+    console.error('获取商品失败:', error);
+    if (error.status === 403 || error.status === 401) {
       alert('权限不足，请使用管理员账号登录');
       window.location.href = '/#/login';
     } else {
-      alert('获取商品失败: ' + response.status);
-      console.error('获取商品失败');
+      const errorMsg = error.message || error.error || JSON.stringify(error);
+      alert('获取商品失败: ' + errorMsg);
     }
-  } catch (error) {
-    console.error('获取商品失败:', error);
-    alert('获取商品失败: ' + error.message);
   }
 };
 
-// 添加商品
 const saveProduct = async () => {
   try {
-    const token = JSON.parse(localStorage.getItem('user')).token;
-    const url = formData.value.id 
-      ? `/api/admin/products/${formData.value.id}`
-      : '/api/admin/products';
-    const method = formData.value.id ? 'PUT' : 'POST';
-    
-    const response = await fetch(url, {
-      method,
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(formData.value)
-    });
-    
-    if (response.ok) {
-      fetchProducts();
-      cancelForm();
+    if (formData.value.id) {
+      await http.put(`/admin/products/${formData.value.id}`, formData.value);
     } else {
-      console.error('保存商品失败');
+      await http.post('/admin/products', formData.value);
     }
+    fetchProducts();
+    cancelForm();
   } catch (error) {
     console.error('保存商品失败:', error);
   }
 };
 
-// 编辑商品
 const editProduct = (product) => {
   formData.value = { ...product };
   showEditForm.value = true;
 };
 
-// 删除商品
 const deleteProduct = async (id) => {
   if (confirm('确定要删除这个商品吗？')) {
     try {
-      const token = JSON.parse(localStorage.getItem('user')).token;
-      const response = await fetch(`/api/admin/products/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      
-      if (response.ok) {
-        fetchProducts();
-      } else {
-        console.error('删除商品失败');
-      }
+      await http.delete(`/admin/products/${id}`);
+      fetchProducts();
     } catch (error) {
       console.error('删除商品失败:', error);
     }

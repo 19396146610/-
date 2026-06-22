@@ -48,6 +48,11 @@ public class UserController {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
             }
 
+            // 设置默认角色
+            if (user.getRole() == null || user.getRole().isEmpty()) {
+                user.setRole("USER");
+            }
+
             // 加密密码
             user.setPassword(passwordEncoder.encode(user.getPassword()));
             
@@ -57,6 +62,7 @@ public class UserController {
             success.put("message", "注册成功");
             success.put("userId", savedUser.getId());
             success.put("username", savedUser.getUsername());
+            success.put("role", savedUser.getRole());
             return ResponseEntity.status(HttpStatus.CREATED).body(success);
         } catch (Exception e) {
             // 记录错误日志

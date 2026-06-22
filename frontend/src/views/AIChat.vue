@@ -64,6 +64,8 @@
 </template>
 
 <script>
+import { generateAIResponse, getAITaskStatus } from '../services/api';
+
 export default {
   name: 'AIChat',
   data() {
@@ -79,7 +81,8 @@ export default {
       ],
       isGenerating: false,
       generationTaskId: null,
-      ws: null
+      ws: null,
+      pollTimeout: null // 轮询定时器
     };
   },
   mounted() {
@@ -108,6 +111,17 @@ export default {
     }
   },
   methods: {
+    // 解码Unicode转义字符
+    unescapeUnicode(str) {
+      try {
+        return str.replace(/\\u([0-9a-fA-F]{4})/g, (match, p1) => {
+          return String.fromCharCode(parseInt(p1, 16));
+        });
+      } catch (e) {
+        console.error('Unicode解码失败:', e);
+        return str;
+      }
+    },
     // 从localStorage加载聊天记录
     loadMessages() {
       try {
@@ -206,7 +220,9 @@ export default {
               }
               this.scrollToBottom();
               
-              // 不再需要轮询，WebSocket 会实时推送结果
+              // 开始轮询获取结果（用户返回页面后继续获取AI回答）
+              const thinkingMessageId = this.messages.length - 1;
+              this.pollTaskStatus(this.generationTaskId, thinkingMessageId, '');
             }
           }
         }
@@ -258,18 +274,14 @@ export default {
       // 调用同步API
       this.generateWithDeepSeek(prompt, thinkingMessageId);
     },
-    generateWithDeepSeek(prompt, thinkingMessageId) {
+    async generateWithDeepSeek(prompt, thinkingMessageId) {
       // 生成任务ID
       const taskId = Date.now().toString();
       this.generationTaskId = taskId;
       this.isGenerating = true;
       
-      // console.log('[DEBUG] 生成任务ID:', taskId);
-      // console.log('[DEBUG] 设置生成状态:', this.isGenerating);
-      
       // 保存生成状态到localStorage
       this.saveGenerationState();
-      // console.log('[DEBUG] 保存生成状态到localStorage');
       
       // 立即显示思考状态，让用户知道AI已经开始处理
       this.messages[thinkingMessageId] = {
@@ -277,170 +289,118 @@ export default {
         text: 'AI正在分析问题...',
         isThinking: true
       };
-      // console.log('[DEBUG] 更新思考消息，索引:', thinkingMessageId);
       
       this.scrollToBottom();
       
-      // 发送请求到后端API
-      // console.log('[DEBUG] 发送请求到后端API: /api/ai/generate');
-      // console.log('[DEBUG] 请求参数:');
-      // console.log('[DEBUG] model: deepseek-chat');
-      // console.log('[DEBUG] prompt:', prompt);
-      // console.log('[DEBUG] temperature: 0.7');
-      // console.log('[DEBUG] max_tokens: 1000');
-      
-      fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          model: 'deepseek-chat',
-          prompt: prompt,
-          // 添加参数以加快响应速度
-          temperature: 0.7,
-          max_tokens: 1000
-        })
-      })
-      .then(response => {
-        // console.log('[DEBUG] 收到API响应，状态码:', response.status);
-        // console.log('[DEBUG] 响应头:', Object.fromEntries(response.headers.entries()));
+      const data = await generateAIResponse(prompt, 'deepseek-chat');
         
-        if (!response.ok) {
-          // console.error('[DEBUG] 网络响应失败:', response.status, response.statusText);
-          throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
-        }
-        
-        return response.json();
-      })
-      .then(data => {
-        // console.log('[DEBUG] 解析响应数据:', data);
-        
-        // 检查响应状态
-          if (data.status === 'error') {
-            // console.error('[DEBUG] API错误:', data.error);
-            // 处理错误，使用后端返回的错误信息
-            this.messages[thinkingMessageId] = {
-              type: 'ai',
-              text: data.error || '抱歉，AI服务暂时不可用，请稍后再试。',
-              isThinking: false
-            };
-            this.isLoading = false;
-            this.isGenerating = false;
-            this.generationTaskId = null;
-            this.saveGenerationState();
-            // console.log('[DEBUG] 处理API错误，使用后端返回的错误信息');
-            this.scrollToBottom();
-          } else if (data.status === 'pending') {
-            // 任务已提交，等待WebSocket推送结果
-            // console.log('[DEBUG] 任务已提交，等待WebSocket推送结果...');
-            // console.log('[DEBUG] 任务ID:', data.taskId);
-            
-            // 保存任务ID，用于WebSocket消息匹配
-            this.generationTaskId = data.taskId;
-            this.saveGenerationState();
-            
-            // 显示更详细的思考状态
-            this.messages[thinkingMessageId] = {
-              type: 'ai',
-              text: 'AI正在分析问题，你可以先浏览其他页面...',
-              isThinking: true
-            };
-            this.scrollToBottom();
-          } else if (data.status === 'completed') {
-            // 任务已完成，直接处理响应
-            // console.log('[DEBUG] 任务已完成，处理响应');
-            let responseText = data.response || '';
-            // console.log('[DEBUG] 响应内容长度:', responseText.length);
-            // console.log('[DEBUG] 响应内容:', responseText);
-            
-            if (responseText.trim() !== '') {
-              // 尝试解析响应内容，处理可能的JSON格式
+        if (data.error) {
+          this.messages[thinkingMessageId] = {
+            type: 'ai',
+            text: data.error || '抱歉，AI服务暂时不可用，请稍后再试。',
+            isThinking: false
+          };
+          this.isLoading = false;
+          this.isGenerating = false;
+          this.generationTaskId = null;
+          this.saveGenerationState();
+          this.scrollToBottom();
+        } else if (data.status === 'pending') {
+          this.generationTaskId = data.taskId;
+          this.saveGenerationState();
+          
+          this.messages[thinkingMessageId] = {
+            type: 'ai',
+            text: 'AI正在分析问题，你可以先浏览其他页面...',
+            isThinking: true
+          };
+          this.scrollToBottom();
+          
+          // 开始轮询任务状态（即使用户切换页面，返回后也能获取结果）
+          this.pollTaskStatus(this.generationTaskId, thinkingMessageId, prompt);
+        } else if (data.status === 'completed') {
+          let responseText = data.response || '';
+          
+          if (responseText.trim() !== '') {
+            try {
+              // 处理Unicode转义字符（如 \u4F60\u597D 转成中文）
+              responseText = this.unescapeUnicode(responseText);
+              
+              // 处理字符编码问题，尝试解码可能的双重编码
               try {
-                // 检查是否是JSON格式
-                if (responseText.startsWith('{') && responseText.includes('"response"')) {
-                  // console.log('[DEBUG] 响应是JSON格式，提取response字段');
-                  const parsedResponse = JSON.parse(responseText);
-                  // 提取response字段
-                  if (parsedResponse.response) {
-                    responseText = parsedResponse.response;
-                    // console.log('[DEBUG] 提取后的response:', responseText);
-                  }
-                }
-                
-                // 替换转义字符
-                responseText = responseText.replace(/\\n/g, '\n');
-                // console.log('[DEBUG] 替换转义字符后的响应:', responseText);
-                
-                // 过滤掉thinking部分
-                if (responseText.includes('"thinking"')) {
-                  // console.log('[DEBUG] 响应包含thinking部分，过滤掉');
-                  const thinkingIndex = responseText.indexOf('"thinking"');
-                  responseText = responseText.substring(0, thinkingIndex).trim();
-                  // console.log('[DEBUG] 过滤后的响应:', responseText);
-                }
-                
-                // 移除可能的JSON结束符
-                responseText = responseText.replace(/,"done":true.*$/s, '').trim();
-                // console.log('[DEBUG] 移除JSON结束符后的响应:', responseText);
-              } catch (error) {
-                // console.error('[DEBUG] 解析响应内容失败:', error);
+                responseText = decodeURIComponent(responseText);
+              } catch (e) {
+                // 解码失败，保持原样
               }
               
-              // 替换思考消息为最终响应
-              this.messages[thinkingMessageId] = {
-                type: 'ai',
-                text: responseText,
-                isThinking: false
-              };
-              // console.log('[DEBUG] 替换思考消息为最终响应，索引:', thinkingMessageId);
-            } else {
-              // 如果没有获取到有效响应，使用错误信息
-              // console.log('[DEBUG] 没有获取到有效响应');
-              this.messages[thinkingMessageId] = {
-                type: 'ai',
-                text: '抱歉，未能获取到AI回复，请重新提问。',
-                isThinking: false
-              };
+              // 尝试解析JSON格式的响应
+              if (responseText.startsWith('{') && responseText.includes('"response"')) {
+                try {
+                  const parsedResponse = JSON.parse(responseText);
+                  if (parsedResponse.response) {
+                    responseText = parsedResponse.response;
+                    // 处理嵌套response字段的Unicode编码
+                    responseText = this.unescapeUnicode(responseText);
+                  }
+                } catch (e) {
+                  console.error('解析JSON失败:', e);
+                }
+              }
+              
+              // 处理转义字符
+              responseText = responseText.replace(/\\n/g, '\n');
+              responseText = responseText.replace(/\\r/g, '\r');
+              responseText = responseText.replace(/\\t/g, '\t');
+              responseText = responseText.replace(/\\"/g, '"');
+              responseText = responseText.replace(/\\\\/g, '\\');
+              
+              // 过滤掉thinking部分
+              if (responseText.includes('"thinking"')) {
+                const thinkingIndex = responseText.indexOf('"thinking"');
+                responseText = responseText.substring(0, thinkingIndex).trim();
+              }
+              
+              // 移除可能的JSON结束符
+              responseText = responseText.replace(/,"done":true.*$/s, '').trim();
+              
+              // 移除可能的JSON包装
+              if (responseText.startsWith('"') && responseText.endsWith('"')) {
+                responseText = responseText.substring(1, responseText.length - 1);
+              }
+            } catch (error) {
+              console.error('解析响应内容失败:', error);
             }
             
-            this.isLoading = false;
-            this.isGenerating = false;
-            this.generationTaskId = null;
-            this.saveGenerationState();
-            // console.log('[DEBUG] 任务完成，更新状态并保存');
-            this.scrollToBottom();
-          } else {
-            // 未知状态，使用错误信息
-            // console.error('[DEBUG] 未知API状态:', data.status);
             this.messages[thinkingMessageId] = {
               type: 'ai',
-              text: '抱歉，AI处理状态未知，请重新提问。',
+              text: responseText,
               isThinking: false
             };
-            this.isLoading = false;
-            this.isGenerating = false;
-            this.generationTaskId = null;
-            this.saveGenerationState();
-            // console.log('[DEBUG] 处理未知状态，使用错误信息');
-            this.scrollToBottom();
+          } else {
+            this.messages[thinkingMessageId] = {
+              type: 'ai',
+              text: '抱歉，未能获取到AI回复，请重新提问。',
+              isThinking: false
+            };
           }
-      })
-      .catch(error => {
-        // console.error('[DEBUG] API请求错误:', error);
-        // 处理错误，使用错误信息
-        this.messages[thinkingMessageId] = {
-          type: 'ai',
-          text: '抱歉，API请求失败，请稍后再试。',
-          isThinking: false
-        };
-        this.isLoading = false;
-        this.isGenerating = false;
-        this.generationTaskId = null;
-        this.saveGenerationState();
-        // console.log('[DEBUG] 处理API请求错误，使用错误信息');
-        this.scrollToBottom();
-      });
+          
+          this.isLoading = false;
+          this.isGenerating = false;
+          this.generationTaskId = null;
+          this.saveGenerationState();
+          this.scrollToBottom();
+        } else {
+          this.messages[thinkingMessageId] = {
+            type: 'ai',
+            text: '抱歉，AI处理状态未知，请重新提问。',
+            isThinking: false
+          };
+          this.isLoading = false;
+          this.isGenerating = false;
+          this.generationTaskId = null;
+          this.saveGenerationState();
+          this.scrollToBottom();
+        }
     },
     // 轮询任务状态
     pollTaskStatus(taskId, thinkingMessageId, prompt) {
@@ -469,13 +429,18 @@ export default {
         this.scrollToBottom();
       }
       
-      const poll = () => {
+      const poll = async () => {
+        // 如果isGenerating已被WebSocket设置为false，说明WebSocket已经处理完了
+        if (!this.isGenerating) {
+          console.log('[DEBUG] 轮询检测到isGenerating为false，WebSocket已处理，停止轮询');
+          return;
+        }
+        
         attempts++;
         console.log('[DEBUG] 轮询尝试次数:', attempts, '/', maxAttempts);
         
         if (attempts > maxAttempts) {
           console.log('[DEBUG] 轮询超时，使用错误信息');
-          // 超时后使用错误信息
           this.messages[thinkingMessageId] = {
             type: 'ai',
             text: '抱歉，AI回复超时，请重新提问。',
@@ -490,72 +455,81 @@ export default {
           return;
         }
         
-        // 发送请求查询任务状态
-        console.log('[DEBUG] 发送请求查询任务状态:', `/api/ai/status/${taskId}`);
-        fetch(`/api/ai/status/${taskId}`)
-          .then(response => {
-            console.log('[DEBUG] 收到状态查询响应，状态码:', response.status);
-            console.log('[DEBUG] 响应头:', Object.fromEntries(response.headers.entries()));
+        const data = await getAITaskStatus(taskId);
             
-            if (!response.ok) {
-              console.error('[DEBUG] 状态查询响应失败:', response.status, response.statusText);
-              throw new Error(`Network response was not ok: ${response.status} ${response.statusText}`);
+            if (data.error) {
+              this.messages[thinkingMessageId] = {
+                type: 'ai',
+                text: '抱歉，查询状态失败，请重新提问。',
+                isThinking: false
+              };
+              this.isLoading = false;
+              this.isGenerating = false;
+              this.generationTaskId = null;
+              this.saveGenerationState();
+              this.scrollToBottom();
+              return;
             }
-            return response.json();
-          })
-          .then(data => {
-            console.log('[DEBUG] 解析状态查询数据:', data);
             
             if (data.status === 'completed') {
-              // 任务完成，处理响应
-              console.log('[DEBUG] 任务状态: completed');
               let responseText = data.response || '';
-              console.log('[DEBUG] 响应内容长度:', responseText.length);
-              console.log('[DEBUG] 响应内容:', responseText);
               
               if (responseText.trim() !== '') {
-                // 尝试解析响应内容，处理可能的JSON格式
                 try {
-                  // 检查是否是JSON格式
+                  // 处理Unicode转义字符（如 \u4F60\u597D 转成中文）
+                  responseText = this.unescapeUnicode(responseText);
+                  
+                  // 处理字符编码问题，尝试解码可能的双重编码
+                  try {
+                    responseText = decodeURIComponent(responseText);
+                  } catch (e) {
+                    // 解码失败，保持原样
+                  }
+                  
+                  // 尝试解析JSON格式的响应
                   if (responseText.startsWith('{') && responseText.includes('"response"')) {
-                    // console.log('[DEBUG] 响应是JSON格式，提取response字段');
-                    const parsedResponse = JSON.parse(responseText);
-                    // 提取response字段
-                    if (parsedResponse.response) {
-                      responseText = parsedResponse.response;
-                      // console.log('[DEBUG] 提取后的response:', responseText);
+                    try {
+                      const parsedResponse = JSON.parse(responseText);
+                      if (parsedResponse.response) {
+                        responseText = parsedResponse.response;
+                        // 处理嵌套response字段的Unicode编码
+                        responseText = this.unescapeUnicode(responseText);
+                      }
+                    } catch (e) {
+                      console.error('解析JSON失败:', e);
                     }
                   }
                   
-                  // 替换转义字符
+                  // 处理转义字符
                   responseText = responseText.replace(/\\n/g, '\n');
-                  // console.log('[DEBUG] 替换转义字符后的响应:', responseText);
+                  responseText = responseText.replace(/\\r/g, '\r');
+                  responseText = responseText.replace(/\\t/g, '\t');
+                  responseText = responseText.replace(/\\"/g, '"');
+                  responseText = responseText.replace(/\\\\/g, '\\');
                   
                   // 过滤掉thinking部分
                   if (responseText.includes('"thinking"')) {
-                    // console.log('[DEBUG] 响应包含thinking部分，过滤掉');
                     const thinkingIndex = responseText.indexOf('"thinking"');
                     responseText = responseText.substring(0, thinkingIndex).trim();
-                    // console.log('[DEBUG] 过滤后的响应:', responseText);
                   }
                   
                   // 移除可能的JSON结束符
                   responseText = responseText.replace(/,"done":true.*$/s, '').trim();
-                  // console.log('[DEBUG] 移除JSON结束符后的响应:', responseText);
+                  
+                  // 移除可能的JSON包装
+                  if (responseText.startsWith('"') && responseText.endsWith('"')) {
+                    responseText = responseText.substring(1, responseText.length - 1);
+                  }
                 } catch (error) {
-                  // console.error('[DEBUG] 解析响应内容失败:', error);
+                  console.error('解析响应内容失败:', error);
                 }
                 
-                // 替换思考消息为最终响应
                 this.messages[thinkingMessageId] = {
                   type: 'ai',
                   text: responseText,
                   isThinking: false
                 };
-                // console.log('[DEBUG] 替换思考消息为最终响应，索引:', thinkingMessageId);
               } else {
-                // 如果没有获取到有效响应，使用错误信息
-                // console.log('[DEBUG] 没有获取到有效响应');
                 this.messages[thinkingMessageId] = {
                   type: 'ai',
                   text: '抱歉，未能获取到AI回复，请重新提问。',
@@ -567,36 +541,22 @@ export default {
               this.isGenerating = false;
               this.generationTaskId = null;
               this.saveGenerationState();
-              // console.log('[DEBUG] 任务完成，更新状态并保存');
               this.scrollToBottom();
             } else if (data.status === 'error') {
-              // 任务失败，使用错误信息
-              console.error('[DEBUG] 任务状态: error');
-              console.error('[DEBUG] 任务错误:', data.error);
-              
-              // 处理Task not found错误
               if (data.error === 'Task not found') {
-                console.log('[DEBUG] 任务不存在，清除生成状态');
-                // 清除本地存储的生成状态
                 this.isLoading = false;
                 this.isGenerating = false;
                 this.generationTaskId = null;
                 
-                // 彻底清除本地存储
                 try {
                   localStorage.removeItem('aiChatGenerationState');
-                  console.log('[DEBUG] 已从localStorage清除生成状态');
                 } catch (error) {
                   console.error('清除localStorage失败:', error);
                 }
                 
-                // 移除思考消息
                 if (thinkingMessageId >= 0 && thinkingMessageId < this.messages.length) {
                   this.messages.splice(thinkingMessageId, 1);
-                  console.log('[DEBUG] 移除思考消息，索引:', thinkingMessageId);
                 }
-                
-                console.log('[DEBUG] 任务不存在，已清除生成状态');
               } else {
                 this.messages[thinkingMessageId] = {
                   type: 'ai',
@@ -608,17 +568,11 @@ export default {
                 this.isGenerating = false;
                 this.generationTaskId = null;
                 this.saveGenerationState();
-                console.log('[DEBUG] 任务失败，更新状态并保存');
                 this.scrollToBottom();
               }
             } else if (data.status === 'pending') {
-              // 任务仍在处理中，继续轮询
-              console.log('[DEBUG] 任务状态: pending，继续轮询');
               setTimeout(poll, interval);
             } else {
-              // 未知状态，使用错误信息
-              console.error('[DEBUG] 任务状态: unknown');
-              console.error('[DEBUG] 未知状态:', data.status);
               this.messages[thinkingMessageId] = {
                 type: 'ai',
                 text: '抱歉，AI处理状态未知，请重新提问。',
@@ -628,25 +582,8 @@ export default {
               this.isGenerating = false;
               this.generationTaskId = null;
               this.saveGenerationState();
-              console.log('[DEBUG] 处理未知状态，更新状态并保存');
               this.scrollToBottom();
             }
-          })
-          .catch(error => {
-            console.error('[DEBUG] 轮询错误:', error);
-            // 轮询失败，使用错误信息
-            this.messages[thinkingMessageId] = {
-              type: 'ai',
-              text: '抱歉，查询状态失败，请重新提问。',
-              isThinking: false
-            };
-            this.isLoading = false;
-            this.isGenerating = false;
-            this.generationTaskId = null;
-            this.saveGenerationState();
-            console.log('[DEBUG] 轮询失败，使用错误信息并更新状态');
-            this.scrollToBottom();
-          });
       };
       
       // 开始轮询
@@ -729,6 +666,9 @@ export default {
               this.generationTaskId = null;
               this.saveGenerationState();
               this.scrollToBottom();
+              
+              // 停止轮询，避免WebSocket和轮询同时更新导致乱码
+              console.log('[DEBUG] WebSocket已收到消息，停止轮询');
             }
           }
         } catch (error) {

@@ -126,6 +126,7 @@
 
 <script>
 import { fetchCostumePeriods } from '../services/api.js';
+import http from '../services/http';
 
 export default {
   name: 'Home',
@@ -135,7 +136,7 @@ export default {
       carouselImages: [],
       currentIndex: 0,
       carouselInterval: null,
-      imageLoadErrors: [], // 记录图片加载错误状态
+      imageLoadErrors: [],
       features: [
         { icon: '📚', title: '丰富的服饰文化', desc: '了解中国不同时期的服饰特色和文化背景' },
         { icon: '🕰️', title: '历史演变', desc: '探索中国服饰从古代到现代的演变过程' },
@@ -145,116 +146,82 @@ export default {
   },
 
   async mounted() {
-    // 获取轮播图片 - 等待图片加载完成后再启动轮播
     await this.fetchCarouselImages();
     
-    // 启动轮播（只有在有图片的情况下）
     if (this.carouselImages.length > 0) {
       this.startCarousel();
     }
     
-    // 从后端获取中国服饰时期数据
     await this.fetchPeriodsFallback();
   },
 
   methods: {
     async fetchCarouselImages() {
       try {
-        // 从后端获取图片列表，添加时间戳参数，确保每次请求都不同，避免浏览器缓存
         const timestamp = new Date().getTime();
-        const requestUrl = `/api/images?timestamp=${timestamp}`;
+        const images = await http.get(`/images?timestamp=${timestamp}`);
         
-        const response = await fetch(requestUrl, {
-          headers: {
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
-            'Pragma': 'no-cache',
-            'Expires': '0'
-          },
-          // 强制不使用缓存
-          cache: 'no-store'
-        });
+        if (!images || images.length === 0) {
+          this.useDefaultCarouselImages();
+          return;
+        }
         
-        if (response.ok) {
-          const images = await response.json();
-          
-          if (images.length === 0) {
-            this.useDefaultCarouselImages();
+        const dynastyGroups = {};
+        
+        images.forEach((image) => {
+          if (!image.path) {
             return;
           }
           
-          // 处理图片并按朝代分组
-          const dynastyGroups = {};
+          let correctedPath = image.path.replace('images/', 'image/');
+          const correctedPathParts = correctedPath.split('/');
+          const encodedParts = correctedPathParts.map(part => encodeURIComponent(part));
+          correctedPath = encodedParts.join('/');
+          const imageUrl = (correctedPath.startsWith('/') ? correctedPath : '/' + correctedPath) + '?t=' + timestamp;
           
-          images.forEach((image) => {
-            if (!image.path) {
-              return;
-            }
-            
-            // 构建图片URL，将'images'替换为'image'
-            let correctedPath = image.path.replace('images/', 'image/');
-            // 对路径中的特殊字符进行URL编码
-            const correctedPathParts = correctedPath.split('/');
-            const encodedParts = correctedPathParts.map(part => encodeURIComponent(part));
-            correctedPath = encodedParts.join('/');
-            // 确保路径是正确的相对路径
-            const imageUrl = (correctedPath.startsWith('/') ? correctedPath : '/' + correctedPath) + '?t=' + timestamp;
-            
-            // 提取朝代信息
-            const pathParts = image.path.split('/');
-            const dynasty = pathParts.length > 1 ? pathParts[1] : '';
-            
-            if (!dynastyGroups[dynasty]) {
-              dynastyGroups[dynasty] = [];
-            }
-            dynastyGroups[dynasty].push(imageUrl);
-          });
+          const pathParts = image.path.split('/');
+          const dynasty = pathParts.length > 1 ? pathParts[1] : '';
           
-          // 朝代排序顺序（从现代到古代）
-          const dynastyOrder = [
-            '购物', // 现代
-            '民国',
-            '清代',
-            '明代',
-            '宋代',
-            '唐代',
-            '魏晋南北朝',
-            '汉代',
-            '春秋战国',
-            '夏商周',
-            '原始'
-          ];
-          
-          // 生成最终的轮播图片列表
-          const finalImages = [];
-          
-          // 按照朝代顺序处理
-          dynastyOrder.forEach(dynasty => {
-            if (dynastyGroups[dynasty]) {
-              // 对每个朝代的图片进行随机排序
-              const shuffledImages = this.shuffleArray([...dynastyGroups[dynasty]]);
-              // 将随机排序后的图片添加到最终列表
-              finalImages.push(...shuffledImages);
-              // 从dynastyGroups中删除已处理的朝代，避免重复处理
-              delete dynastyGroups[dynasty];
-            }
-          });
-          
-          // 处理剩余的朝代（不在预定义列表中的朝代）
-          Object.keys(dynastyGroups).forEach(dynasty => {
-            if (dynastyGroups[dynasty] && dynastyGroups[dynasty].length > 0) {
-              // 对剩余朝代的图片进行随机排序
-              const shuffledImages = this.shuffleArray([...dynastyGroups[dynasty]]);
-              // 将随机排序后的图片添加到最终列表
-              finalImages.push(...shuffledImages);
-            }
-          });
-          
-          this.carouselImages = finalImages;
-          
-          if (this.carouselImages.length === 0) {
-            this.useDefaultCarouselImages();
+          if (!dynastyGroups[dynasty]) {
+            dynastyGroups[dynasty] = [];
           }
-        } else {
+          dynastyGroups[dynasty].push(imageUrl);
+        });
+        
+        const dynastyOrder = [
+          '购物',
+          '民国',
+          '清代',
+          '明代',
+          '宋代',
+          '唐代',
+          '魏晋南北朝',
+          '汉代',
+          '春秋战国',
+          '夏商周',
+          '原始'
+        ];
+        
+        const finalImages = [];
+        
+        dynastyOrder.forEach(dynasty => {
+          if (dynastyGroups[dynasty]) {
+            const shuffledImages = this.shuffleArray([...dynastyGroups[dynasty]]);
+            finalImages.push(...shuffledImages);
+            delete dynastyGroups[dynasty];
+          }
+        });
+        
+        Object.keys(dynastyGroups).forEach(dynasty => {
+          if (dynastyGroups[dynasty] && dynastyGroups[dynasty].length > 0) {
+            const shuffledImages = this.shuffleArray([...dynastyGroups[dynasty]]);
+            finalImages.push(...shuffledImages);
+          }
+        });
+        
+        this.carouselImages = finalImages;
+        
+        if (this.carouselImages.length === 0) {
           this.useDefaultCarouselImages();
         }
       } catch (error) {

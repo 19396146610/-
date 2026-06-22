@@ -75,6 +75,7 @@
 
 <script setup>
 import { ref, onMounted } from 'vue';
+import http from '../services/http';
 
 const images = ref([]);
 const showAddForm = ref(false);
@@ -88,108 +89,64 @@ const formData = ref({
   description: ''
 });
 
-// 获取所有图片
+const checkLogin = () => {
+  const userStr = localStorage.getItem('user');
+  if (!userStr) {
+    alert('请先登录');
+    window.location.href = '/#/login';
+    return false;
+  }
+  const user = JSON.parse(userStr);
+  if (!user.token) {
+    alert('登录信息无效，请重新登录');
+    window.location.href = '/#/login';
+    return false;
+  }
+  return true;
+};
+
 const fetchImages = async () => {
+  if (!checkLogin()) return;
+  
   try {
-    const userStr = localStorage.getItem('user');
-    if (!userStr) {
-      alert('请先登录');
-      window.location.href = '/#/login';
-      return;
-    }
-    
-    const user = JSON.parse(userStr);
-    const token = user.token;
-    
-    if (!token) {
-      alert('登录信息无效，请重新登录');
-      window.location.href = '/#/login';
-      return;
-    }
-    
-    const response = await fetch('/api/admin/images', {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    if (response.ok) {
-      images.value = await response.json();
-    } else if (response.status === 403 || response.status === 401) {
+    const data = await http.get('/admin/images');
+    images.value = data;
+  } catch (error) {
+    console.error('获取图片失败:', error);
+    if (error.status === 403 || error.status === 401) {
       alert('权限不足，请使用管理员账号登录');
       window.location.href = '/#/login';
     } else {
-      alert('获取图片失败: ' + response.status);
-      console.error('获取图片失败');
+      alert('获取图片失败: ' + error.message);
     }
-  } catch (error) {
-    console.error('获取图片失败:', error);
-    alert('获取图片失败: ' + error.message);
   }
 };
 
-// 添加图片
 const saveImage = async () => {
   try {
-    const token = JSON.parse(localStorage.getItem('user')).token;
-    const response = await fetch('/api/admin/images', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify(formData.value)
-    });
-    
-    if (response.ok) {
-      fetchImages();
-      cancelForm();
-    } else {
-      console.error('保存图片失败');
-    }
+    await http.post('/admin/images', formData.value);
+    fetchImages();
+    cancelForm();
   } catch (error) {
     console.error('保存图片失败:', error);
   }
 };
 
-// 查看使用此图片的商品
 const viewProducts = async (imageId) => {
   try {
-    const token = JSON.parse(localStorage.getItem('user')).token;
-    const response = await fetch(`/api/admin/images/${imageId}/products`, {
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    });
-    
-    if (response.ok) {
-      productsUsingImage.value = await response.json();
-      showProductsModal.value = true;
-    } else {
-      console.error('获取商品失败');
-    }
+    const data = await http.get(`/admin/images/${imageId}/products`);
+    productsUsingImage.value = data;
+    showProductsModal.value = true;
   } catch (error) {
     console.error('获取商品失败:', error);
   }
 };
 
-// 删除图片
 const deleteImage = async (imageId) => {
   if (confirm('确定要删除这个图片吗？删除图片会同时删除使用此图片的商品！')) {
     try {
-      const token = JSON.parse(localStorage.getItem('user')).token;
-      const response = await fetch(`/api/admin/images/${imageId}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      
-      if (response.ok) {
-        fetchImages();
-      } else {
-        console.error('删除图片失败');
-      }
+      await http.delete(`/admin/images/${imageId}`);
+      fetchImages();
     } catch (error) {
       console.error('删除图片失败:', error);
     }

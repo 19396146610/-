@@ -1,138 +1,100 @@
-// API 服务文件，封装与后端 API 的交互，提供获取中国服饰时期列表和详情的方法
-export const API_BASE_URL = '/api';
+import http from './http';
 
 export const fetchCostumePeriods = async () => {
   try {
-    const response = await fetch(`${API_BASE_URL}/costume-periods`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch costume periods');
-    }
-    return await response.json();
+    return await http.get('/costume-periods');
   } catch (error) {
-    // console.error('Error fetching costume periods:', error);
+    console.error('Error fetching costume periods:', error);
     return [];
   }
 };
 
 export const fetchCostumePeriodById = async (id) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/costume-periods/${id}`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch costume period');
-    }
-    return await response.json();
+    return await http.get(`/costume-periods/${id}`);
   } catch (error) {
-    // console.error(`Error fetching costume period ${id}:`, error);
+    console.error(`Error fetching costume period ${id}:`, error);
     return null;
   }
 };
 
 export const registerUser = async (user) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/users/register`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(user)
-    });
-    return await response.json();
+    return await http.post('/users/register', user);
   } catch (error) {
-    // console.error('Error registering user:', error);
+    console.error('Error registering user:', error);
     return { error: '注册失败' };
   }
 };
 
 export const loginUser = async (user) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/users/login`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(user)
-    });
-    return await response.json();
+    return await http.post('/users/login', user);
   } catch (error) {
-    // console.error('Error logging in:', error);
+    console.error('Error logging in:', error);
     return { error: '登录失败' };
   }
 };
 
-// 获取所有图片
+export const fetchUserProfile = async () => {
+  try {
+    return await http.get('/users/profile');
+  } catch (error) {
+    console.error('Error fetching user profile:', error);
+    return null;
+  }
+};
+
+export const updateUserProfile = async (profile) => {
+  try {
+    return await http.put('/users/profile', profile);
+  } catch (error) {
+    console.error('Error updating user profile:', error);
+    return { error: '更新失败' };
+  }
+};
+
 export const fetchAllImages = async () => {
   try {
-    const response = await fetch(`${API_BASE_URL}/images`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch images');
-    }
-    return await response.json();
+    return await http.get('/images');
   } catch (error) {
-    // console.error('Error fetching images:', error);
+    console.error('Error fetching images:', error);
     return [];
   }
 };
 
-// 根据朝代获取图片
 export const fetchImagesByDynasty = async (dynasty) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/images/dynasty/${dynasty}`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch images by dynasty');
-    }
-    return await response.json();
+    return await http.get(`/images/dynasty/${dynasty}`);
   } catch (error) {
-    // console.error(`Error fetching images by dynasty ${dynasty}:`, error);
+    console.error(`Error fetching images by dynasty ${dynasty}:`, error);
     return [];
   }
 };
 
-// 根据类型获取图片
 export const fetchImagesByType = async (type) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/images/type/${type}`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch images by type');
-    }
-    return await response.json();
+    return await http.get(`/images/type/${type}`);
   } catch (error) {
-    // console.error(`Error fetching images by type ${type}:`, error);
+    console.error(`Error fetching images by type ${type}:`, error);
     return [];
   }
 };
 
-// 根据朝代和类型获取图片
 export const fetchImagesByDynastyAndType = async (dynasty, type) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/images/dynasty/${dynasty}/type/${type}`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch images by dynasty and type');
-    }
-    return await response.json();
+    return await http.get(`/images/dynasty/${dynasty}/type/${type}`);
   } catch (error) {
-    // console.error(`Error fetching images by dynasty ${dynasty} and type ${type}:`, error);
+    console.error(`Error fetching images by dynasty ${dynasty} and type ${type}:`, error);
     return [];
   }
 };
 
-
-
-// 获取购物商品列表
 export const fetchShoppingItems = async () => {
   try {
-    const response = await fetch('/api/products');
-
-    if (!response.ok) {
-      throw new Error('Failed to fetch shopping items');
-    }
-
-    const data = await response.json();
-
-    // 处理商品数据，确保不包含"旗袍"名称
-    const processedData = data.map((item) => {
-      // 替换商品名称中的"旗袍"为"汉服"
+    const data = await http.get('/products');
+    return data.map((item) => {
       const cleanedName = item.name.replace(/旗袍/g, '汉服');
-
       return {
         id: item.id,
         name: cleanedName,
@@ -142,62 +104,178 @@ export const fetchShoppingItems = async () => {
         stock: item.stock
       };
     });
-
-    return processedData;
   } catch (error) {
-    // 当API不可用时，返回空数组
+    console.error('Error fetching shopping items:', error);
     return [];
   }
 };
 
+export const fetchProductById = async (id) => {
+  try {
+    const item = await http.get(`/products/${id}`);
+    const cleanedName = item.name.replace(/旗袍/g, '汉服');
+    return {
+      id: item.id,
+      name: cleanedName,
+      price: item.price,
+      image: item.imagePath ? '/' + item.imagePath : '',
+      description: item.description || '现代汉服，融合传统与现代元素',
+      stock: item.stock,
+      sales: item.sales,
+      views: item.views,
+      category: item.category
+    };
+  } catch (error) {
+    console.error(`Error fetching product ${id}:`, error);
+    return null;
+  }
+};
 
-
-// 调用后端API重新导入购物图片到数据库
 export const reimportShoppingImages = async () => {
   try {
-    const response = await fetch('/api/images/reimport-shopping', {
-      method: 'POST'
-    });
-    if (!response.ok) {
-      throw new Error('Failed to reimport shopping images');
-    }
-    return await response.json();
+    return await http.post('/images/reimport-shopping');
   } catch (error) {
-    // console.error('Error reimporting shopping images:', error);
+    console.error('Error reimporting shopping images:', error);
     return { success: false, message: error.message };
   }
 };
 
-// 创建订单
 export const createOrder = async (orderData) => {
   try {
-    const response = await fetch('/api/orders', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(orderData)
-    });
-    
-    if (!response.ok) {
-      let errorMessage = '创建订单失败';
-      try {
-        const errorData = await response.json();
-        errorMessage = errorData.error || JSON.stringify(errorData);
-      } catch (e) {
-        // 如果响应不是JSON格式，尝试获取文本
-        try {
-          errorMessage = await response.text();
-        } catch (e2) {
-          errorMessage = `HTTP错误: ${response.status}`;
-        }
-      }
-      throw new Error(errorMessage);
-    }
-    
-    return await response.json();
+    return await http.post('/orders', orderData);
   } catch (error) {
-    // console.error('Error creating order:', error);
+    console.error('Error creating order:', error);
     return { error: error.message };
+  }
+};
+
+export const fetchOrders = async () => {
+  try {
+    return await http.get('/orders');
+  } catch (error) {
+    console.error('Error fetching orders:', error);
+    return [];
+  }
+};
+
+export const fetchOrderById = async (id) => {
+  try {
+    return await http.get(`/orders/${id}`);
+  } catch (error) {
+    console.error(`Error fetching order ${id}:`, error);
+    return null;
+  }
+};
+
+export const addFavorite = async (imageId) => {
+  try {
+    return await http.post('/favorites', { imageId });
+  } catch (error) {
+    console.error('Error adding favorite:', error);
+    return { error: '添加收藏失败' };
+  }
+};
+
+export const fetchFavorites = async () => {
+  try {
+    return await http.get('/favorites');
+  } catch (error) {
+    console.error('Error fetching favorites:', error);
+    return [];
+  }
+};
+
+export const removeFavorite = async (id) => {
+  try {
+    return await http.delete(`/favorites/${id}`);
+  } catch (error) {
+    console.error(`Error removing favorite ${id}:`, error);
+    return { error: '删除收藏失败' };
+  }
+};
+
+export const checkFavorite = async (imageId) => {
+  try {
+    return await http.get(`/favorites/check/${imageId}`);
+  } catch (error) {
+    console.error(`Error checking favorite for image ${imageId}:`, error);
+    return { isFavorite: false };
+  }
+};
+
+export const deleteProduct = async (id) => {
+  try {
+    return await http.delete(`/products/${id}`);
+  } catch (error) {
+    console.error(`Error deleting product ${id}:`, error);
+    return { error: '删除失败' };
+  }
+};
+
+export const updateProduct = async (id, productData) => {
+  try {
+    return await http.put(`/products/${id}`, productData);
+  } catch (error) {
+    console.error(`Error updating product ${id}:`, error);
+    return { error: '更新失败' };
+  }
+};
+
+export const createProduct = async (productData) => {
+  try {
+    return await http.post('/products', productData);
+  } catch (error) {
+    console.error('Error creating product:', error);
+    return { error: '创建失败' };
+  }
+};
+
+export const deleteImage = async (id) => {
+  try {
+    return await http.delete(`/images/${id}`);
+  } catch (error) {
+    console.error(`Error deleting image ${id}:`, error);
+    return { error: '删除失败' };
+  }
+};
+
+export const generateAIResponse = async (prompt, model = 'deepseek-chat') => {
+  try {
+    return await http.post('/ai/generate', {
+      model,
+      prompt,
+      temperature: 0.7,
+      max_tokens: 1000
+    });
+  } catch (error) {
+    console.error('Error generating AI response:', error);
+    return { error: 'AI服务暂时不可用' };
+  }
+};
+
+export const getAITaskStatus = async (taskId) => {
+  try {
+    return await http.get(`/ai/status/${taskId}`);
+  } catch (error) {
+    console.error(`Error getting AI task status ${taskId}:`, error);
+    return { status: 'error', error: '查询失败' };
+  }
+};
+
+export const fetchReviews = async (productId) => {
+  try {
+    return await http.get(`/reviews/product/${productId}`);
+  } catch (error) {
+    console.error(`Error fetching reviews for product ${productId}:`, error);
+    return [];
+  }
+};
+
+export const createReview = async (productId, content, rating) => {
+  try {
+    return await http.post('/reviews', { productId, content, rating });
+  } catch (error) {
+    console.error('Error creating review:', error);
+    return { error: '创建评价失败' };
   }
 };

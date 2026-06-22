@@ -98,7 +98,8 @@
 </template>
 
 <script>
-import { fetchImagesByDynastyAndType, fetchAllImages, API_BASE_URL } from '../services/api.js';
+import { fetchImagesByDynastyAndType, fetchAllImages } from '../services/api.js';
+import http from '../services/http';
 import ImageViewer from './ImageViewer.vue';
 
 export default {
@@ -115,7 +116,6 @@ export default {
       loading: true,
       error: null,
       imageError: null,
-      printedUrls: new Set(), // 用于跟踪已打印的图片地址，避免重复打印
       imageViewerVisible: false,
       selectedImageUrl: '',
       selectedImageAlt: '',
@@ -124,7 +124,6 @@ export default {
     };
   },
   async mounted() {
-    // 获取路由参数
     this.period = this.$route.query.period || '';
     this.type = this.$route.query.type || '';
     this.category = this.$route.query.category || '';
@@ -143,146 +142,31 @@ export default {
       this.error = null;
       
       try {
-        // 添加时间戳参数，确保每次请求都不同，避免浏览器缓存
         const timestamp = new Date().getTime();
         let allImages = [];
         
-        // console.log('=== 图片加载信息 ===');
-        // console.log('当前时期:', this.period);
-        // console.log('当前类型:', this.type);
-        // console.log('当前分类:', this.category);
-        
-        // 处理现代时期的特殊情况 - 直接查询购物图片
         if (this.period === '现代时期') {
-          // console.log('处理现代时期，查询购物图片');
-          
-          // 直接查询购物图片，不指定类型
-          const requestUrl = `${API_BASE_URL}/images/dynasty/购物?timestamp=${timestamp}`;
-          // console.log('准备发送购物API请求:', requestUrl);
-          
-          const response = await fetch(requestUrl, {
-            headers: {
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache',
-              'Expires': '0'
-            },
-            // 强制不使用缓存
-            cache: 'no-store'
-          });
-          
-          // console.log('购物API请求URL:', requestUrl);
-          // console.log('购物API响应状态:', response.status);
-          // console.log('购物API响应头:', response.headers);
-          
-          if (response.ok) {
-            const data = await response.json();
-            // console.log('购物图片数量:', data.length);
-            // console.log('从后端获取的原始购物图片数据:', data);
-            
-            // 打印每个图片的路径和名称
-            data.forEach((image, index) => {
-              // console.log(`购物图片 ${index + 1}:`, {
-              //   id: image.id,
-              //   name: image.name,
-              //   path: image.path,
-              //   description: image.description
-              // });
-            });
-            
-            allImages = data;
-          } else {
-            const errorText = await response.text();
-            // console.error('购物API请求失败:', errorText);
-          }
+          const data = await http.get(`/images/dynasty/购物?timestamp=${timestamp}`);
+          allImages = data;
         } else if (this.period === '明清时期') {
-          // console.log('处理明清时期，需要查询明代和清代的图片');
-          
-          // 固定type为costume，因为数据库中所有图片的type都是costume
           const imageType = 'costume';
-          
-          // 查询明代图片
-          const mingResponse = await fetch(`${API_BASE_URL}/images/dynasty/明代/type/${imageType}?timestamp=${timestamp}`, {
-            headers: {
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache',
-              'Expires': '0'
-            },
-            // 强制不使用缓存
-            cache: 'no-store'
-          });
-          // console.log('明代API请求URL:', `${API_BASE_URL}/images/dynasty/明代/type/${imageType}?timestamp=${timestamp}`);
-          // console.log('明代API响应状态:', mingResponse.status);
-          
-          if (mingResponse.ok) {
-            const mingData = await mingResponse.json();
-            // console.log('明代图片数量:', mingData.length);
-            allImages = allImages.concat(mingData);
-          }
-          
-          // 查询清代图片
-          const qingResponse = await fetch(`${API_BASE_URL}/images/dynasty/清代/type/${imageType}?timestamp=${timestamp}`, {
-            headers: {
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache',
-              'Expires': '0'
-            },
-            // 强制不使用缓存
-            cache: 'no-store'
-          });
-          // console.log('清代API请求URL:', `${API_BASE_URL}/images/dynasty/清代/type/${imageType}?timestamp=${timestamp}`);
-          // console.log('清代API响应状态:', qingResponse.status);
-          
-          if (qingResponse.ok) {
-            const qingData = await qingResponse.json();
-            // console.log('清代图片数量:', qingData.length);
-            allImages = allImages.concat(qingData);
-          }
+          const mingData = await http.get(`/images/dynasty/明代/type/${imageType}?timestamp=${timestamp}`);
+          const qingData = await http.get(`/images/dynasty/清代/type/${imageType}?timestamp=${timestamp}`);
+          allImages = [...mingData, ...qingData];
         } else {
-          // 其他时期正常查询
           const dynasty = this.getDynastyFromPeriod(this.period);
-          // console.log('转换后的朝代:', dynasty);
-          
-          // 固定type为costume，因为数据库中所有图片的type都是costume
           const imageType = 'costume';
-          
-          const response = await fetch(`${API_BASE_URL}/images/dynasty/${dynasty}/type/${imageType}?timestamp=${timestamp}`, {
-            headers: {
-              'Cache-Control': 'no-cache, no-store, must-revalidate',
-              'Pragma': 'no-cache',
-              'Expires': '0'
-            },
-            // 强制不使用缓存
-            cache: 'no-store'
-          });
-          // console.log('API请求URL:', `${API_BASE_URL}/images/dynasty/${dynasty}/type/${imageType}?timestamp=${timestamp}`);
-          // console.log('API响应状态:', response.status);
-          
-          if (response.ok) {
-            const data = await response.json();
-            // console.log('图片数量:', data.length);
-            allImages = data;
-          }
+          const data = await http.get(`/images/dynasty/${dynasty}/type/${imageType}?timestamp=${timestamp}`);
+          allImages = data;
         }
         
-        // 处理无图片的情况
-        if (allImages.length === 0) {
-          // console.log('API没有返回数据');
+        if (!allImages || allImages.length === 0) {
           this.error = '暂无相关图片';
         }
         
-        // 根据分类过滤图片（如果有分类）
-        if (this.category) {
-          // console.log('根据分类过滤图片:', this.category);
-          // 这里可以根据不同的分类过滤图片
-          // 由于数据库中没有分类字段，我们暂时返回所有图片
-          // 后续可以根据需要添加分类过滤逻辑
-        }
-        
-        // console.log('总图片数量:', allImages.length);
-        this.images = allImages;
-        // console.log('=== 图片加载完成 ===');
+        this.images = allImages || [];
       } catch (err) {
-        // console.error('Error fetching images:', err);
+        console.error('Error fetching images:', err);
         this.error = '加载图片失败，请重试';
       } finally {
         this.loading = false;

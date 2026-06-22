@@ -371,7 +371,7 @@
 </template>
 
 <script>
-import { fetchShoppingItems, createOrder } from '../services/api.js';
+import { fetchShoppingItems, createOrder, fetchProductById } from '../services/api.js';
 import { useCartStore } from '../store/cart';
 import CartIcon from '../components/CartIcon.vue';
 
@@ -565,35 +565,30 @@ export default {
     },
 
     async fetchProductDetails(id) {
-      try {
-        const response = await fetch(`/api/products/${id}`);
-        if (response.ok) {
-          const productData = await response.json();
-          const imageUrl = this.getImageUrl(productData.imagePath);
-          this.product = {
-            id: productData.id,
-            name: productData.name,
-            price: productData.price,
-            image: imageUrl,
-            description: productData.description || ''
-          };
-          
-          this.productImages = imageUrl ? [imageUrl] : [];
-          this.selectedImage = imageUrl;
-          
-          this.stats = {
-            sales: productData.sales !== undefined && productData.sales !== null ? productData.sales : 0,
-            stock: productData.stock || 0,
-            views: productData.views !== undefined && productData.views !== null ? productData.views : 0
-          };
-          
-          this.generateRandomSeller();
-        } else {
-          console.error('获取商品详情失败:', response.status);
-          this.fetchFallbackProduct(id);
-        }
-      } catch (error) {
-        console.error('获取商品详情失败:', error);
+      const productData = await fetchProductById(id);
+      
+      if (productData) {
+        const imageUrl = this.getImageUrl(productData.image);
+        this.product = {
+          id: productData.id,
+          name: productData.name,
+          price: productData.price,
+          image: imageUrl,
+          description: productData.description || ''
+        };
+        
+        this.productImages = imageUrl ? [imageUrl] : [];
+        this.selectedImage = imageUrl;
+        
+        this.stats = {
+          sales: productData.sales !== undefined && productData.sales !== null ? productData.sales : 0,
+          stock: productData.stock || 0,
+          views: productData.views !== undefined && productData.views !== null ? productData.views : 0
+        };
+        
+        this.generateRandomSeller();
+      } else {
+        console.error('获取商品详情失败');
         this.fetchFallbackProduct(id);
       }
     },

@@ -153,6 +153,8 @@
 </template>
 
 <script>
+import { fetchFavorites, removeFavorite } from '../services/api';
+
 export default {
   name: 'Favorites',
   data() {
@@ -182,10 +184,8 @@ export default {
   },
   methods: {
     async loadFavorites() {
-      // 获取当前登录用户
       const user = localStorage.getItem('user');
       if (!user) {
-        // 如果未登录，使用localStorage
         this.loadLocalFavorites();
         return;
       }
@@ -194,19 +194,10 @@ export default {
       this.error = false;
 
       try {
-        const username = JSON.parse(user).username;
-        const response = await fetch(`/api/favorites/user/${username}`);
-        
-        if (response.ok) {
-          const data = await response.json();
-          this.favorites = data;
-        } else {
-          // 如果API失败，使用localStorage
-          this.loadLocalFavorites();
-        }
+        const data = await fetchFavorites();
+        this.favorites = data;
       } catch (error) {
-        // console.error('加载收藏失败:', error);
-        // 如果出错，使用localStorage
+        console.error('加载收藏失败:', error);
         this.loadLocalFavorites();
       } finally {
         this.loading = false;
@@ -221,42 +212,28 @@ export default {
       this.favoriteSellers = saved ? JSON.parse(saved) : [];
     },
     async removeFavorite(favorite) {
-      // 检查是否是商家
       if (this.activeTab === 'seller') {
         this.removeFavoriteSeller(favorite);
         return;
       }
       
-      // 获取当前登录用户
       const user = localStorage.getItem('user');
       if (!user) {
-        // 如果未登录，使用localStorage
         this.removeLocalFavorite(favorite);
         return;
       }
 
       try {
-        const username = JSON.parse(user).username;
-        // 获取正确的itemId，优先使用itemId，如果没有则使用id
         const itemId = favorite.itemId || favorite.id;
+        const result = await removeFavorite(itemId);
         
-        // // console.log('删除收藏:', { username, itemId, favorite });
-        
-        const response = await fetch(`/api/favorites/user/${username}/item/${itemId}`, {
-          method: 'DELETE'
-        });
-        
-        if (response.ok) {
-          // 从列表中移除，使用itemId作为唯一标识
+        if (!result.error) {
           this.favorites = this.favorites.filter(fav => (fav.itemId || fav.id) !== itemId);
-          // // console.log('删除成功，已从前端列表移除');
         } else {
-          const errorText = await response.text();
-          // // console.error('删除失败:', errorText);
-          alert('删除收藏失败: ' + errorText);
+          alert('删除收藏失败: ' + result.error);
         }
       } catch (error) {
-        // // console.error('移除收藏失败:', error);
+        console.error('移除收藏失败:', error);
         alert('删除收藏失败，请检查网络连接');
       }
     },
