@@ -17,7 +17,7 @@
         class="douyin-video-card"
         @click="emit('play', video)">
         <div class="douyin-video-thumbnail">
-          <img :src="video.thumbnail" :alt="getFriendlyTitle(video.title, index)" />
+          <img :src="video.thumbnail" :alt="getFriendlyTitle(video, index)" />
           <div class="play-button">
             <span>▶</span>
           </div>
@@ -25,7 +25,7 @@
             <FavoriteButton 
               :item="{
                 id: video.videoId,
-                title: getFriendlyTitle(video.title, index),
+                title: getFriendlyTitle(video, index),
                 description: video.author,
                 type: 'video',
                 link: video.url
@@ -34,7 +34,7 @@
           </div>
         </div>
         <div class="douyin-video-info">
-          <h3 class="douyin-video-title">{{ getFriendlyTitle(video.title, index) }}</h3>
+          <h3 class="douyin-video-title">{{ getFriendlyTitle(video, index) }}</h3>
           <p class="douyin-video-author">{{ video.author }}</p>
         </div>
       </div>
@@ -43,6 +43,7 @@
 </template>
 
 <script setup>
+import { ref, computed } from 'vue';
 import FavoriteButton from '../FavoriteButton.vue';
 
 const props = defineProps({
@@ -62,7 +63,21 @@ const props = defineProps({
 
 const emit = defineEmits(['play', 'retry']);
 
-const getFriendlyTitle = (title, index) => {
+const titleCache = ref({});
+
+const seededRandom = (seed) => {
+  const x = Math.sin(seed) * 10000;
+  return x - Math.floor(x);
+};
+
+const getFriendlyTitle = (video, index) => {
+  const title = video.title;
+  const seedKey = video.videoId || `video-${index}`;
+  
+  if (titleCache.value[seedKey]) {
+    return titleCache.value[seedKey];
+  }
+  
   const dynasties = ['原始社会', '夏商周', '春秋战国', '秦汉', '魏晋南北朝', '隋唐', '宋元', '明清', '民国', '现代'];
   const costumeTypes = ['汉服', '唐装', '宋服', '明服', '清服', '旗袍', '马褂', '中山装', '传统服饰', '民族服饰'];
   const prefixes = [
@@ -76,11 +91,20 @@ const getFriendlyTitle = (title, index) => {
     '服饰工艺展示', '服饰美学欣赏'
   ];
   
+  let result = '';
+  const seed = index * 9973 + 7919;
+  
   if (!title) {
-    const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-    const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-    const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
+    const prefixIdx = Math.floor(seededRandom(seed + 1) * prefixes.length);
+    const suffixIdx = Math.floor(seededRandom(seed + 2) * suffixes.length);
+    const dynastyIdx = Math.floor(seededRandom(seed + 3) * dynasties.length);
+    const costumeIdx = Math.floor(seededRandom(seed + 4) * costumeTypes.length);
+    const variationIdx = Math.floor(seededRandom(seed + 5) * 5);
+    
+    const prefix = prefixes[prefixIdx];
+    const suffix = suffixes[suffixIdx];
+    const dynasty = dynasties[dynastyIdx];
+    const costumeType = costumeTypes[costumeIdx];
     
     const titleVariations = [
       `${prefix} - ${dynasty}${costumeType}${suffix}`,
@@ -90,10 +114,8 @@ const getFriendlyTitle = (title, index) => {
       `${prefix} - ${dynasty}服饰历史`
     ];
     
-    return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-  }
-  
-  if (title.startsWith('http')) {
+    result = titleVariations[variationIdx] + (index ? ` ${index + 1}` : '');
+  } else if (title.startsWith('http')) {
     const parts = title.split('/');
     let lastPart = parts[parts.length - 1];
     lastPart = lastPart.replace(/\.[^/.]+$/, '');
@@ -103,10 +125,16 @@ const getFriendlyTitle = (title, index) => {
     }).join(' ');
     
     if (!lastPart || lastPart.length < 3) {
-      const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-      const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-      const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-      const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
+      const prefixIdx = Math.floor(seededRandom(seed + 1) * prefixes.length);
+      const suffixIdx = Math.floor(seededRandom(seed + 2) * suffixes.length);
+      const dynastyIdx = Math.floor(seededRandom(seed + 3) * dynasties.length);
+      const costumeIdx = Math.floor(seededRandom(seed + 4) * costumeTypes.length);
+      const variationIdx = Math.floor(seededRandom(seed + 5) * 5);
+      
+      const prefix = prefixes[prefixIdx];
+      const suffix = suffixes[suffixIdx];
+      const dynasty = dynasties[dynastyIdx];
+      const costumeType = costumeTypes[costumeIdx];
       
       const titleVariations = [
         `${prefix} - ${dynasty}${costumeType}${suffix}`,
@@ -116,31 +144,40 @@ const getFriendlyTitle = (title, index) => {
         `${prefix} - ${dynasty}服饰历史`
       ];
       
-      return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
+      result = titleVariations[variationIdx] + (index ? ` ${index + 1}` : '');
+    } else {
+      result = lastPart + (index ? ` ${index + 1}` : '');
     }
-    
-    return lastPart + (index ? ` ${index + 1}` : '');
+  } else {
+    const isChinese = /[\u4e00-\u9fa5]/.test(title);
+    if (!isChinese) {
+      const prefixIdx = Math.floor(seededRandom(seed + 1) * prefixes.length);
+      const suffixIdx = Math.floor(seededRandom(seed + 2) * suffixes.length);
+      const dynastyIdx = Math.floor(seededRandom(seed + 3) * dynasties.length);
+      const costumeIdx = Math.floor(seededRandom(seed + 4) * costumeTypes.length);
+      const variationIdx = Math.floor(seededRandom(seed + 5) * 5);
+      
+      const prefix = prefixes[prefixIdx];
+      const suffix = suffixes[suffixIdx];
+      const dynasty = dynasties[dynastyIdx];
+      const costumeType = costumeTypes[costumeIdx];
+      
+      const titleVariations = [
+        `${prefix} - ${dynasty}${costumeType}${suffix}`,
+        `${dynasty}${costumeType} - ${prefix}`,
+        `${prefix} - ${costumeType}${suffix}`,
+        `${dynasty}服饰文化 - ${prefix}`,
+        `${prefix} - ${dynasty}服饰历史`
+      ];
+      
+      result = titleVariations[variationIdx] + (index ? ` ${index + 1}` : '');
+    } else {
+      result = title + (index ? ` ${index + 1}` : '');
+    }
   }
   
-  const isChinese = /[\u4e00-\u9fa5]/.test(title);
-  if (!isChinese) {
-    const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
-    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-    const dynasty = dynasties[Math.floor(Math.random() * dynasties.length)];
-    const costumeType = costumeTypes[Math.floor(Math.random() * costumeTypes.length)];
-    
-    const titleVariations = [
-      `${prefix} - ${dynasty}${costumeType}${suffix}`,
-      `${dynasty}${costumeType} - ${prefix}`,
-      `${prefix} - ${costumeType}${suffix}`,
-      `${dynasty}服饰文化 - ${prefix}`,
-      `${prefix} - ${dynasty}服饰历史`
-    ];
-    
-    return titleVariations[Math.floor(Math.random() * titleVariations.length)] + (index ? ` ${index + 1}` : '');
-  }
-  
-  return title + (index ? ` ${index + 1}` : '');
+  titleCache.value[seedKey] = result;
+  return result;
 };
 </script>
 

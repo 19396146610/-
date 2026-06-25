@@ -167,39 +167,39 @@ export const fetchOrderById = async (id) => {
   }
 };
 
-export const addFavorite = async (imageId) => {
+export const addFavorite = async (favoriteData) => {
   try {
-    return await http.post('/favorites', { imageId });
+    return await http.post('/favorites', favoriteData);
   } catch (error) {
     console.error('Error adding favorite:', error);
     return { error: '添加收藏失败' };
   }
 };
 
-export const fetchFavorites = async () => {
+export const fetchFavorites = async (username) => {
   try {
-    return await http.get('/favorites');
+    return await http.get(`/favorites/user/${username}`);
   } catch (error) {
     console.error('Error fetching favorites:', error);
     return [];
   }
 };
 
-export const removeFavorite = async (id) => {
+export const removeFavorite = async (username, itemId) => {
   try {
-    return await http.delete(`/favorites/${id}`);
+    return await http.delete(`/favorites/user/${username}/item/${itemId}`);
   } catch (error) {
-    console.error(`Error removing favorite ${id}:`, error);
+    console.error(`Error removing favorite ${itemId}:`, error);
     return { error: '删除收藏失败' };
   }
 };
 
-export const checkFavorite = async (imageId) => {
+export const checkFavorite = async (username, itemId) => {
   try {
-    return await http.get(`/favorites/check/${imageId}`);
+    return await http.get(`/favorites/user/${username}/item/${itemId}`);
   } catch (error) {
-    console.error(`Error checking favorite for image ${imageId}:`, error);
-    return { isFavorite: false };
+    console.error(`Error checking favorite for item ${itemId}:`, error);
+    return false;
   }
 };
 

@@ -917,6 +917,8 @@ export default {
   opacity: 0;
   animation: fadeInUp 0.8s ease-out forwards;
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .product-card:hover {
@@ -947,6 +949,9 @@ export default {
 .product-info {
   padding: 2rem;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product-name {
@@ -977,7 +982,9 @@ export default {
   transition: all 0.3s ease;
   font-family: 'ZCOOL XiaoWei', serif;
   letter-spacing: 0.05em;
-  margin-bottom: 1rem;
+  margin-top: auto;
+  margin-bottom: 0;
+  align-self: center;
 }
 
 .add-to-cart-btn:hover {

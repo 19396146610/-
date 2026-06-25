@@ -181,8 +181,16 @@ export default {
   mounted() {
     this.loadFavorites();
     this.loadFavoriteSellers();
+    // 监听自定义事件，当收藏变化时刷新
+    window.addEventListener('favorites-updated', this.handleFavoritesUpdated);
+  },
+  beforeUnmount() {
+    window.removeEventListener('favorites-updated', this.handleFavoritesUpdated);
   },
   methods: {
+    handleFavoritesUpdated() {
+      this.loadFavorites();
+    },
     async loadFavorites() {
       const user = localStorage.getItem('user');
       if (!user) {
@@ -194,7 +202,8 @@ export default {
       this.error = false;
 
       try {
-        const data = await fetchFavorites();
+        const username = JSON.parse(user).username;
+        const data = await fetchFavorites(username);
         this.favorites = data;
       } catch (error) {
         console.error('加载收藏失败:', error);
@@ -224,8 +233,9 @@ export default {
       }
 
       try {
+        const username = JSON.parse(user).username;
         const itemId = favorite.itemId || favorite.id;
-        const result = await removeFavorite(itemId);
+        const result = await removeFavorite(username, itemId);
         
         if (!result.error) {
           this.favorites = this.favorites.filter(fav => (fav.itemId || fav.id) !== itemId);
@@ -234,7 +244,7 @@ export default {
         }
       } catch (error) {
         console.error('移除收藏失败:', error);
-        alert('删除收藏失败，请检查网络连接');
+        this.removeLocalFavorite(favorite);
       }
     },
     removeFavoriteSeller(seller) {

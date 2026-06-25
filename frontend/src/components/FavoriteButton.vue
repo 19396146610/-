@@ -92,6 +92,8 @@ export default {
           await http.post('/favorites', favorite);
           this.isFavorited = true;
         }
+        // 触发自定义事件，通知其他组件收藏已更新
+        window.dispatchEvent(new CustomEvent('favorites-updated'));
       } catch (error) {
         // console.error('切换收藏状态失败:', error);
         // 如果API失败，使用localStorage作为fallback
@@ -123,6 +125,8 @@ export default {
       }
       
       this.saveLocalFavorites(favorites);
+      // 触发自定义事件，通知其他组件收藏已更新
+      window.dispatchEvent(new CustomEvent('favorites-updated'));
     },
     handleStorageChange(event) {
       if (event.key === 'favorites') {
